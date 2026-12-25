@@ -232,6 +232,8 @@ enum Grinder {
       (clicks * travel / target.travel).round();
 }
 
+enum Valve { open, closed }
+
 class Recipe {
   const Recipe(
     this.brewer,
@@ -241,6 +243,7 @@ class Recipe {
     this.clicks,
     this.temperature,
     this.steps, {
+    this.valveChanges = const {},
     this.source,
     this.notes,
     this.reference = Grinder.q2,
@@ -250,16 +253,26 @@ class Recipe {
   final num ratio;
   final String? source, notes;
   final Grinder reference;
+  // Step index to valve position. Unlisted steps retain the previous position.
+  final Map<int, Valve> valveChanges;
 
   String get ratioLabel => ratio is int ? '$ratio' : ratio.toStringAsFixed(2);
   int water(int grams) => (grams * ratio).round();
   final List<(int, String, double)> steps;
 
+  int targetAt(int i, int grams) {
+    for (; i >= 0; i--) {
+      final fraction = steps[i].$3;
+      if (fraction > 0) return (grams * ratio * fraction).round();
+    }
+    return 0;
+  }
+
   String instruction(int i, int grams) {
     final (_, action, fraction) = steps[i];
     return fraction == 0
         ? action
-        : '$action ${(grams * ratio * fraction).round()} g';
+        : '$action ${targetAt(i, grams)} g';
   }
 }
 
@@ -276,6 +289,7 @@ const recipes = [
     (120, 'Open switch and drain', 0),
     (180, 'Serve', 0),
   ],
+    valveChanges: {0: Valve.open, 1: Valve.closed, 2: Valve.open},
     source: 'https://coffeechronicler.com/hario-switch/',
     notes: 'Standard timing, scaled to 15 g. OpenBrew suggests 93°C.',
   ),
@@ -296,7 +310,9 @@ const recipes = [
     (20, 'Stir gently', 0),
     (150, 'Open switch and drain', 0),
     (210, 'Serve once drained', 0),
-  ]),
+  ],
+    valveChanges: {0: Valve.closed, 2: Valve.open},
+  ),
   Recipe('V60', 'Steady pour', 16, 15, 46, 92, [
     (0, 'Bloom to', .2),
     (35, 'Pour slowly to', 1),
@@ -313,7 +329,9 @@ const recipes = [
     (40, 'Close switch • pour to', 1),
     (110, 'Open switch and drain', 0),
     (165, 'Serve once drained', 0),
-  ]),
+  ],
+    valveChanges: {0: Valve.open, 1: Valve.closed, 2: Valve.open},
+  ),
   Recipe('V60', 'Five equal pours', 15, 16, 55, 93, [
     (0, 'Bloom to', .2),
     (40, 'Pour to', .4),
@@ -384,6 +402,7 @@ const recipes = [
     (90, 'Open and drain', 0),
     (120, 'Serve once drained', 0),
   ],
+    valveChanges: {0: Valve.open, 2: Valve.closed, 3: Valve.open},
     source: 'https://www.youtube.com/watch?v=wCNxPYyGWoo',
     notes: 'K-Ultra 7.0, medium-coarse. OpenBrew suggests 93°C. Finish around 1:45–2:00.',
     reference: Grinder.kUltra,
@@ -394,6 +413,7 @@ const recipes = [
     (120, 'Open and drain', 0),
     (180, 'Serve once drained', 0),
   ],
+    valveChanges: {0: Valve.open, 1: Valve.closed, 2: Valve.open},
     source: 'https://coffeechronicler.com/hario-switch/',
     notes: 'The earlier closure extends immersion. OpenBrew suggests 93°C.',
   ),
@@ -404,6 +424,7 @@ const recipes = [
     (105, 'Open and drain', 0),
     (180, 'Remove dripper and taste', 0),
   ],
+    valveChanges: {0: Valve.open, 2: Valve.closed, 3: Valve.open},
     source: 'https://klaire.codes/coffee/coffee/tetsu-kasuya-hario-switch-god-devil/',
     notes: 'Grind relatively fine. Prepare water at both 90°C and 70°C.',
   ),
@@ -414,6 +435,7 @@ const recipes = [
     (110, 'Open and drain', 0),
     (150, 'Serve once drained', 0),
   ],
+    valveChanges: {0: Valve.closed, 1: Valve.open, 2: Valve.closed, 3: Valve.open},
     source: 'https://www.hario-europe.com/blogs/hario-community/interview-with-ryan-wibawa-switch-recipe',
     notes: 'Medium grind. Prepare 86°C and 92°C water. One clock includes the first 5-second drain and 65-second second steep.',
   ),
@@ -424,6 +446,7 @@ const recipes = [
     (150, 'Open and drain', 0),
     (240, 'Close and lift off the brewer', 0),
   ],
+    valveChanges: {0: Valve.open, 2: Valve.closed, 3: Valve.open, 4: Valve.closed},
     source: 'https://help.partnerscoffee.com/en-US/hario-switch-413861',
     notes: 'Medium-fine grind. Use small circles. OpenBrew picks 93°C within the published range.',
   ),
@@ -432,6 +455,7 @@ const recipes = [
     (45, 'Open • continue pouring to', 1),
     (120, 'Serve once drained', 0),
   ],
+    valveChanges: {0: Valve.closed, 1: Valve.open},
     source: 'https://lacabra.com/pages/hario-switch-brew-guide',
     notes: 'Medium-coarse grind. Release the bloom as you begin the second pour.',
   ),
@@ -441,6 +465,7 @@ const recipes = [
     (120, 'Open and swirl gently', 0),
     (180, 'Serve once drained', 0),
   ],
+    valveChanges: {0: Valve.closed, 2: Valve.open},
     source: 'https://www.hario.co.uk/pages/brew-guides-switch',
     notes: 'Medium grind, 92–94°C. Use a cone large enough for the full immersion volume.',
   ),
@@ -452,6 +477,7 @@ const recipes = [
     (130, 'Open and drain', 0),
     (160, 'Serve once drained', 0),
   ],
+    valveChanges: {0: Valve.closed, 2: Valve.open, 3: Valve.closed, 4: Valve.open},
     source: 'https://www.reddit.com/r/pourover/comments/1o0ltl5/',
     notes: 'C40 MK4 at 21 clicks. For pour four, wait until the water reaches the bed, around 1:35–1:40.',
     reference: Grinder.c40,
@@ -463,6 +489,7 @@ const recipes = [
     (105, 'Open and drain', 0),
     (150, 'Blend reserved bloom to taste', 0),
   ],
+    valveChanges: {0: Valve.closed, 1: Valve.open, 2: Valve.closed, 3: Valve.open},
     source: 'https://www.reddit.com/r/pourover/comments/tc5jd1/',
     notes: 'C40 at 16 clicks. Use a fast filter and two cups. Keep the cumulative water count when swapping cups.',
     reference: Grinder.c40,

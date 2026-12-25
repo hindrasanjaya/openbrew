@@ -1,10 +1,9 @@
-import 'dart:async';
-
 import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import 'brew.dart';
+import 'brew_timer.dart';
 import 'dial_control.dart';
 import 'palette.dart';
 import 'selection.dart';
@@ -66,44 +65,6 @@ class _HomeState extends State<Home> {
   );
   Recipe recipe = recipes.first;
   late int grams = recipe.dose;
-  final watch = Stopwatch();
-  Timer? ticker;
-  int elapsed = 0;
-
-  void reset() {
-    ticker?.cancel();
-    watch.stop();
-    watch.reset();
-    elapsed = 0;
-  }
-
-  void toggle() {
-    setState(() {
-      if (watch.isRunning) {
-        watch.stop();
-        ticker?.cancel();
-      } else {
-        watch.start();
-        ticker = Timer.periodic(const Duration(milliseconds: 200), (_) {
-          final next = watch.elapsed.inSeconds;
-          if (elapsed == next) return;
-          setState(() {
-            elapsed = next.clamp(0, recipe.steps.last.$1);
-            if (elapsed == recipe.steps.last.$1) {
-              watch.stop();
-              ticker?.cancel();
-            }
-          });
-        });
-      }
-    });
-  }
-
-  @override
-  void dispose() {
-    ticker?.cancel();
-    super.dispose();
-  }
 
   Widget picker(String label, Grinder value, ValueChanged<Grinder> change) =>
       SelectionField<Grinder>(
@@ -225,100 +186,72 @@ class _HomeState extends State<Home> {
     });
   }
 
-  List<Widget> brew() {
-    final active = recipe.steps.lastIndexWhere((s) => s.$1 <= elapsed);
-    final done = active == recipe.steps.length - 1;
-    final locked = watch.isRunning || watch.elapsedMicroseconds > 0;
-    return [
-      if (!locked) ...[
-        SelectionField<String>(
-          label: 'Brewer',
-          icon: Icons.coffee_outlined,
-          current: recipe.brewer,
-          options: byBrewer.keys.toList(),
-          title: (brewer) => brewer,
-          detail: (brewer) => '${byBrewer[brewer]!.length} recipes',
-          onChanged: (brewer) => selectRecipe(byBrewer[brewer]!.first),
-        ),
-        SelectionField<Recipe>(
-          label: 'Recipe',
-          contextLabel: '${recipe.brewer} recipes',
-          icon: Icons.menu_book_outlined,
-          current: recipe,
-          options: byBrewer[recipe.brewer]!,
-          title: (r) => r.name,
-          detail: (r) =>
-              '${r.dose} g   •   1:${r.ratioLabel}   •   ${clock(r.steps.last.$1)}',
-          onChanged: selectRecipe,
-        ),
-        panel(
-          '${recipe.water(grams)} g water',
-          '1:${recipe.ratioLabel}   •   ${recipe.temperature}°C',
-        ),
-        adjust(
-          'g coffee',
-          grams,
-          8,
-          recipe.brewer == 'AeroPress' ? 16 : 20,
-          (v) => grams = v,
-        ),
-        picker('Grinder', grinder, (g) => grinder = g),
-        Text(
-          '${grinder.setting(recipe.reference.convert(recipe.clicks, grinder))} from zero • starting estimate',
-        ),
-        if (recipe.source != null)
-          ExpansionTile(
-            key: ValueKey(recipe.name),
-            title: const Text('Recipe notes & source'),
-            children: [
-              Text(recipe.notes!),
-              SelectableText(recipe.source!),
-            ],
-          ),
-      ] else
-        panel(clock(elapsed), recipe.instruction(active, grams)),
-      Row(
+  List<Widget> brew() => [
+    SelectionField<String>(
+      label: 'Brewer',
+      icon: Icons.coffee_outlined,
+      current: recipe.brewer,
+      options: byBrewer.keys.toList(),
+      title: (brewer) => brewer,
+      detail: (brewer) => '${byBrewer[brewer]!.length} recipes',
+      onChanged: (brewer) => selectRecipe(byBrewer[brewer]!.first),
+    ),
+    SelectionField<Recipe>(
+      label: 'Recipe',
+      contextLabel: '${recipe.brewer} recipes',
+      icon: Icons.menu_book_outlined,
+      current: recipe,
+      options: byBrewer[recipe.brewer]!,
+      title: (r) => r.name,
+      detail: (r) =>
+          '${r.dose} g   •   1:${r.ratioLabel}   •   ${clock(r.steps.last.$1)}',
+      onChanged: selectRecipe,
+    ),
+    panel(
+      '${recipe.water(grams)} g water',
+      '1:${recipe.ratioLabel}   •   ${recipe.temperature}°C',
+    ),
+    adjust(
+      'g coffee',
+      grams,
+      8,
+      recipe.brewer == 'AeroPress' ? 16 : 20,
+      (v) => grams = v,
+    ),
+    picker('Grinder', grinder, (g) => grinder = g),
+    Text(
+      '${grinder.setting(recipe.reference.convert(recipe.clicks, grinder))} from zero • starting estimate',
+    ),
+    if (recipe.source != null)
+      ExpansionTile(
+        key: ValueKey(recipe.name),
+        title: const Text('Recipe notes & source'),
         children: [
-          Expanded(
-            child: FilledButton.icon(
-              onPressed: done ? null : toggle,
-              icon: Icon(watch.isRunning ? Icons.pause : Icons.play_arrow),
-              label: Text(
-                done
-                    ? 'Finished'
-                    : watch.isRunning
-                    ? 'Pause'
-                    : locked
-                    ? 'Resume'
-                    : 'Start brewing',
-              ),
-            ),
-          ),
-          if (locked)
-            TextButton(
-              onPressed: () => setState(reset),
-              child: const Text('Reset'),
-            ),
+          Text(recipe.notes!),
+          SelectableText(recipe.source!),
         ],
       ),
-      for (final (i, step) in recipe.steps.indexed)
-        Row(
-          children: [
-            SizedBox(width: 60, child: Text(clock(step.$1))),
-            Expanded(
-              child: Text(
-                recipe.instruction(i, grams),
-                style: TextStyle(
-                  fontWeight: locked && active == i
-                      ? FontWeight.bold
-                      : FontWeight.normal,
-                ),
-              ),
-            ),
-          ],
+    FilledButton.icon(
+      onPressed: () => Navigator.of(context).push<void>(
+        MaterialPageRoute<void>(
+          builder: (_) => BrewTimer(
+            recipe: recipe,
+            grams: grams,
+            storage: widget.storage,
+          ),
         ),
-    ];
-  }
+      ),
+      icon: const Icon(Icons.play_arrow),
+      label: const Text('Start brewing'),
+    ),
+    for (final (i, step) in recipe.steps.indexed)
+      Row(
+        children: [
+          SizedBox(width: 60, child: Text(clock(step.$1))),
+          Expanded(child: Text(recipe.instruction(i, grams))),
+        ],
+      ),
+  ];
 
   List<Widget> equipment() => [
     const Text(

@@ -21,6 +21,12 @@
 
 > **Try it with the Hario Switch** · Choose *Coffee Chronicler · Half & half* and set the dose to **15 g**. At 1:16, you'll use **240 g** of water. Pour to 120 g with the switch open. At 0:45, close it and pour until the scale reads 240 g. Open at 2:00 and let it drain.
 
+## Guided brewing
+
+Tap **Start brewing** for a countdown to the next step. The ring tracks the entire brew. For example, when the scale reads 150 g and the next target is 240 g, add 90 g. Switch recipes also show the valve position.
+
+The timer runs offline. Sound and vibration can be toggled separately and follow device settings. Keep the timer visible for cues. Switching apps releases the screen lock override and suppresses cues until you return. Elapsed time catches up when the app resumes. Pause freezes the countdown. Reset or going back ends the session.
+
 ## Recipe library
 
 **27 recipes · 6 brewers**
