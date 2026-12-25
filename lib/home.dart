@@ -1,0 +1,353 @@
+import 'dart:async';
+
+import 'package:material_ui/material_ui.dart';
+import 'package:shared_preferences/shared_preferences.dart';
+
+import 'brew.dart';
+
+const pine = Color(0xff163f37);
+const cream = Color(0xfffaf6ec);
+const gold = Color(0xffffc46b);
+
+class OpenBrew extends StatelessWidget {
+  const OpenBrew(this.storage, {super.key});
+  final SharedPreferences storage;
+
+  @override
+  Widget build(BuildContext context) => MaterialApp(
+    debugShowCheckedModeBanner: false,
+    title: 'OpenBrew',
+    theme: ThemeData(
+      scaffoldBackgroundColor: cream,
+      colorScheme: ColorScheme.fromSeed(
+        seedColor: pine,
+        primary: pine,
+        surface: cream,
+      ),
+      textTheme: const TextTheme(
+        headlineMedium: TextStyle(fontWeight: FontWeight.w800, color: pine),
+      ),
+    ),
+    home: Home(storage),
+  );
+}
+
+class Home extends StatefulWidget {
+  const Home(this.storage, {super.key});
+  final SharedPreferences storage;
+  @override
+  State<Home> createState() => _HomeState();
+}
+
+class _HomeState extends State<Home> {
+  late final stars = (widget.storage.getStringList('stars') ?? []).toSet();
+  int page = 0, clicks = 45;
+  Grinder source = Grinder.q2, target = Grinder.xPro;
+  late Grinder grinder = Grinder.values.firstWhere(
+    (g) => stars.contains(g.name),
+    orElse: () => Grinder.q2,
+  );
+  Recipe recipe = recipes.first;
+  late int grams = recipe.dose;
+  final watch = Stopwatch();
+  Timer? ticker;
+  int elapsed = 0;
+
+  void reset() {
+    ticker?.cancel();
+    watch.stop();
+    watch.reset();
+    elapsed = 0;
+  }
+
+  void toggle() {
+    setState(() {
+      if (watch.isRunning) {
+        watch.stop();
+        ticker?.cancel();
+      } else {
+        watch.start();
+        ticker = Timer.periodic(const Duration(milliseconds: 200), (_) {
+          final next = watch.elapsed.inSeconds;
+          if (elapsed == next) return;
+          setState(() {
+            elapsed = next.clamp(0, recipe.steps.last.$1);
+            if (elapsed == recipe.steps.last.$1) {
+              watch.stop();
+              ticker?.cancel();
+            }
+          });
+        });
+      }
+    });
+  }
+
+  @override
+  void dispose() {
+    ticker?.cancel();
+    super.dispose();
+  }
+
+  Widget picker(String label, Grinder value, ValueChanged<Grinder> change) =>
+      InputDecorator(
+        decoration: InputDecoration(
+          labelText: label,
+          border: const OutlineInputBorder(),
+        ),
+        child: DropdownButtonHideUnderline(
+          child: DropdownButton<Grinder>(
+            value: value,
+            isDense: true,
+            isExpanded: true,
+            items: [
+              for (final g in Grinder.values)
+                DropdownMenuItem(
+                  value: g,
+                  child: Text(
+                    '${stars.contains(g.name) ? "★ " : ""}${g.label}',
+                  ),
+                ),
+            ],
+            onChanged: (g) => setState(() => change(g!)),
+          ),
+        ),
+      );
+
+  Widget adjust(
+    String unit,
+    int value,
+    int min,
+    int max,
+    ValueChanged<int> change,
+  ) => Row(
+    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+    children: [
+      IconButton.outlined(
+        tooltip: 'Decrease $unit',
+        onPressed: value > min ? () => setState(() => change(value - 1)) : null,
+        icon: const Icon(Icons.remove),
+      ),
+      Text('$value $unit', style: Theme.of(context).textTheme.titleLarge),
+      IconButton.outlined(
+        tooltip: 'Increase $unit',
+        onPressed: value < max ? () => setState(() => change(value + 1)) : null,
+        icon: const Icon(Icons.add),
+      ),
+    ],
+  );
+
+  Widget panel(String title, String detail) => Container(
+    padding: const EdgeInsets.all(22),
+    decoration: BoxDecoration(
+      color: pine,
+      borderRadius: BorderRadius.circular(24),
+    ),
+    child: Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Text(
+          title,
+          style: const TextStyle(
+            fontSize: 29,
+            fontWeight: FontWeight.bold,
+            color: cream,
+          ),
+        ),
+        const SizedBox(height: 8),
+        Text(detail, style: const TextStyle(color: gold, fontSize: 16)),
+      ],
+    ),
+  );
+
+  List<Widget> converter() => [
+    picker('From', source, (g) {
+      source = g;
+      clicks = clicks.clamp(2, source.travel == 12.5 ? 180 : 90);
+    }),
+    adjust(
+      'clicks',
+      clicks,
+      2,
+      source.travel == 12.5 ? 180 : 90,
+      (v) => clicks = v,
+    ),
+    Slider(
+      min: 2,
+      max: source.travel == 12.5 ? 180 : 90,
+      value: clicks.toDouble(),
+      onChanged: (v) => setState(() => clicks = v.round()),
+    ),
+    picker('To', target, (g) => target = g),
+    panel('≈ ${source.convert(clicks, target)} clicks', target.label),
+    const Text(
+      'Count clicks from calibrated zero. Estimates match burr travel only. Particle size and taste can vary. Check your grinder’s usable range.',
+    ),
+  ];
+
+  List<Widget> brew() {
+    final active = recipe.steps.lastIndexWhere((s) => s.$1 <= elapsed);
+    final done = active == recipe.steps.length - 1;
+    final locked = watch.isRunning || watch.elapsedMicroseconds > 0;
+    return [
+      if (!locked) ...[
+        Wrap(
+          spacing: 6,
+          children: [
+            for (final brewer in recipes.map((r) => r.brewer).toSet())
+              ChoiceChip(
+                label: Text(brewer),
+                selected: recipe.brewer == brewer,
+                onSelected: (_) => setState(() {
+                  recipe = recipes.firstWhere((r) => r.brewer == brewer);
+                  grams = recipe.dose;
+                }),
+              ),
+          ],
+        ),
+        DropdownButton<Recipe>(
+          isExpanded: true,
+          value: recipe,
+          items: [
+            for (final r in recipes.where((r) => r.brewer == recipe.brewer))
+              DropdownMenuItem(value: r, child: Text(r.name)),
+          ],
+          onChanged: (r) => setState(() {
+            recipe = r!;
+            grams = recipe.dose;
+          }),
+        ),
+        panel(
+          '${grams * recipe.ratio} g water',
+          '1:${recipe.ratio}   •   ${recipe.temperature}°C',
+        ),
+        adjust(
+          'g coffee',
+          grams,
+          8,
+          recipe.brewer == 'AeroPress' ? 16 : 20,
+          (v) => grams = v,
+        ),
+        picker('Grinder', grinder, (g) => grinder = g),
+        Text(
+          '≈ ${Grinder.q2.convert(recipe.clicks, grinder)} clicks from zero • starting estimate',
+        ),
+      ] else
+        panel(clock(elapsed), recipe.instruction(active, grams)),
+      Row(
+        children: [
+          Expanded(
+            child: FilledButton.icon(
+              onPressed: done ? null : toggle,
+              icon: Icon(watch.isRunning ? Icons.pause : Icons.play_arrow),
+              label: Text(
+                done
+                    ? 'Finished'
+                    : watch.isRunning
+                    ? 'Pause'
+                    : locked
+                    ? 'Resume'
+                    : 'Start brewing',
+              ),
+            ),
+          ),
+          if (locked)
+            TextButton(
+              onPressed: () => setState(reset),
+              child: const Text('Reset'),
+            ),
+        ],
+      ),
+      for (final (i, step) in recipe.steps.indexed)
+        Row(
+          children: [
+            SizedBox(width: 60, child: Text(clock(step.$1))),
+            Expanded(
+              child: Text(
+                recipe.instruction(i, grams),
+                style: TextStyle(
+                  fontWeight: locked && active == i
+                      ? FontWeight.bold
+                      : FontWeight.normal,
+                ),
+              ),
+            ),
+          ],
+        ),
+    ];
+  }
+
+  List<Widget> equipment() => [
+    const Text(
+      'Star your grinders to highlight them in recipes and conversions.',
+    ),
+    for (final g in Grinder.values)
+      ListTile(
+        tileColor: Colors.white,
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
+        title: Text(g.label),
+        subtitle: Text('${g.travel} μm travel per click'),
+        trailing: Icon(
+          stars.contains(g.name) ? Icons.star : Icons.star_outline,
+          color: pine,
+        ),
+        onTap: () async {
+          setState(() {
+            if (!stars.remove(g.name)) {
+              stars.add(g.name);
+              grinder = g;
+            }
+          });
+          await widget.storage.setStringList('stars', stars.toList());
+        },
+      ),
+  ];
+
+  @override
+  Widget build(BuildContext context) => Scaffold(
+    body: SafeArea(
+      child: Center(
+        child: ConstrainedBox(
+          constraints: const BoxConstraints(maxWidth: 560),
+          child: ListView(
+            key: ValueKey(page),
+            padding: const EdgeInsets.all(20),
+            children: [
+              const Row(
+                children: [
+                  Icon(Icons.coffee, color: pine),
+                  SizedBox(width: 8),
+                  Text(
+                    'OpenBrew',
+                    style: TextStyle(fontWeight: FontWeight.bold),
+                  ),
+                ],
+              ),
+              const SizedBox(height: 20),
+              Text(
+                ['Brew a cup', 'Convert grind', 'My grinders'][page],
+                style: Theme.of(context).textTheme.headlineMedium,
+              ),
+              for (final item in [brew, converter, equipment][page]())
+                Padding(padding: const EdgeInsets.only(top: 16), child: item),
+            ],
+          ),
+        ),
+      ),
+    ),
+    bottomNavigationBar: NavigationBar(
+      selectedIndex: page,
+      onDestinationSelected: (i) => setState(() => page = i),
+      destinations: const [
+        NavigationDestination(
+          icon: Icon(Icons.menu_book_outlined),
+          label: 'Recipes',
+        ),
+        NavigationDestination(icon: Icon(Icons.swap_horiz), label: 'Convert'),
+        NavigationDestination(
+          icon: Icon(Icons.star_outline),
+          label: 'Grinders',
+        ),
+      ],
+    ),
+  );
+}

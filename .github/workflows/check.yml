@@ -1,0 +1,22 @@
+name: Check OpenBrew
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  check:
+    strategy:
+      matrix:
+        os: [ubuntu-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+      - run: flutter pub get
+      - run: flutter analyze
+      - run: flutter test
+      - if: runner.os == 'Linux'
+        run: flutter build apk --debug
+      - if: runner.os == 'macOS'
+        run: flutter build ios --simulator --debug
