@@ -1,17 +1,31 @@
-# OpenBrew
+![OpenBrew — A pocket guide to better coffee](docs/openbrew.svg)
 
-An offline coffee brewing companion for Android and iOS. Built with Flutter. No account or backend required.
+<p align="center">
+  <strong>Android &amp; iOS</strong> · Flutter · Works offline · Apache 2.0
+</p>
+<p align="center">
+  <a href="#first-cup">First cup</a> ·
+  <a href="#recipe-library">Recipes</a> ·
+  <a href="#grinder-guide">Grinders &amp; sources</a> ·
+  <a href="#run-locally">Run locally</a> ·
+  <a href="CONTRIBUTING.md">Contribute</a>
+</p>
 
-## Brew your first cup
+## First cup
 
-1. Open **Grinders** and star your equipment. Favorites are saved locally.
-2. In **Recipes**, choose a brewer and one of its three recipes. Adjust the coffee dose and select a grinder. Water and cumulative pour targets scale with your dose. Use a brewer with enough capacity.
-3. Fit and rinse the filter if needed, add your coffee, tare the scale and tap **Start brewing**. Follow the timer. Keep the app visible for step changes.
-4. Use **Convert** to estimate settings between grinders.
+**OpenBrew** scales a coffee recipe to your dose, estimates a setting for your grinder and walks you through each pour. Your starred grinders stay on your device. No sign-in required.
+
+| ① Pick your grinder | ② Scale the recipe | ③ Follow the timer |
+| --- | --- | --- |
+| Star your gear in **Grinders**. | Choose a brewer, recipe and coffee weight in **Recipes**. | Tare your scale, tap **Start brewing** and keep the app visible. |
+
+> **Try it with the Hario Switch** · Choose *Half & half* and set the dose to **15 g**. At 1:16, you'll use **240 g** of water. Pour to 120 g with the switch open. At 0:45, close it and pour until the scale reads 240 g. Open at 2:00 and let it drain.
 
 ## Recipe library
 
-These 18 original OpenBrew recipes use cumulative water targets. Choose a vessel large enough for the full dose. Drain times are estimates.
+**18 original recipes · 6 brewers**
+
+Pour targets are cumulative. Choose a vessel that fits the full dose and allow extra time for drawdown if needed.
 
 | Brewer | Recipes |
 | --- | --- |
@@ -22,40 +36,95 @@ These 18 original OpenBrew recipes use cumulative water targets. Choose a vessel
 | Clever Dripper | Easy immersion, Split steep, Gentle bloom |
 | Kalita Wave | Low pulses, Slow spiral, Three equal pours |
 
-## How conversion works
+## Grinder guide
 
-Count clicks from calibrated zero. OpenBrew multiplies the source clicks by the axial burr movement per click, divides by the target movement and rounds to a whole click. For example, 45 JX clicks correspond to 90 JX-Pro clicks of mechanical travel.
+**31 settings · 5 brands** · Open a brand below for specifications and citations. In the app, tap ⓘ beside a grinder to copy its source URL.
 
-| Model | Travel per click | Manufacturer reference |
+### How conversion works
+
+In **Convert**, count from calibrated zero. OpenBrew multiplies the source setting by its nominal adjustment per step, divides by the target adjustment and rounds to a whole step. For example, **24 standard C40 clicks ≈ 48 Red Clix clicks**.
+
+> [!NOTE]
+> Micrometers (μm) here describe adjustment increments. Actual particle size depends on the burrs, alignment and coffee. Manufacturers may measure increments differently. Treat conversions and untested recipe settings as starting points. Check your grinder's physical limits before adjusting. The slider spans up to 2.25 mm of nominal movement.
+
+<details>
+<summary><strong>Timemore</strong> · 5 settings</summary>
+
+| Model | μm per click | Source |
 | --- | ---: | --- |
-| 1Zpresso Q2 | 25 μm | [Manufacturer](https://1zpresso.coffee/manual-q-jp/) |
-| 1Zpresso X-Pro | 12.5 μm | [Manufacturer](https://1zpresso.coffee/wp-content/uploads/2022/08/X-Pro-User-Manual.pdf) |
-| 1Zpresso JX | 25 μm | [Manufacturer](https://1zpresso.coffee/jx-vs-jxpro/) |
-| 1Zpresso JX-Pro | 12.5 μm | [Manufacturer](https://1zpresso.coffee/jx-vs-jxpro/) |
-| 1Zpresso J-Max | 8.8 μm | [Manufacturer](https://1zpresso.coffee/wp-content/uploads/2021/08/J-Max-User-Manual-20210819.pdf) |
-| 1Zpresso J-Ultra | 8 μm | [Manufacturer](https://1zpresso.coffee/j-ultra/) |
-| 1Zpresso K-Ultra | 20 μm | [Manufacturer](https://1zpresso.coffee/manual-kultra-en/) |
-| 1Zpresso X-Ultra | 12.5 μm | [Manufacturer](https://1zpresso.coffee/manual-xultra-en/) |
-| 1Zpresso ZP6 Special | 22 μm | [Manufacturer](https://1zpresso.coffee/product/zp6-special/) |
-| 1Zpresso K-Pro | 22 μm | [Manufacturer](https://1zpresso.coffee/k/) |
-| 1Zpresso K-Max | 22 μm | [Manufacturer](https://1zpresso.coffee/k/) |
-| 1Zpresso K-Plus | 22 μm | [Manufacturer](https://1zpresso.coffee/k/) |
-| KINGrinder K0 | 18 μm | [Manufacturer](https://www.kingrinder.com/blog/comparison) |
-| KINGrinder K1 | 18 μm | [Manufacturer](https://www.kingrinder.com/blog/comparison) |
-| KINGrinder K2 | 18 μm | [Manufacturer](https://www.kingrinder.com/blog/comparison) |
-| KINGrinder K3 | 18 μm | [Manufacturer](https://www.kingrinder.com/blog/comparison) |
-| KINGrinder K4 | 16 μm | [Manufacturer](https://www.kingrinder.com/blog/comparison) |
-| KINGrinder K5 | 18 μm | [Manufacturer](https://www.kingrinder.com/blog/comparison) |
-| KINGrinder K6 | 16 μm | [Manufacturer](https://www.kingrinder.com/blog/comparison) |
-| KINGrinder P0 | 33.3 μm | [Manufacturer](https://www.kingrinder.com/p) |
-| KINGrinder P1 | 33.3 μm | [Manufacturer](https://www.kingrinder.com/p) |
-| KINGrinder P2 | 33.3 μm | [Manufacturer](https://www.kingrinder.com/p) |
+| C3 Classic | 83.3 | [Timemore C3 Classic](https://www.timemore.com/collections/manual-grinders/products/c3-series) |
+| C3 ESP | 23.3 | [Timemore C3 ESP](https://www.timemore.com/collections/manual-grinders/products/c3-series) |
+| C5 Pro | 31 | [Timemore C5 Pro](https://www.timemore.com/collections/manual-grinders/products/timemore-manual-coffee-grinder-chestnut-c5-series) |
+| C5 ESP Pro | 15 | [Timemore C5 ESP Pro](https://www.timemore.com/collections/manual-grinders/products/timemore-manual-coffee-grinder-chestnut-c5-series) |
+| S5 Pro | 15 | [Timemore S5 Pro](https://www.timemore.com/products/timemore-manual-coffee-grinder-chestnut-s5-pro) |
 
-## Data sources and licensing
+</details>
 
-OpenBrew compiled these 22 entries directly from manufacturer specifications. No third-party open-source dataset was imported. Apache 2.0 covers OpenBrew's code. Linked manuals and product pages remain with their respective owners. Use the info button beside a grinder to view its citation offline and copy the URL.
+<details>
+<summary><strong>Comandante</strong> · 2 settings</summary>
 
-The slider covers up to 2.25 mm of nominal movement. This interface limit does not describe a grinder's physical stops. Burr geometry, alignment and coffee affect the grounds. These are starting estimates. Check the usable adjustment range in your manual and dial in by taste. Recipe settings have yet to be validated by tasting.
+The standard C40 value is a community estimate of vertical movement. Comandante confirms that Red Clix doubles the click count. We divide the estimated movement by two.
+
+| Model | μm per click | Source |
+| --- | ---: | --- |
+| C40 | 58 | [Community estimate](https://www.reddit.com/r/1zpresso/comments/14f3qrk/) |
+| C40 Red Clix | 29 | [Red Clix ratio](https://comandantegrinder.com/products/red-clix-drivetrain-set) |
+
+</details>
+
+<details>
+<summary><strong>Kinu</strong> · 2 settings</summary>
+
+The M47 is stepless. OpenBrew rounds to whole dial divisions. Intermediate positions are possible.
+
+| Model | μm per division | Source |
+| --- | ---: | --- |
+| M47 Traveler | 10 | [Kinu M47 Traveler](https://kinugrinders.com/products/m47-traveler) |
+| M47 Rebel | 10 | [Kinu M47 Rebel](https://kinugrinders.com/products/m47-rebel) |
+
+</details>
+
+<details>
+<summary><strong>1Zpresso</strong> · 12 settings</summary>
+
+| Model | μm per click | Source |
+| --- | ---: | --- |
+| Q2 | 25 | [1Zpresso Q2](https://1zpresso.coffee/manual-q-jp/) |
+| X-Pro | 12.5 | [1Zpresso X-Pro](https://1zpresso.coffee/wp-content/uploads/2022/08/X-Pro-User-Manual.pdf) |
+| JX | 25 | [1Zpresso JX](https://1zpresso.coffee/jx-vs-jxpro/) |
+| JX-Pro | 12.5 | [1Zpresso JX-Pro](https://1zpresso.coffee/jx-vs-jxpro/) |
+| J-Max | 8.8 | [1Zpresso J-Max](https://1zpresso.coffee/wp-content/uploads/2021/08/J-Max-User-Manual-20210819.pdf) |
+| J-Ultra | 8 | [1Zpresso J-Ultra](https://1zpresso.coffee/j-ultra/) |
+| K-Ultra | 20 | [1Zpresso K-Ultra](https://1zpresso.coffee/manual-kultra-en/) |
+| X-Ultra | 12.5 | [1Zpresso X-Ultra](https://1zpresso.coffee/manual-xultra-en/) |
+| ZP6 Special | 22 | [1Zpresso ZP6 Special](https://1zpresso.coffee/product/zp6-special/) |
+| K-Pro | 22 | [1Zpresso K-Pro](https://1zpresso.coffee/k/) |
+| K-Max | 22 | [1Zpresso K-Max](https://1zpresso.coffee/k/) |
+| K-Plus | 22 | [1Zpresso K-Plus](https://1zpresso.coffee/k/) |
+
+</details>
+
+<details>
+<summary><strong>KINGrinder</strong> · 10 settings</summary>
+
+| Model | μm per click | Source |
+| --- | ---: | --- |
+| K0 | 18 | [KINGrinder K0](https://www.kingrinder.com/blog/comparison) |
+| K1 | 18 | [KINGrinder K1](https://www.kingrinder.com/blog/comparison) |
+| K2 | 18 | [KINGrinder K2](https://www.kingrinder.com/blog/comparison) |
+| K3 | 18 | [KINGrinder K3](https://www.kingrinder.com/blog/comparison) |
+| K4 | 16 | [KINGrinder K4](https://www.kingrinder.com/blog/comparison) |
+| K5 | 18 | [KINGrinder K5](https://www.kingrinder.com/blog/comparison) |
+| K6 | 16 | [KINGrinder K6](https://www.kingrinder.com/blog/comparison) |
+| P0 | 33.3 | [KINGrinder P0](https://www.kingrinder.com/p) |
+| P1 | 33.3 | [KINGrinder P1](https://www.kingrinder.com/p) |
+| P2 | 33.3 | [KINGrinder P2](https://www.kingrinder.com/p) |
+
+</details>
+
+### Credits
+
+OpenBrew uses published specifications and the community estimate credited above. No third-party open-source dataset was imported. Linked manuals, product pages and community posts belong to their respective authors.
 
 ## Run locally
 
