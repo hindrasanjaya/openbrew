@@ -5,6 +5,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import 'brew.dart';
+import 'selection.dart';
 
 const pine = Color(0xff163f37);
 const cream = Color(0xfffaf6ec);
@@ -130,28 +131,20 @@ class _HomeState extends State<Home> {
   }
 
   Widget picker(String label, Grinder value, ValueChanged<Grinder> change) =>
-      InputDecorator(
-        decoration: InputDecoration(
-          labelText: label,
-          border: const OutlineInputBorder(),
-        ),
-        child: DropdownButtonHideUnderline(
-          child: DropdownButton<Grinder>(
-            value: value,
-            isDense: true,
-            isExpanded: true,
-            items: [
-              for (final g in Grinder.values)
-                DropdownMenuItem(
-                  value: g,
-                  child: Text(
-                    '${stars.contains(g.name) ? "★ " : ""}${g.label}',
-                  ),
-                ),
-            ],
-            onChanged: (g) => setState(() => change(g!)),
-          ),
-        ),
+      SelectionField<Grinder>(
+        label: label,
+        searchNoun: 'grinder',
+        contextLabel: label == 'Grinder' ? 'Choose grinder' : '$label grinder',
+        icon: Icons.settings_outlined,
+        current: value,
+        options: [
+          for (final starred in [true, false])
+            for (final g in Grinder.values)
+              if (stars.contains(g.name) == starred) g,
+        ],
+        title: (g) => '${stars.contains(g.name) ? "★ " : ""}${g.label}',
+        detail: (g) => '${g.travel} μm / ${g.unit}',
+        onChanged: (g) => setState(() => change(g)),
       );
 
   Widget adjust(
@@ -225,37 +218,43 @@ class _HomeState extends State<Home> {
     ),
   ];
 
+  static final byBrewer = <String, List<Recipe>>{
+    for (final brewer in recipes.map((r) => r.brewer).toSet())
+      brewer: recipes.where((r) => r.brewer == brewer).toList(),
+  };
+
+  void selectRecipe(Recipe selected) {
+    setState(() {
+      recipe = selected;
+      grams = selected.dose;
+    });
+  }
+
   List<Widget> brew() {
     final active = recipe.steps.lastIndexWhere((s) => s.$1 <= elapsed);
     final done = active == recipe.steps.length - 1;
     final locked = watch.isRunning || watch.elapsedMicroseconds > 0;
     return [
       if (!locked) ...[
-        Wrap(
-          spacing: 6,
-          children: [
-            for (final brewer in recipes.map((r) => r.brewer).toSet())
-              ChoiceChip(
-                label: Text(brewer),
-                selected: recipe.brewer == brewer,
-                onSelected: (_) => setState(() {
-                  recipe = recipes.firstWhere((r) => r.brewer == brewer);
-                  grams = recipe.dose;
-                }),
-              ),
-          ],
+        SelectionField<String>(
+          label: 'Brewer',
+          icon: Icons.coffee_outlined,
+          current: recipe.brewer,
+          options: byBrewer.keys.toList(),
+          title: (brewer) => brewer,
+          detail: (brewer) => '${byBrewer[brewer]!.length} recipes',
+          onChanged: (brewer) => selectRecipe(byBrewer[brewer]!.first),
         ),
-        DropdownButton<Recipe>(
-          isExpanded: true,
-          value: recipe,
-          items: [
-            for (final r in recipes.where((r) => r.brewer == recipe.brewer))
-              DropdownMenuItem(value: r, child: Text(r.name, overflow: TextOverflow.ellipsis)),
-          ],
-          onChanged: (r) => setState(() {
-            recipe = r!;
-            grams = recipe.dose;
-          }),
+        SelectionField<Recipe>(
+          label: 'Recipe',
+          contextLabel: '${recipe.brewer} recipes',
+          icon: Icons.menu_book_outlined,
+          current: recipe,
+          options: byBrewer[recipe.brewer]!,
+          title: (r) => r.name,
+          detail: (r) =>
+              '${r.dose} g   •   1:${r.ratioLabel}   •   ${clock(r.steps.last.$1)}',
+          onChanged: selectRecipe,
         ),
         panel(
           '${recipe.water(grams)} g water',

@@ -94,6 +94,7 @@ void main() {
       await tester.pumpAndSettle();
     }
 
+    await tap('Brewer');
     await tap('Hario Switch');
     await tester.tap(find.byTooltip('Increase g coffee'));
     await tester.pumpAndSettle();
