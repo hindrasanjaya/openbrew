@@ -209,7 +209,7 @@ class _HomeState extends State<Home> {
           value: recipe,
           items: [
             for (final r in recipes.where((r) => r.brewer == recipe.brewer))
-              DropdownMenuItem(value: r, child: Text(r.name)),
+              DropdownMenuItem(value: r, child: Text(r.name, overflow: TextOverflow.ellipsis)),
           ],
           onChanged: (r) => setState(() {
             recipe = r!;
@@ -217,8 +217,8 @@ class _HomeState extends State<Home> {
           }),
         ),
         panel(
-          '${grams * recipe.ratio} g water',
-          '1:${recipe.ratio}   •   ${recipe.temperature}°C',
+          '${recipe.water(grams)} g water',
+          '1:${recipe.ratioLabel}   •   ${recipe.temperature}°C',
         ),
         adjust(
           'g coffee',
@@ -229,8 +229,17 @@ class _HomeState extends State<Home> {
         ),
         picker('Grinder', grinder, (g) => grinder = g),
         Text(
-          '${grinder.setting(Grinder.q2.convert(recipe.clicks, grinder))} from zero • starting estimate',
+          '${grinder.setting(recipe.reference.convert(recipe.clicks, grinder))} from zero • starting estimate',
         ),
+        if (recipe.source != null)
+          ExpansionTile(
+            key: ValueKey(recipe.name),
+            title: const Text('Recipe notes & source'),
+            children: [
+              Text(recipe.notes!),
+              SelectableText(recipe.source!),
+            ],
+          ),
       ] else
         panel(clock(elapsed), recipe.instruction(active, grams)),
       Row(

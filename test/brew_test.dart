@@ -34,7 +34,7 @@ void main() {
   });
 
   test('all recipes have timed steps and complete scaled pours', () {
-    expect(recipes, hasLength(18));
+    expect(recipes, hasLength(27));
     for (final recipe in recipes) {
       expect(recipe.steps.first.$1, 0);
       var previous = -1;
@@ -51,10 +51,30 @@ void main() {
       for (final dose in [8, recipe.dose, 16]) {
         expect(
           recipe.instruction(lastPour, dose),
-          endsWith('${recipe.ratio * dose} g'),
+          endsWith('${recipe.water(dose)} g'),
         );
       }
     }
+  });
+
+  test('Switch sources, reference grinders and fractional pours', () {
+    final sourced = recipes.where((r) => r.source != null);
+    expect(sourced, hasLength(10));
+    for (final r in sourced) {
+      expect(Uri.parse(r.source!).scheme, 'https');
+      expect(r.notes, isNotEmpty);
+    }
+    final sherry = recipes.firstWhere((r) => r.name.startsWith('Sherry'));
+    expect(sherry.reference, Grinder.kUltra);
+    expect(sherry.instruction(1, 16), endsWith('150 g'));
+    expect(sherry.instruction(2, 20), endsWith('300 g'));
+    final ryan = recipes.firstWhere((r) => r.name.startsWith('Ryan'));
+    expect(ryan.water(15), 220);
+    expect(ryan.instruction(2, 15), contains('92°C'));
+    expect(ryan.steps[3].$1, 110);
+    final cabra = recipes.firstWhere((r) => r.name.startsWith('La Cabra'));
+    expect(cabra.water(15), 250);
+    expect(cabra.water(18), 300);
   });
 
   test('Switch scales cumulative pours', () {

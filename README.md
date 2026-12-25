@@ -19,22 +19,28 @@
 | --- | --- | --- |
 | Star your gear in **Grinders**. | Choose a brewer, recipe and coffee weight in **Recipes**. | Tare your scale, tap **Start brewing** and keep the app visible. |
 
-> **Try it with the Hario Switch** · Choose *Half & half* and set the dose to **15 g**. At 1:16, you'll use **240 g** of water. Pour to 120 g with the switch open. At 0:45, close it and pour until the scale reads 240 g. Open at 2:00 and let it drain.
+> **Try it with the Hario Switch** · Choose *Coffee Chronicler · Half & half* and set the dose to **15 g**. At 1:16, you'll use **240 g** of water. Pour to 120 g with the switch open. At 0:45, close it and pour until the scale reads 240 g. Open at 2:00 and let it drain.
 
 ## Recipe library
 
-**18 original recipes · 6 brewers**
+**27 recipes · 6 brewers**
 
 Pour targets are cumulative. Choose a vessel that fits the full dose and allow extra time for drawdown if needed.
 
 | Brewer | Recipes |
 | --- | --- |
 | AeroPress | Morning press, Short & strong, Long steep |
-| Hario Switch | Half & half, Full immersion, Bloom then steep |
+| [Hario Switch](docs/hario-switch.md) | 12 recipes including Sherry Hsu, The Coffee Chronicler, Ryan Wibawa and Tetsu Kasuya |
 | V60 | Three pours, Steady pour, Five equal pours |
 | French press | Classic steep, Quiet settle, Rich cup |
 | Clever Dripper | Easy immersion, Split steep, Gentle bloom |
 | Kalita Wave | Low pulses, Slow spiral, Three equal pours |
+
+### [Explore the Hario Switch recipes →](docs/hario-switch.md)
+
+Try [Sherry Hsu’s three pours](https://www.youtube.com/watch?v=wCNxPYyGWoo) for a two-minute brew or compare [The Coffee Chronicler’s standard and sweet versions](https://coffeechronicler.com/hario-switch/). Both use two equal pours. Closing at 0:25 instead of 0:45 gives the coffee longer to steep.
+
+Open **Recipe notes & source** in the app for the original link and any adjustments. The guide includes ten sourced methods with step-by-step timers, alongside the app’s two other Switch recipes.
 
 ## Grinder guide
 

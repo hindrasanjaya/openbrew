@@ -196,10 +196,19 @@ class Recipe {
     this.ratio,
     this.clicks,
     this.temperature,
-    this.steps,
-  );
+    this.steps, {
+    this.source,
+    this.notes,
+    this.reference = Grinder.q2,
+  });
   final String brewer, name;
-  final int dose, ratio, clicks, temperature;
+  final int dose, clicks, temperature;
+  final num ratio;
+  final String? source, notes;
+  final Grinder reference;
+
+  String get ratioLabel => ratio is int ? '$ratio' : ratio.toStringAsFixed(2);
+  int water(int grams) => (grams * ratio).round();
   final List<(int, String, double)> steps;
 
   String instruction(int i, int grams) {
@@ -217,12 +226,15 @@ const recipes = [
     (90, 'Press slowly', 0),
     (120, 'Serve', 0),
   ]),
-  Recipe('Hario Switch', 'Half & half', 15, 16, 54, 93, [
+  Recipe('Hario Switch', 'Coffee Chronicler · Half & half', 15, 16, 54, 93, [
     (0, 'Open switch • pour to', .5),
     (45, 'Close switch • pour to', 1),
     (120, 'Open switch and drain', 0),
     (180, 'Serve', 0),
-  ]),
+  ],
+    source: 'https://coffeechronicler.com/hario-switch/',
+    notes: 'Standard timing, scaled to 15 g. OpenBrew suggests 93°C.',
+  ),
   Recipe('V60', 'Three pours', 18, 16, 50, 94, [
     (0, 'Bloom to', .2),
     (40, 'Pour to', .6),
@@ -321,6 +333,96 @@ const recipes = [
     (90, 'Pour to', 1),
     (195, 'Serve once drained', 0),
   ]),
+  Recipe('Hario Switch', 'Sherry Hsu · Sherrycipe', 16, 15, 70, 93, [
+    (0, 'Open • circle to', 50 / 240),
+    (30, 'Stay open • circle to', 150 / 240),
+    (60, 'Close • pour down the center to', 1),
+    (90, 'Open and drain', 0),
+    (120, 'Serve once drained', 0),
+  ],
+    source: 'https://www.youtube.com/watch?v=wCNxPYyGWoo',
+    notes: 'K-Ultra 7.0, medium-coarse. OpenBrew suggests 93°C. Finish around 1:45–2:00.',
+    reference: Grinder.kUltra,
+  ),
+  Recipe('Hario Switch', 'Coffee Chronicler · Sweet', 20, 16, 54, 93, [
+    (0, 'Open • pour to', 160 / 320),
+    (25, 'Close • pour to', 1),
+    (120, 'Open and drain', 0),
+    (180, 'Serve once drained', 0),
+  ],
+    source: 'https://coffeechronicler.com/hario-switch/',
+    notes: 'The earlier closure extends immersion. OpenBrew suggests 93°C.',
+  ),
+  Recipe('Hario Switch', 'Tetsu Kasuya · Devil', 20, 14, 40, 90, [
+    (0, 'Open • bloom at 90°C to', 60 / 280),
+    (30, 'Stay open • pour at 90°C to', 120 / 280),
+    (75, 'Close • use 70°C water to reach', 1),
+    (105, 'Open and drain', 0),
+    (180, 'Remove dripper and taste', 0),
+  ],
+    source: 'https://klaire.codes/coffee/coffee/tetsu-kasuya-hario-switch-god-devil/',
+    notes: 'Grind relatively fine. Prepare water at both 90°C and 70°C.',
+  ),
+  Recipe('Hario Switch', 'Ryan Wibawa · Two steeps', 15, 220 / 15, 50, 86, [
+    (0, 'Close • use 86°C water to reach', 100 / 220),
+    (40, 'Open for about 5 seconds', 0),
+    (45, 'Close • use 92°C water to reach', 1),
+    (110, 'Open and drain', 0),
+    (150, 'Serve once drained', 0),
+  ],
+    source: 'https://www.hario-europe.com/blogs/hario-community/interview-with-ryan-wibawa-switch-recipe',
+    notes: 'Medium grind. Prepare 86°C and 92°C water. One clock includes the first 5-second drain and 65-second second steep.',
+  ),
+  Recipe('Hario Switch', 'Partners Coffee · Three pours', 15, 16, 44, 93, [
+    (0, 'Open • pour over 10 seconds to', 30 / 240),
+    (40, 'Stay open • pour over 15 seconds to', 140 / 240),
+    (75, 'Close • pour slowly to', 1),
+    (150, 'Open and drain', 0),
+    (240, 'Close and lift off the brewer', 0),
+  ],
+    source: 'https://help.partnerscoffee.com/en-US/hario-switch-413861',
+    notes: 'Medium-fine grind. Use small circles. OpenBrew picks 93°C within the published range.',
+  ),
+  Recipe('Hario Switch', 'La Cabra · Immersion bloom', 15, 250 / 15, 56, 96, [
+    (0, 'Close • bloom to', 60 / 250),
+    (45, 'Open • continue pouring to', 1),
+    (120, 'Serve once drained', 0),
+  ],
+    source: 'https://lacabra.com/pages/hario-switch-brew-guide',
+    notes: 'Medium-coarse grind. Release the bloom as you begin the second pour.',
+  ),
+  Recipe('Hario Switch', 'Hario UK · Steep and swirl', 15, 250 / 15, 50, 93, [
+    (0, 'Close • bloom to', 50 / 250),
+    (30, 'Keep closed • fill to', 1),
+    (120, 'Open and swirl gently', 0),
+    (180, 'Serve once drained', 0),
+  ],
+    source: 'https://www.hario.co.uk/pages/brew-guides-switch',
+    notes: 'Medium grind, 92–94°C. Use a cone large enough for the full immersion volume.',
+  ),
+  Recipe('Hario Switch', 'Reddit · Four pours', 20, 15, 21, 92, [
+    (0, 'Close • bloom to', 60 / 300),
+    (30, 'Keep closed • pour to', 150 / 300),
+    (75, 'Open • pour to', 240 / 300),
+    (95, 'At bed level, close and pour to', 1),
+    (130, 'Open and drain', 0),
+    (160, 'Serve once drained', 0),
+  ],
+    source: 'https://www.reddit.com/r/pourover/comments/1o0ltl5/',
+    notes: 'C40 MK4 at 21 clicks. For pour four, wait until the water reaches the bed, around 1:35–1:40.',
+    reference: Grinder.c40,
+  ),
+  Recipe('Hario Switch', 'Reddit · Split bloom', 15, 250 / 15, 16, 93, [
+    (0, 'Close • wet evenly to', 50 / 250),
+    (30, 'Open • reserve bloom in first cup', 0),
+    (45, 'Over second cup, close, pour briskly and stir. Total', 1),
+    (105, 'Open and drain', 0),
+    (150, 'Blend reserved bloom to taste', 0),
+  ],
+    source: 'https://www.reddit.com/r/pourover/comments/tc5jd1/',
+    notes: 'C40 at 16 clicks. Use a fast filter and two cups. Keep the cumulative water count when swapping cups.',
+    reference: Grinder.c40,
+  ),
 ];
 
 String clock(int seconds) =>
