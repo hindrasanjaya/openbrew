@@ -165,7 +165,7 @@ class _HomeState extends State<Home> {
       clicks = clicks.clamp(2, source.inputLimit);
     }),
     adjust(
-      'clicks',
+      '${source.unit}s',
       clicks,
       2,
       source.inputLimit,
@@ -178,9 +178,9 @@ class _HomeState extends State<Home> {
       onChanged: (v) => setState(() => clicks = v.round()),
     ),
     picker('To', target, (g) => target = g),
-    panel('≈ ${source.convert(clicks, target)} clicks', target.label),
+    panel(target.setting(source.convert(clicks, target)), target.label),
     const Text(
-      'Count clicks from calibrated zero. Estimates match burr travel only. Particle size and taste can vary. Check your grinder’s usable range.',
+      'Count from calibrated zero. Kinu uses whole dial divisions. Estimates compare nominal adjustment only. Particle size and taste can vary. Check your grinder’s usable range.',
     ),
   ];
 
@@ -229,7 +229,7 @@ class _HomeState extends State<Home> {
         ),
         picker('Grinder', grinder, (g) => grinder = g),
         Text(
-          '≈ ${Grinder.q2.convert(recipe.clicks, grinder)} clicks from zero • starting estimate',
+          '${grinder.setting(Grinder.q2.convert(recipe.clicks, grinder))} from zero • starting estimate',
         ),
       ] else
         panel(clock(elapsed), recipe.instruction(active, grams)),
@@ -285,7 +285,7 @@ class _HomeState extends State<Home> {
         tileColor: Colors.white,
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
         title: Text(g.label),
-        subtitle: Text('${g.travel} μm travel per click'),
+        subtitle: Text('${g.travel} μm / ${g.unit}'),
         leading: IconButton(
           tooltip: 'Source for ${g.label}',
           icon: const Icon(Icons.info_outline),
@@ -293,9 +293,11 @@ class _HomeState extends State<Home> {
             context: context,
             builder: (context) => AlertDialog(
               title: Text(g.label),
+              scrollable: true,
               content: SelectableText(
-                'Manufacturer specification • ${g.travel} μm per click\n\n'
-                '${g.sourceUrl}',
+                '${g.attribution} • ${g.travel} μm per ${g.unit}\n\n'
+                '${g.sourceUrl}'
+                '${g.extraSource == null ? "" : "\n\n${g.extraSource}"}',
               ),
               actions: [
                 TextButton(

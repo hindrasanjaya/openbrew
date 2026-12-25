@@ -11,7 +11,7 @@ void main() {
   });
 
   test('every grinder has a source and a usable conversion range', () {
-    expect(Grinder.values.map((g) => g.label).toSet(), hasLength(22));
+    expect(Grinder.values.map((g) => g.label).toSet(), hasLength(31));
     for (final g in Grinder.values) {
       expect(Uri.parse(g.sourceUrl).scheme, 'https');
       expect(g.inputLimit, greaterThan(2));
@@ -21,6 +21,16 @@ void main() {
     expect(Grinder.q2.convert(48, Grinder.k6), 75);
     expect(Grinder.k6.convert(75, Grinder.jUltra), 150);
     expect(Grinder.p2.convert(30, Grinder.q2), 40);
+  });
+
+  test('dial variants, stepless divisions and sub-click estimates', () {
+    expect(Grinder.c40.convert(24, Grinder.redClix), 48);
+    expect(Grinder.c3.convert(12, Grinder.c3Esp), 43);
+    expect(Grinder.c5Pro.convert(10, Grinder.c5EspPro), 21);
+    expect(Grinder.traveler.setting(50), '≈ 50 divisions');
+    expect(Grinder.rebel.convert(45, Grinder.s5Pro), 30);
+    final tiny = Grinder.jUltra.convert(2, Grinder.c3);
+    expect(Grinder.c3.setting(tiny), 'Less than 1 click');
   });
 
   test('all recipes have timed steps and complete scaled pours', () {

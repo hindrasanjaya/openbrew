@@ -108,12 +108,77 @@ enum Grinder {
     'KINGrinder P2',
     33.3,
     'https://www.kingrinder.com/p',
+  ),
+  c3(
+    'Timemore C3 Classic',
+    83.3,
+    'https://www.timemore.com/collections/manual-grinders/products/c3-series',
+  ),
+  c3Esp(
+    'Timemore C3 ESP',
+    23.3,
+    'https://www.timemore.com/collections/manual-grinders/products/c3-series',
+  ),
+  c5Pro(
+    'Timemore C5 Pro',
+    31,
+    'https://www.timemore.com/collections/manual-grinders/products/timemore-manual-coffee-grinder-chestnut-c5-series',
+  ),
+  c5EspPro(
+    'Timemore C5 ESP Pro',
+    15,
+    'https://www.timemore.com/collections/manual-grinders/products/timemore-manual-coffee-grinder-chestnut-c5-series',
+  ),
+  s5Pro(
+    'Timemore S5 Pro',
+    15,
+    'https://www.timemore.com/products/timemore-manual-coffee-grinder-chestnut-s5-pro',
+  ),
+  c40(
+    'Comandante C40',
+    58,
+    'https://www.reddit.com/r/1zpresso/comments/14f3qrk/',
+    attribution: 'Community estimate of vertical movement',
+  ),
+  redClix(
+    'Comandante C40 Red Clix',
+    29,
+    'https://comandantegrinder.com/products/red-clix-drivetrain-set',
+    attribution: 'Half the estimated C40 travel • manufacturer ratio',
+    extraSource: 'https://www.reddit.com/r/1zpresso/comments/14f3qrk/',
+  ),
+  traveler(
+    'Kinu M47 Traveler',
+    10,
+    'https://kinugrinders.com/products/m47-traveler',
+    unit: 'division',
+  ),
+  rebel(
+    'Kinu M47 Rebel',
+    10,
+    'https://kinugrinders.com/products/m47-rebel',
+    unit: 'division',
   );
 
-  const Grinder(this.label, this.travel, this.sourceUrl);
+  const Grinder(
+    this.label,
+    this.travel,
+    this.sourceUrl, {
+    this.unit = 'click',
+    this.attribution = 'Manufacturer specification',
+    this.extraSource,
+  });
+
   final String label;
   final double travel;
   final String sourceUrl;
+  final String unit;
+  final String attribution;
+  final String? extraSource;
+
+  String setting(int steps) => steps == 0
+      ? 'Less than 1 $unit'
+      : '≈ $steps $unit${steps == 1 ? "" : "s"}';
 
   // Keep the converter's original 2.25 mm input window across all models.
   // This is a UI limit, not a mechanical end stop.
