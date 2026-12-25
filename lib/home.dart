@@ -5,34 +5,9 @@ import 'package:material_ui/material_ui.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import 'brew.dart';
+import 'dial_control.dart';
+import 'palette.dart';
 import 'selection.dart';
-
-const pine = Color(0xff163f37);
-const cream = Color(0xfffaf6ec);
-const gold = Color(0xffffc46b);
-
-ThemeData _theme(Brightness brightness) {
-  final dark = brightness == Brightness.dark;
-  final colors = ColorScheme.fromSeed(
-    seedColor: pine,
-    brightness: brightness,
-    primary: dark ? const Color(0xff9de1c9) : pine,
-    surface: dark ? const Color(0xff101b18) : cream,
-  );
-  return ThemeData(
-    colorScheme: colors,
-    scaffoldBackgroundColor: colors.surface,
-    listTileTheme: ListTileThemeData(
-      tileColor: dark ? colors.surfaceContainer : Colors.white,
-    ),
-    textTheme: TextTheme(
-      headlineMedium: TextStyle(
-        fontWeight: FontWeight.w800,
-        color: colors.primary,
-      ),
-    ),
-  );
-}
 
 class OpenBrew extends StatefulWidget {
   const OpenBrew(this.storage, {super.key});
@@ -43,8 +18,8 @@ class OpenBrew extends StatefulWidget {
 }
 
 class _OpenBrewState extends State<OpenBrew> {
-  static final light = _theme(Brightness.light);
-  static final dark = _theme(Brightness.dark);
+  static final light = brewTheme(Brightness.light);
+  static final dark = brewTheme(Brightness.dark);
   late ThemeMode mode = ThemeMode.values.firstWhere(
     (value) => value.name == widget.storage.getString('appearance'),
     orElse: () => ThemeMode.system,
@@ -143,7 +118,7 @@ class _HomeState extends State<Home> {
               if (stars.contains(g.name) == starred) g,
         ],
         title: (g) => '${stars.contains(g.name) ? "★ " : ""}${g.label}',
-        detail: (g) => '${g.travel} μm / ${g.unit}',
+        detail: (g) => g.specification,
         onChanged: (g) => setState(() => change(g)),
       );
 
@@ -173,7 +148,7 @@ class _HomeState extends State<Home> {
   Widget panel(String title, String detail) => Container(
     padding: const EdgeInsets.all(22),
     decoration: BoxDecoration(
-      color: pine,
+      color: Theme.of(context).colorScheme.inverseSurface,
       borderRadius: BorderRadius.circular(24),
     ),
     child: Column(
@@ -181,14 +156,15 @@ class _HomeState extends State<Home> {
       children: [
         Text(
           title,
-          style: const TextStyle(
-            fontSize: 29,
+          style: TextStyle(
+            letterSpacing: -0.7,
+            fontSize: 27,
             fontWeight: FontWeight.bold,
-            color: cream,
+            color: Theme.of(context).colorScheme.onInverseSurface,
           ),
         ),
         const SizedBox(height: 8),
-        Text(detail, style: const TextStyle(color: gold, fontSize: 16)),
+        Text(detail, style: TextStyle(color: Theme.of(context).colorScheme.inversePrimary, fontSize: 16)),
       ],
     ),
   );
@@ -198,23 +174,36 @@ class _HomeState extends State<Home> {
       source = g;
       clicks = clicks.clamp(2, source.inputLimit);
     }),
-    adjust(
-      '${source.unit}s',
-      clicks,
-      2,
-      source.inputLimit,
-      (v) => clicks = v,
-    ),
+    if (source.dial case final dial?)
+      DialControl(
+        dial: dial,
+        limit: source.inputLimit,
+        clicks: clicks,
+        onChanged: (v) => setState(() => clicks = v),
+      )
+    else
+      adjust(
+        '${source.unit}s',
+        clicks,
+        2,
+        source.inputLimit,
+        (v) => clicks = v,
+      ),
     Slider(
       min: 2,
+      divisions: source.inputLimit - 2,
       max: source.inputLimit.toDouble(),
       value: clicks.toDouble(),
       onChanged: (v) => setState(() => clicks = v.round()),
     ),
     picker('To', target, (g) => target = g),
-    panel(target.setting(source.convert(clicks, target)), target.label),
+    panel(
+      target.setting(source.convert(clicks, target)),
+      target.label,
+    ),
     const Text(
-      'Count from calibrated zero. Kinu uses whole dial divisions. Estimates compare nominal adjustment only. Particle size and taste can vary. Check your grinder’s usable range.',
+      'Count from calibrated zero. Use whole divisions for Kinu. '
+      'These estimates compare adjustment distance. Check the physical limits of your grinder.',
     ),
   ];
 
@@ -333,7 +322,7 @@ class _HomeState extends State<Home> {
       ListTile(
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
         title: Text(g.label),
-        subtitle: Text('${g.travel} μm / ${g.unit}'),
+        subtitle: Text(g.specification),
         leading: IconButton(
           tooltip: 'Source for ${g.label}',
           icon: const Icon(Icons.info_outline),
@@ -345,6 +334,7 @@ class _HomeState extends State<Home> {
               content: SelectableText(
                 '${g.attribution} • ${g.travel} μm per ${g.unit}\n\n'
                 '${g.sourceUrl}'
+                '${g.dial == null ? "" : "\n\nDial guide\n${Dial.chart}"}'
                 '${g.extraSource == null ? "" : "\n\n${g.extraSource}"}',
               ),
               actions: [
@@ -415,13 +405,13 @@ class _HomeState extends State<Home> {
                   ),
                 ],
               ),
-              const SizedBox(height: 20),
+              const SizedBox(height: 10),
               Text(
                 ['Brew a cup', 'Convert grind', 'My grinders'][page],
                 style: Theme.of(context).textTheme.headlineMedium,
               ),
               for (final item in [brew, converter, equipment][page]())
-                Padding(padding: const EdgeInsets.only(top: 16), child: item),
+                Padding(padding: const EdgeInsets.only(top: 12), child: item),
             ],
           ),
         ),

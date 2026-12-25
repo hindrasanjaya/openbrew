@@ -1,3 +1,26 @@
+class Dial {
+  const Dial(this.numbers, this.perNumber);
+
+  static const chart = 'https://1zpresso.coffee/grind-setting/';
+  final int numbers, perNumber;
+  int get perTurn => numbers * perNumber;
+
+  int steps(int turns, int number, int extra) =>
+      turns * perTurn + number * perNumber + extra;
+
+  (int, int, int) parts(int steps) =>
+      (steps ~/ perTurn, steps % perTurn ~/ perNumber, steps % perNumber);
+
+  String describe(int steps) {
+    final (turns, number, extra) = parts(steps);
+    return [
+      if (turns > 0) '$turns ${turns == 1 ? "turn" : "turns"}',
+      if (perNumber == 10) 'Dial $number.$extra' else 'Mark $number',
+      if (perNumber != 10 && extra > 0) '+$extra ${extra == 1 ? "click" : "clicks"}',
+    ].join(' · ');
+  }
+}
+
 enum Grinder {
   q2(
     '1Zpresso Q2',
@@ -176,13 +199,34 @@ enum Grinder {
   final String attribution;
   final String? extraSource;
 
-  String setting(int steps) => steps == 0
-      ? 'Less than 1 $unit'
-      : '≈ $steps $unit${steps == 1 ? "" : "s"}';
+  Dial? get dial => switch (this) {
+    q2 || jx => const Dial(10, 3),
+    jxPro => const Dial(10, 4),
+    xPro || xUltra => const Dial(6, 10),
+    jMax || zp6 || kPro || kMax || kPlus => const Dial(9, 10),
+    jUltra || kUltra => const Dial(10, 10),
+    _ => null,
+  };
 
-  // Keep the converter's original 2.25 mm input window across all models.
-  // This is a UI limit, not a mechanical end stop.
-  int get inputLimit => (2250 / travel).floor();
+  String get specification => dial == null
+      ? '$travel μm / $unit'
+      : '${dial!.perTurn} clicks / turn · ${dial!.perNumber} / number';
+
+  String setting(int steps) {
+    if (steps == 0) return 'Less than 1 $unit';
+    final total = '$steps $unit${steps == 1 ? "" : "s"}';
+    if (dial == null) return '≈ $total';
+    return '≈ ${dial!.describe(steps)} ($total)';
+  }
+
+  int get inputLimit => switch (this) {
+    jxPro => 200,
+    xPro || xUltra => 240,
+    jMax => 405,
+    jUltra => 450,
+    kUltra => 130,
+    _ => (2250 / travel).floor(),
+  };
 
   int convert(int clicks, Grinder target) =>
       (clicks * travel / target.travel).round();

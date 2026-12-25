@@ -46,12 +46,24 @@ Open **Recipe notes & source** in the app for the original link and any adjustme
 
 **31 settings · 5 brands** · Open a brand below for specifications and citations. In the app, tap ⓘ beside a grinder to copy its source URL.
 
+### Reading a 1Zpresso dial
+
+Use **Turns**, **Number** and **Clicks** in Convert. Count from calibrated zero. The last column shows the extra clicks past a printed number. On a K-Ultra, dial **6.5** means 0 turns, number 6 and 5 more clicks, or **65 total**. On a JX-Pro, **1 turn + 6 numbers + 2 clicks** gives **66 total**. Check the [1Zpresso adjustment chart](https://1zpresso.coffee/grind-setting/) for examples and calibration.
+
+| Models | Numbers per turn | Clicks per number |
+| --- | ---: | ---: |
+| Q2, JX | 10 | 3 |
+| JX-Pro | 10 | 4 |
+| X-Pro, X-Ultra | 6 | 10 |
+| J-Max, K-Pro, K-Plus, K-Max, ZP6 Special | 9 | 10 |
+| K-Ultra, J-Ultra | 10 | 10 |
+
 ### How conversion works
 
 In **Convert**, count from calibrated zero. OpenBrew multiplies the source setting by its nominal adjustment per step, divides by the target adjustment and rounds to a whole step. For example, **24 standard C40 clicks ≈ 48 Red Clix clicks**.
 
 > [!NOTE]
-> Micrometers (μm) here describe adjustment increments. Actual particle size depends on the burrs, alignment and coffee. Manufacturers may measure increments differently. Treat conversions and untested recipe settings as starting points. Check your grinder's physical limits before adjusting. The slider spans up to 2.25 mm of nominal movement.
+> Micrometers (μm) here describe adjustment increments. Actual particle size depends on the burrs, alignment and coffee. Manufacturers may measure increments differently. Treat conversions and untested recipe settings as starting points. Check your grinder's physical limits before adjusting. Slider bounds are input limits, not physical stops.
 
 <details>
 <summary><strong>Timemore</strong> · 5 settings</summary>
