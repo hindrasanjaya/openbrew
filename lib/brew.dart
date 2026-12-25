@@ -181,6 +181,81 @@ const recipes = [
     (35, 'Pour slowly to', 1),
     (150, 'Serve once drained', 0),
   ]),
+  Recipe('AeroPress', 'Long steep', 13, 15, 47, 94, [
+    (0, 'Stand upright • pour to', 1),
+    (15, 'Stir twice and fit plunger', 0),
+    (180, 'Press gently', 0),
+    (210, 'Serve', 0),
+  ]),
+  Recipe('Hario Switch', 'Bloom then steep', 14, 15, 51, 92, [
+    (0, 'Open switch • bloom to', .2),
+    (40, 'Close switch • pour to', 1),
+    (110, 'Open switch and drain', 0),
+    (165, 'Serve once drained', 0),
+  ]),
+  Recipe('V60', 'Five equal pours', 15, 16, 55, 93, [
+    (0, 'Bloom to', .2),
+    (40, 'Pour to', .4),
+    (75, 'Pour to', .6),
+    (110, 'Pour to', .8),
+    (145, 'Pour to', 1),
+    (210, 'Serve once drained', 0),
+  ]),
+  Recipe('French press', 'Classic steep', 20, 15, 65, 94, [
+    (0, 'Saturate grounds • pour to', 1),
+    (30, 'Stir gently and cover', 0),
+    (240, 'Lower plunger slowly', 0),
+    (270, 'Decant into a cup', 0),
+  ]),
+  Recipe('French press', 'Quiet settle', 18, 17, 54, 95, [
+    (0, 'Pour to', 1),
+    (240, 'Break crust and skim foam', 0),
+    (480, 'Rest filter at surface and decant gently', 0),
+  ]),
+  Recipe('French press', 'Rich cup', 20, 12, 60, 89, [
+    (0, 'Saturate grounds • pour to', .3),
+    (30, 'Top up to', 1),
+    (45, 'Stir and cover', 0),
+    (210, 'Press slowly', 0),
+    (240, 'Decant and serve', 0),
+  ]),
+  Recipe('Clever Dripper', 'Easy immersion', 16, 16, 49, 93, [
+    (0, 'Off the cup • pour to', 1),
+    (15, 'Stir to wet all grounds', 0),
+    (120, 'Set on cup to drain', 0),
+    (195, 'Serve once drained', 0),
+  ]),
+  Recipe('Clever Dripper', 'Split steep', 18, 15, 54, 91, [
+    (0, 'Off the cup • pour to', .5),
+    (45, 'Top up to', 1),
+    (150, 'Set on cup to drain', 0),
+    (225, 'Serve once drained', 0),
+  ]),
+  Recipe('Clever Dripper', 'Gentle bloom', 15, 17, 52, 95, [
+    (0, 'Off the cup • bloom to', .2),
+    (35, 'Pour to', 1),
+    (90, 'Swirl once', 0),
+    (180, 'Set on cup to drain', 0),
+    (255, 'Serve once drained', 0),
+  ]),
+  Recipe('Kalita Wave', 'Low pulses', 16, 16, 52, 93, [
+    (0, 'Bloom to', .2),
+    (35, 'Pour low to', .5),
+    (70, 'Pour low to', .75),
+    (105, 'Pour low to', 1),
+    (180, 'Serve once drained', 0),
+  ]),
+  Recipe('Kalita Wave', 'Slow spiral', 15, 15, 48, 91, [
+    (0, 'Bloom to', .2),
+    (40, 'Slow spiral pour to', 1),
+    (165, 'Serve once drained', 0),
+  ]),
+  Recipe('Kalita Wave', 'Three equal pours', 18, 16, 56, 95, [
+    (0, 'Wet evenly to', 1 / 3),
+    (45, 'Pour to', 2 / 3),
+    (90, 'Pour to', 1),
+    (195, 'Serve once drained', 0),
+  ]),
 ];
 
 String clock(int seconds) =>

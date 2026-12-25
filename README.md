@@ -5,9 +5,22 @@ An offline coffee brewing companion for Android and iOS. Built with Flutter. No 
 ## Brew your first cup
 
 1. Open **Grinders** and star your equipment. Favorites are saved locally.
-2. In **Recipes**, choose AeroPress, Hario Switch or V60. Adjust the coffee dose and select a grinder. Water and cumulative pour targets scale with your dose. Use a brewer with enough capacity.
-3. Fit and rinse the filter, add your coffee, tare the scale and tap **Start brewing**. Follow the timer. Keep the app visible for step changes.
+2. In **Recipes**, choose a brewer and one of its three recipes. Adjust the coffee dose and select a grinder. Water and cumulative pour targets scale with your dose. Use a brewer with enough capacity.
+3. Fit and rinse the filter if needed, add your coffee, tare the scale and tap **Start brewing**. Follow the timer. Keep the app visible for step changes.
 4. Use **Convert** to estimate settings between grinders.
+
+## Recipe library
+
+These 18 original OpenBrew recipes use cumulative water targets. Choose a vessel large enough for the full dose. Drain times are estimates.
+
+| Brewer | Recipes |
+| --- | --- |
+| AeroPress | Morning press, Short & strong, Long steep |
+| Hario Switch | Half & half, Full immersion, Bloom then steep |
+| V60 | Three pours, Steady pour, Five equal pours |
+| French press | Classic steep, Quiet settle, Rich cup |
+| Clever Dripper | Easy immersion, Split steep, Gentle bloom |
+| Kalita Wave | Low pulses, Slow spiral, Three equal pours |
 
 ## How conversion works
 
@@ -49,7 +62,7 @@ The slider covers up to 2.25 mm of nominal movement. This interface limit does n
 Install [Flutter stable](https://docs.flutter.dev/get-started/install) and set up Android tooling or Xcode on macOS. Start an emulator, simulator or connected device.
 
 ```sh
-git clone https://github.com/nsEytgXm/openbrew.git
+git clone https://github.com/hindrasanjaya/openbrew.git
 cd openbrew
 flutter pub get
 flutter run

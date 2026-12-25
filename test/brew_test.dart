@@ -23,6 +23,30 @@ void main() {
     expect(Grinder.p2.convert(30, Grinder.q2), 40);
   });
 
+  test('all recipes have timed steps and complete scaled pours', () {
+    expect(recipes, hasLength(18));
+    for (final recipe in recipes) {
+      expect(recipe.steps.first.$1, 0);
+      var previous = -1;
+      var poured = 0.0;
+      for (final (time, _, fraction) in recipe.steps) {
+        expect(time, greaterThan(previous));
+        previous = time;
+        if (fraction == 0) continue;
+        expect(fraction, greaterThan(poured));
+        poured = fraction;
+      }
+      expect(poured, 1);
+      final lastPour = recipe.steps.lastIndexWhere((s) => s.$3 == 1);
+      for (final dose in [8, recipe.dose, 16]) {
+        expect(
+          recipe.instruction(lastPour, dose),
+          endsWith('${recipe.ratio * dose} g'),
+        );
+      }
+    }
+  });
+
   test('Switch scales cumulative pours', () {
     expect(recipes[1].instruction(0, 20), endsWith('160 g'));
     expect(recipes[1].instruction(1, 20), endsWith('320 g'));
