@@ -136,7 +136,13 @@ class _HomeState extends State<Home> {
         onPressed: value > min ? () => setState(() => change(value - 1)) : null,
         icon: const Icon(Icons.remove),
       ),
-      Text('$value $unit', style: Theme.of(context).textTheme.titleLarge),
+      Flexible(
+        child: Text(
+          '$value $unit',
+          textAlign: TextAlign.center,
+          style: Theme.of(context).textTheme.titleLarge,
+        ),
+      ),
       IconButton.outlined(
         tooltip: 'Increase $unit',
         onPressed: value < max ? () => setState(() => change(value + 1)) : null,
