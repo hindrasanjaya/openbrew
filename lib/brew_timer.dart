@@ -6,10 +6,11 @@ import 'package:material_ui/material_ui.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import 'brew.dart';
+import 'palette.dart';
 
 class BrewFrame {
   BrewFrame(this.recipe, this.grams, int seconds)
-      : elapsed = seconds.clamp(0, recipe.steps.last.$1);
+    : elapsed = seconds.clamp(0, recipe.steps.last.$1);
 
   final Recipe recipe;
   final int grams, elapsed;
@@ -77,7 +78,10 @@ class _BrewTimerState extends State<BrewTimer> with WidgetsBindingObserver {
     final active = visible && watch.isRunning;
     unawaited(_send('awake', active));
     if (active) {
-      ticker = Timer.periodic(const Duration(milliseconds: 100), (_) => _tick());
+      ticker = Timer.periodic(
+        const Duration(milliseconds: 100),
+        (_) => _tick(),
+      );
     }
   }
 
@@ -138,7 +142,9 @@ class _BrewTimerState extends State<BrewTimer> with WidgetsBindingObserver {
         actions: [
           IconButton(
             tooltip: sound ? 'Mute sound' : 'Enable sound',
-            icon: Icon(sound ? Icons.volume_up_outlined : Icons.volume_off_outlined),
+            icon: Icon(
+              sound ? Icons.volume_up_outlined : Icons.volume_off_outlined,
+            ),
             onPressed: () {
               setState(() => sound = !sound);
               unawaited(widget.storage.setBool('timerSound', sound));
@@ -164,17 +170,22 @@ class _BrewTimerState extends State<BrewTimer> with WidgetsBindingObserver {
                   child: ListView(
                     padding: const EdgeInsets.fromLTRB(20, 8, 20, 20),
                     children: [
-                      Text(recipe.name, style: text.titleMedium, textAlign: TextAlign.center),
-                      const SizedBox(height: 20),
+                      Text(
+                        recipe.name,
+                        style: text.headlineMedium?.copyWith(fontSize: 24),
+                        textAlign: TextAlign.center,
+                      ),
+                      const SizedBox(height: 26),
                       Center(
                         child: SizedBox.square(
-                          dimension: 206,
+                          dimension: 224,
                           child: Stack(
                             fit: StackFit.expand,
                             children: [
                               CircularProgressIndicator(
                                 value: frame.elapsed / frame.total,
-                                strokeWidth: 8,
+                                strokeWidth: 9,
+                                color: ember,
                                 strokeCap: StrokeCap.round,
                                 backgroundColor: colors.surfaceContainerHighest,
                               ),
@@ -186,7 +197,13 @@ class _BrewTimerState extends State<BrewTimer> with WidgetsBindingObserver {
                                     child: Column(
                                       mainAxisSize: MainAxisSize.min,
                                       children: [
-                                        Text(frame.done ? 'Complete' : running ? 'Next step in' : 'Paused'),
+                                        Text(
+                                          frame.done
+                                              ? 'Complete'
+                                              : running
+                                              ? 'Next step in'
+                                              : 'Paused',
+                                        ),
                                         Text(
                                           clock(frame.remaining),
                                           style: text.displayMedium?.copyWith(
@@ -194,7 +211,10 @@ class _BrewTimerState extends State<BrewTimer> with WidgetsBindingObserver {
                                             letterSpacing: -1.5,
                                           ),
                                         ),
-                                        Text('${clock(frame.elapsed)} / ${clock(frame.total)}'),
+                                        Text(
+                                          '${clock(frame.elapsed)} / ${clock(frame.total)}',
+                                          style: text.labelMedium,
+                                        ),
                                       ],
                                     ),
                                   ),
@@ -204,40 +224,84 @@ class _BrewTimerState extends State<BrewTimer> with WidgetsBindingObserver {
                           ),
                         ),
                       ),
-                      const SizedBox(height: 20),
-                      if (valve != null)
-                        Center(
-                          child: Chip(
-                            avatar: Icon(valve == Valve.open ? Icons.water_drop_outlined : Icons.lock_outline),
-                            label: Text(valve == Valve.open ? 'Switch open' : 'Switch closed'),
-                            backgroundColor: colors.primaryContainer,
-                            side: BorderSide.none,
-                          ),
-                        ),
-                      const SizedBox(height: 10),
-                      Semantics(
-                        liveRegion: true,
-                        child: Text(
-                          recipe.instruction(frame.index, widget.grams),
-                          textAlign: TextAlign.center,
-                          style: text.titleLarge,
+                      const SizedBox(height: 26),
+                      BrewSurface(
+                        padding: const EdgeInsets.all(18),
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Wrap(
+                              alignment: WrapAlignment.spaceBetween,
+                              crossAxisAlignment: WrapCrossAlignment.center,
+                              spacing: 12,
+                              runSpacing: 8,
+                              children: [
+                                Text(
+                                  'Step ${frame.index + 1} of ${recipe.steps.length}',
+                                  style: text.labelLarge?.copyWith(
+                                    color: colors.primary,
+                                  ),
+                                ),
+                                if (valve != null)
+                                  DecoratedBox(
+                                    decoration: BoxDecoration(
+                                      color: colors.primaryContainer,
+                                      borderRadius: BorderRadius.circular(20),
+                                    ),
+                                    child: Padding(
+                                      padding: const EdgeInsets.symmetric(
+                                        horizontal: 12,
+                                        vertical: 5,
+                                      ),
+                                      child: Text(
+                                        valve == Valve.open
+                                            ? 'Switch open'
+                                            : 'Switch closed',
+                                        style: text.labelMedium?.copyWith(
+                                          color: colors.primary,
+                                        ),
+                                      ),
+                                    ),
+                                  ),
+                              ],
+                            ),
+                            const SizedBox(height: 10),
+                            Semantics(
+                              liveRegion: true,
+                              child: Text(
+                                recipe.instruction(frame.index, widget.grams),
+                                style: text.titleLarge?.copyWith(
+                                  fontWeight: FontWeight.w700,
+                                ),
+                              ),
+                            ),
+                            if (frame.add > 0) ...[
+                              const Divider(height: 26),
+                              Text(
+                                'Add ${frame.add} g  ·  Target ${frame.target} g',
+                                style: text.titleMedium,
+                              ),
+                            ],
+                          ],
                         ),
                       ),
-                      if (frame.add > 0) ...[
-                        const SizedBox(height: 10),
-                        Text(
-                          'Add ${frame.add} g  ·  Target ${frame.target} g',
-                          textAlign: TextAlign.center,
-                          style: text.titleMedium?.copyWith(color: colors.primary),
-                        ),
-                      ],
-                      const SizedBox(height: 22),
+                      const SizedBox(height: 12),
                       if (!frame.done)
-                        ListTile(
-                          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(18)),
-                          title: Text('Next at ${clock(recipe.steps[frame.index + 1].$1)}'),
-                          subtitle: Text(recipe.instruction(frame.index + 1, widget.grams)),
-                          leading: const Icon(Icons.arrow_forward_rounded),
+                        BrewSurface(
+                          child: ListTile(
+                            shape: RoundedRectangleBorder(
+                              borderRadius: BorderRadius.circular(18),
+                            ),
+                            title: Text(
+                              'Next at ${clock(recipe.steps[frame.index + 1].$1)}',
+                              style: text.labelMedium,
+                            ),
+                            subtitle: Text(
+                              recipe.instruction(frame.index + 1, widget.grams),
+                              style: text.titleMedium,
+                            ),
+                            leading: const Icon(Icons.arrow_forward_rounded),
+                          ),
                         ),
                     ],
                   ),
@@ -251,11 +315,26 @@ class _BrewTimerState extends State<BrewTimer> with WidgetsBindingObserver {
                           onPressed: () => Navigator.pop(context),
                           child: const Text('Reset'),
                         ),
+                      if (!frame.done) const SizedBox(width: 12),
                       Expanded(
                         child: FilledButton.icon(
-                          onPressed: frame.done ? () => Navigator.pop(context) : _toggle,
-                          icon: Icon(frame.done ? Icons.check : running ? Icons.pause : Icons.play_arrow),
-                          label: Text(frame.done ? 'Done' : running ? 'Pause' : 'Resume'),
+                          onPressed: frame.done
+                              ? () => Navigator.pop(context)
+                              : _toggle,
+                          icon: Icon(
+                            frame.done
+                                ? Icons.check
+                                : running
+                                ? Icons.pause
+                                : Icons.play_arrow,
+                          ),
+                          label: Text(
+                            frame.done
+                                ? 'Done'
+                                : running
+                                ? 'Pause'
+                                : 'Resume',
+                          ),
                         ),
                       ),
                     ],

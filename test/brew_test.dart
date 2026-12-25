@@ -98,7 +98,7 @@ void main() {
     await tap('Hario Switch');
     await tester.tap(find.byTooltip('Increase g coffee'));
     await tester.pumpAndSettle();
-    expect(find.textContaining('256 g water'), findsOneWidget);
+    expect(find.text('256 g'), findsOneWidget);
     await tap('Start brewing');
     await tap('Pause');
     expect(find.text('Resume'), findsOneWidget);

@@ -166,3 +166,5 @@ Run `flutter analyze` and `flutter test` for local checks. GitHub Actions also b
 ## Contribute
 
 See [CONTRIBUTING.md](CONTRIBUTING.md) for adding equipment and recipes. Licensed under [Apache 2.0](LICENSE).
+
+Typography uses [Manrope](https://github.com/google/fonts/tree/main/ofl/manrope) under the [SIL Open Font License](assets/fonts/OFL.txt).

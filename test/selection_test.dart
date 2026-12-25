@@ -52,6 +52,6 @@ void main() {
     await tester.tap(find.textContaining('Sherry Hsu'));
     await tester.pumpAndSettle();
     expect(find.text('16 g coffee'), findsOneWidget);
-    expect(find.text('240 g water'), findsOneWidget);
+    expect(find.text('240 g'), findsOneWidget);
   });
 }

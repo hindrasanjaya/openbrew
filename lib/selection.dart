@@ -11,11 +11,12 @@ class SelectionField<T extends Object> extends StatelessWidget {
     required this.detail,
     required this.onChanged,
     this.contextLabel,
+    this.hint,
     this.searchNoun,
   });
 
   final String label;
-  final String? contextLabel, searchNoun;
+  final String? contextLabel, searchNoun, hint;
   final IconData icon;
   final T current;
   final List<T> options;
@@ -30,7 +31,9 @@ class SelectionField<T extends Object> extends StatelessWidget {
       isScrollControlled: true,
       clipBehavior: Clip.antiAlias,
       builder: (context) => Padding(
-        padding: EdgeInsets.only(bottom: MediaQuery.viewInsetsOf(context).bottom),
+        padding: EdgeInsets.only(
+          bottom: MediaQuery.viewInsetsOf(context).bottom,
+        ),
         child: FractionallySizedBox(
           heightFactor: .88,
           child: SafeArea(
@@ -48,22 +51,53 @@ class SelectionField<T extends Object> extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final colors = Theme.of(context).colorScheme;
+    final text = Theme.of(context).textTheme;
     return Material(
       color: colors.surfaceContainerLow,
-      shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(18),
-        side: BorderSide(color: colors.outlineVariant),
-      ),
+      borderRadius: BorderRadius.circular(18),
       clipBehavior: Clip.antiAlias,
-      child: ListTile(
+      child: InkWell(
         onTap: () => _open(context),
-        leading: Icon(icon, color: colors.primary),
-        title: Text(label, style: Theme.of(context).textTheme.labelMedium),
-        subtitle: Text(
-          title(current),
-          style: Theme.of(context).textTheme.titleMedium,
+        child: Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+          child: Row(
+            children: [
+              Container(
+                width: 40,
+                height: 40,
+                decoration: BoxDecoration(
+                  color: colors.surfaceContainerHigh,
+                  borderRadius: BorderRadius.circular(13),
+                ),
+                child: Icon(icon, color: colors.onSurface, size: 21),
+              ),
+              const SizedBox(width: 13),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(label, style: text.labelMedium),
+                    Text(title(current), style: text.titleMedium),
+                    if (hint != null)
+                      Text(
+                        hint!,
+                        style: text.bodySmall?.copyWith(
+                          color: colors.primary,
+                          fontWeight: FontWeight.w600,
+                        ),
+                      ),
+                  ],
+                ),
+              ),
+              const SizedBox(width: 8),
+              Icon(
+                Icons.unfold_more_rounded,
+                color: colors.onSurfaceVariant,
+                size: 20,
+              ),
+            ],
+          ),
         ),
-        trailing: const Icon(Icons.expand_more),
       ),
     );
   }
@@ -93,9 +127,9 @@ class _ChoiceListState<T extends Object> extends State<_ChoiceList<T>> {
     final theme = Theme.of(context);
     final colors = theme.colorScheme;
     final query = search.text.trim().toLowerCase();
-    final matches = widget.items.where((item) =>
-      field.title(item).toLowerCase().contains(query),
-    ).toList();
+    final matches = widget.items
+        .where((item) => field.title(item).toLowerCase().contains(query))
+        .toList();
     return Column(
       children: [
         const SizedBox(height: 10),
@@ -132,18 +166,21 @@ class _ChoiceListState<T extends Object> extends State<_ChoiceList<T>> {
             onChanged: (_) => setState(() {}),
             textInputAction: TextInputAction.search,
             decoration: InputDecoration(
-              hintText: 'Search ${widget.items.length} ${field.searchNoun ?? field.label.toLowerCase()}s',
+              hintText:
+                  'Search ${widget.items.length} ${field.searchNoun ?? field.label.toLowerCase()}s',
               prefixIcon: const Icon(Icons.search),
               filled: true,
               border: OutlineInputBorder(
                 borderRadius: BorderRadius.circular(16),
                 borderSide: BorderSide.none,
               ),
-              suffixIcon: search.text.isEmpty ? null : IconButton(
-                tooltip: 'Clear search',
-                icon: const Icon(Icons.cancel_outlined),
-                onPressed: () => setState(search.clear),
-              ),
+              suffixIcon: search.text.isEmpty
+                  ? null
+                  : IconButton(
+                      tooltip: 'Clear search',
+                      icon: const Icon(Icons.cancel_outlined),
+                      onPressed: () => setState(search.clear),
+                    ),
             ),
           ),
         ),
@@ -153,24 +190,32 @@ class _ChoiceListState<T extends Object> extends State<_ChoiceList<T>> {
               : ListView.builder(
                   key: ValueKey(query),
                   padding: const EdgeInsets.symmetric(horizontal: 12),
-                  keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag,
+                  keyboardDismissBehavior:
+                      ScrollViewKeyboardDismissBehavior.onDrag,
                   itemCount: matches.length,
                   itemBuilder: (context, index) {
                     final item = matches[index];
                     final selected = item == field.current;
                     return Padding(
-                      padding: const EdgeInsets.only(bottom: 6),
+                      padding: const EdgeInsets.only(bottom: 8),
                       child: Material(
-                        color: selected ? colors.primaryContainer : colors.surface,
+                        color: selected
+                            ? colors.primaryContainer
+                            : colors.surfaceContainerLow,
                         borderRadius: BorderRadius.circular(16),
                         clipBehavior: Clip.antiAlias,
                         child: ListTile(
                           tileColor: Colors.transparent,
                           selected: selected,
                           selectedColor: colors.onPrimaryContainer,
-                          title: Text(field.title(item)),
+                          title: Text(
+                            field.title(item),
+                            style: theme.textTheme.titleMedium,
+                          ),
                           subtitle: Text(field.detail(item)),
-                          trailing: selected ? const Icon(Icons.check_circle) : null,
+                          trailing: selected
+                              ? const Icon(Icons.check_circle)
+                              : null,
                           onTap: () => Navigator.pop(context, item),
                         ),
                       ),
