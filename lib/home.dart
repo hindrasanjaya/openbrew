@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -9,32 +10,72 @@ const pine = Color(0xff163f37);
 const cream = Color(0xfffaf6ec);
 const gold = Color(0xffffc46b);
 
-class OpenBrew extends StatelessWidget {
+ThemeData _theme(Brightness brightness) {
+  final dark = brightness == Brightness.dark;
+  final colors = ColorScheme.fromSeed(
+    seedColor: pine,
+    brightness: brightness,
+    primary: dark ? const Color(0xff9de1c9) : pine,
+    surface: dark ? const Color(0xff101b18) : cream,
+  );
+  return ThemeData(
+    colorScheme: colors,
+    scaffoldBackgroundColor: colors.surface,
+    listTileTheme: ListTileThemeData(
+      tileColor: dark ? colors.surfaceContainer : Colors.white,
+    ),
+    textTheme: TextTheme(
+      headlineMedium: TextStyle(
+        fontWeight: FontWeight.w800,
+        color: colors.primary,
+      ),
+    ),
+  );
+}
+
+class OpenBrew extends StatefulWidget {
   const OpenBrew(this.storage, {super.key});
   final SharedPreferences storage;
+
+  @override
+  State<OpenBrew> createState() => _OpenBrewState();
+}
+
+class _OpenBrewState extends State<OpenBrew> {
+  static final light = _theme(Brightness.light);
+  static final dark = _theme(Brightness.dark);
+  late ThemeMode mode = ThemeMode.values.firstWhere(
+    (value) => value.name == widget.storage.getString('appearance'),
+    orElse: () => ThemeMode.system,
+  );
+
+  Future<void> changeMode(ThemeMode value) async {
+    setState(() => mode = value);
+    await widget.storage.setString('appearance', value.name);
+  }
 
   @override
   Widget build(BuildContext context) => MaterialApp(
     debugShowCheckedModeBanner: false,
     title: 'OpenBrew',
-    theme: ThemeData(
-      scaffoldBackgroundColor: cream,
-      colorScheme: ColorScheme.fromSeed(
-        seedColor: pine,
-        primary: pine,
-        surface: cream,
-      ),
-      textTheme: const TextTheme(
-        headlineMedium: TextStyle(fontWeight: FontWeight.w800, color: pine),
-      ),
+    theme: light,
+    darkTheme: dark,
+    themeMode: mode,
+    builder: (context, child) => AnnotatedRegion<SystemUiOverlayStyle>(
+      value: Theme.of(context).brightness == Brightness.dark
+          ? SystemUiOverlayStyle.light
+          : SystemUiOverlayStyle.dark,
+      child: child!,
     ),
-    home: Home(storage),
+    home: Home(widget.storage, mode, changeMode),
   );
 }
 
 class Home extends StatefulWidget {
-  const Home(this.storage, {super.key});
+  const Home(this.storage, this.mode, this.onModeChanged, {super.key});
   final SharedPreferences storage;
+  final ThemeMode mode;
+  final ValueChanged<ThemeMode> onModeChanged;
   @override
   State<Home> createState() => _HomeState();
 }
@@ -291,7 +332,6 @@ class _HomeState extends State<Home> {
     ),
     for (final g in Grinder.values)
       ListTile(
-        tileColor: Colors.white,
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
         title: Text(g.label),
         subtitle: Text('${g.travel} μm / ${g.unit}'),
@@ -319,7 +359,7 @@ class _HomeState extends State<Home> {
         ),
         trailing: Icon(
           stars.contains(g.name) ? Icons.star : Icons.star_outline,
-          color: pine,
+          color: Theme.of(context).colorScheme.primary,
         ),
         onTap: () async {
           setState(() {
@@ -343,13 +383,36 @@ class _HomeState extends State<Home> {
             key: ValueKey(page),
             padding: const EdgeInsets.all(20),
             children: [
-              const Row(
+              Row(
                 children: [
-                  Icon(Icons.coffee, color: pine),
-                  SizedBox(width: 8),
-                  Text(
-                    'OpenBrew',
-                    style: TextStyle(fontWeight: FontWeight.bold),
+                  Icon(Icons.coffee, color: Theme.of(context).colorScheme.primary),
+                  const SizedBox(width: 8),
+                  const Expanded(
+                    child: Text(
+                      'OpenBrew',
+                      style: TextStyle(fontWeight: FontWeight.bold),
+                    ),
+                  ),
+                  PopupMenuButton<ThemeMode>(
+                    tooltip: 'Appearance',
+                    icon: Icon(switch (widget.mode) {
+                      ThemeMode.dark => Icons.dark_mode_outlined,
+                      ThemeMode.light => Icons.light_mode_outlined,
+                      ThemeMode.system => Icons.brightness_auto_outlined,
+                    }),
+                    onSelected: widget.onModeChanged,
+                    itemBuilder: (_) => [
+                      for (final mode in ThemeMode.values)
+                        CheckedPopupMenuItem<ThemeMode>(
+                          value: mode,
+                          checked: mode == widget.mode,
+                          child: Text(switch (mode) {
+                            ThemeMode.system => 'Use device setting',
+                            ThemeMode.light => 'Light',
+                            ThemeMode.dark => 'Dark',
+                          }),
+                        ),
+                    ],
                   ),
                 ],
               ),
