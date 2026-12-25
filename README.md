@@ -1,4 +1,4 @@
-![OpenBrew — A pocket guide to better coffee](docs/openbrew.svg)
+![BrewCadence — A pocket guide to better coffee](docs/brewcadence.svg)
 
 <p align="center">
   <strong>Android &amp; iOS</strong> · Flutter · Works offline · Apache 2.0
@@ -13,7 +13,7 @@
 
 ## First cup
 
-**OpenBrew** scales a coffee recipe to your dose, estimates a setting for your grinder and walks you through each pour. Your starred grinders stay on your device. No sign-in required.
+**BrewCadence** scales a coffee recipe to your dose, estimates a setting for your grinder and walks you through each pour. Your starred grinders stay on your device. No sign-in required.
 
 | ① Pick your grinder | ② Scale the recipe | ③ Follow the timer |
 | --- | --- | --- |
@@ -66,7 +66,7 @@ Use **Turns**, **Number** and **Clicks** in Convert. Count from calibrated zero.
 
 ### How conversion works
 
-In **Convert**, count from calibrated zero. OpenBrew multiplies the source setting by its nominal adjustment per step, divides by the target adjustment and rounds to a whole step. For example, **24 standard C40 clicks ≈ 48 Red Clix clicks**.
+In **Convert**, count from calibrated zero. BrewCadence multiplies the source setting by its nominal adjustment per step, divides by the target adjustment and rounds to a whole step. For example, **24 standard C40 clicks ≈ 48 Red Clix clicks**.
 
 > [!NOTE]
 > Micrometers (μm) here describe adjustment increments. Actual particle size depends on the burrs, alignment and coffee. Manufacturers may measure increments differently. Treat conversions and untested recipe settings as starting points. Check your grinder's physical limits before adjusting. Slider bounds are input limits, not physical stops.
@@ -99,7 +99,7 @@ The standard C40 value is a community estimate of vertical movement. Comandante 
 <details>
 <summary><strong>Kinu</strong> · 2 settings</summary>
 
-The M47 is stepless. OpenBrew rounds to whole dial divisions. Intermediate positions are possible.
+The M47 is stepless. BrewCadence rounds to whole dial divisions. Intermediate positions are possible.
 
 | Model | μm per division | Source |
 | --- | ---: | --- |
@@ -148,7 +148,7 @@ The M47 is stepless. OpenBrew rounds to whole dial divisions. Intermediate posit
 
 ### Credits
 
-OpenBrew uses published specifications and the community estimate credited above. No third-party open-source dataset was imported. Linked manuals, product pages and community posts belong to their respective authors.
+BrewCadence uses published specifications and the community estimate credited above. No third-party open-source dataset was imported. Linked manuals, product pages and community posts belong to their respective authors.
 
 ## Run locally
 

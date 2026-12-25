@@ -1,4 +1,4 @@
-name: Check OpenBrew
+name: Check BrewCadence
 on: [push, pull_request]
 permissions:
   contents: read

@@ -1,4 +1,4 @@
-# Contributing to OpenBrew
+# Contributing to BrewCadence
 
 Start with a small pull request. Keep the brewing flow available offline.
 

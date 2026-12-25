@@ -1,10 +1,10 @@
 # Hario Switch · 10 sourced methods
 
-[OpenBrew](../README.md#recipe-library) also includes Full immersion and Bloom then steep.
+[BrewCadence](../README.md#recipe-library) also includes Full immersion and Bloom then steep.
 
 Choose **Recipes → Hario Switch** and open the recipe menu. The scale stays at zero after taring, so each water target includes previous pours. Start the timer with the first pour. Drain times are estimates. Watch the coffee bed. Use a larger Switch for immersion volumes that exceed your cone’s capacity.
 
-OpenBrew adapts the methods below into timed prompts. Suggested temperatures, grinder conversions and estimated finish times may differ from the originals. The source links give the creator or community context.
+BrewCadence adapts the methods below into timed prompts. Suggested temperatures, grinder conversions and estimated finish times may differ from the originals. The source links give the creator or community context.
 
 | Method | Coffee | Water | Start | Source |
 | --- | ---: | ---: | ---: | --- |
@@ -25,7 +25,7 @@ OpenBrew adapts the methods below into timed prompts. Suggested temperatures, gr
 
 **15 g coffee · 240 g water · 93°C to start** · [The Coffee Chronicler](https://coffeechronicler.com/hario-switch/)
 
-Standard timing scaled from 20 g and 320 g. OpenBrew suggests 93°C.
+Standard timing scaled from 20 g and 320 g. BrewCadence suggests 93°C.
 
 - **0:00** Open • pour to 120 g
 - **0:45** Close • pour to 240 g
@@ -38,7 +38,7 @@ Standard timing scaled from 20 g and 320 g. OpenBrew suggests 93°C.
 
 **16 g coffee · 240 g water · 93°C to start** · [The Coffee Chronicler on YouTube](https://www.youtube.com/watch?v=wCNxPYyGWoo)
 
-K-Ultra 7.0, medium-coarse. OpenBrew suggests 93°C. Finish around 1:45–2:00.
+K-Ultra 7.0, medium-coarse. BrewCadence suggests 93°C. Finish around 1:45–2:00.
 
 - **0:00** Open • circle to 50 g
 - **0:30** Stay open • circle to 150 g
@@ -52,7 +52,7 @@ K-Ultra 7.0, medium-coarse. OpenBrew suggests 93°C. Finish around 1:45–2:00.
 
 **20 g coffee · 320 g water · 93°C to start** · [The Coffee Chronicler](https://coffeechronicler.com/hario-switch/)
 
-The earlier closure extends immersion. OpenBrew suggests 93°C.
+The earlier closure extends immersion. BrewCadence suggests 93°C.
 
 - **0:00** Open • pour to 160 g
 - **0:25** Close • pour to 320 g
@@ -93,7 +93,7 @@ Medium grind. Prepare 86°C and 92°C water. One clock includes the first 5-seco
 
 **15 g coffee · 240 g water · 93°C to start** · [Partners Coffee](https://help.partnerscoffee.com/en-US/hario-switch-413861)
 
-Medium-fine grind. Use small circles. OpenBrew picks 93°C within the published range.
+Medium-fine grind. Use small circles. BrewCadence picks 93°C within the published range.
 
 - **0:00** Open • pour over 10 seconds to 30 g
 - **0:40** Stay open • pour over 15 seconds to 140 g

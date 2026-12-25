@@ -5,5 +5,5 @@ import 'home.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
-  runApp(OpenBrew(await SharedPreferences.getInstance()));
+  runApp(BrewCadence(await SharedPreferences.getInstance()));
 }

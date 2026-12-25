@@ -1,7 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:openbrew/brew.dart';
-import 'package:openbrew/home.dart';
+import 'package:brewcadence/brew.dart';
+import 'package:brewcadence/home.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 void main() {
@@ -87,7 +87,7 @@ void main() {
     tester.view.devicePixelRatio = 1;
     addTearDown(tester.view.reset);
     SharedPreferences.setMockInitialValues({});
-    await tester.pumpWidget(OpenBrew(await SharedPreferences.getInstance()));
+    await tester.pumpWidget(BrewCadence(await SharedPreferences.getInstance()));
     Future<void> tap(String text) async {
       await tester.ensureVisible(find.text(text));
       await tester.tap(find.text(text));
@@ -114,14 +114,14 @@ void main() {
     addTearDown(tester.view.reset);
     SharedPreferences.setMockInitialValues({});
     final prefs = await SharedPreferences.getInstance();
-    await tester.pumpWidget(OpenBrew(prefs));
+    await tester.pumpWidget(BrewCadence(prefs));
     for (final label in ['Grinders', '1Zpresso Q2', '1Zpresso JX']) {
       await tester.tap(find.text(label));
       await tester.pumpAndSettle();
     }
     expect(prefs.getStringList('stars'), ['q2', 'jx']);
     await tester.pumpWidget(const SizedBox());
-    await tester.pumpWidget(OpenBrew(prefs));
+    await tester.pumpWidget(BrewCadence(prefs));
     await tester.tap(find.text('Grinders'));
     await tester.pumpAndSettle();
     expect(find.byIcon(Icons.star), findsNWidgets(2));

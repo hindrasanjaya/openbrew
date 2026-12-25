@@ -10,15 +10,15 @@ import 'dial_control.dart';
 import 'palette.dart';
 import 'selection.dart';
 
-class OpenBrew extends StatefulWidget {
-  const OpenBrew(this.storage, {super.key});
+class BrewCadence extends StatefulWidget {
+  const BrewCadence(this.storage, {super.key});
   final SharedPreferences storage;
 
   @override
-  State<OpenBrew> createState() => _OpenBrewState();
+  State<BrewCadence> createState() => _BrewCadenceState();
 }
 
-class _OpenBrewState extends State<OpenBrew> {
+class _BrewCadenceState extends State<BrewCadence> {
   static final light = brewTheme(Brightness.light);
   static final dark = brewTheme(Brightness.dark);
   late ThemeMode mode = ThemeMode.values.firstWhere(
@@ -34,7 +34,7 @@ class _OpenBrewState extends State<OpenBrew> {
   @override
   Widget build(BuildContext context) => MaterialApp(
     debugShowCheckedModeBanner: false,
-    title: 'OpenBrew',
+    title: 'BrewCadence',
     theme: light,
     darkTheme: dark,
     themeMode: mode,
@@ -372,7 +372,7 @@ class _HomeState extends State<Home> {
                   const SizedBox(width: 8),
                   const Expanded(
                     child: Text(
-                      'OpenBrew',
+                      'BrewCadence',
                       style: TextStyle(
                         fontWeight: FontWeight.w800,
                         fontSize: 18,

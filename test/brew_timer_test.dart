@@ -1,8 +1,8 @@
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:openbrew/brew.dart';
-import 'package:openbrew/brew_timer.dart';
+import 'package:brewcadence/brew.dart';
+import 'package:brewcadence/brew_timer.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 void main() {

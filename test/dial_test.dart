@@ -1,7 +1,7 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:openbrew/brew.dart';
-import 'package:openbrew/home.dart';
+import 'package:brewcadence/brew.dart';
+import 'package:brewcadence/home.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 void main() {
@@ -30,7 +30,7 @@ void main() {
     tester.view.devicePixelRatio = 1;
     addTearDown(tester.view.reset);
     SharedPreferences.setMockInitialValues({});
-    await tester.pumpWidget(OpenBrew(await SharedPreferences.getInstance()));
+    await tester.pumpWidget(BrewCadence(await SharedPreferences.getInstance()));
     await tester.tap(find.text('Convert'));
     await tester.pumpAndSettle();
     expect(find.textContaining('45 total clicks'), findsOneWidget);

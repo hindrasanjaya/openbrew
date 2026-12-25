@@ -291,7 +291,7 @@ const recipes = [
   ],
     valveChanges: {0: Valve.open, 1: Valve.closed, 2: Valve.open},
     source: 'https://coffeechronicler.com/hario-switch/',
-    notes: 'Standard timing, scaled to 15 g. OpenBrew suggests 93°C.',
+    notes: 'Standard timing, scaled to 15 g. BrewCadence suggests 93°C.',
   ),
   Recipe('V60', 'Three pours', 18, 16, 50, 94, [
     (0, 'Bloom to', .2),
@@ -404,7 +404,7 @@ const recipes = [
   ],
     valveChanges: {0: Valve.open, 2: Valve.closed, 3: Valve.open},
     source: 'https://www.youtube.com/watch?v=wCNxPYyGWoo',
-    notes: 'K-Ultra 7.0, medium-coarse. OpenBrew suggests 93°C. Finish around 1:45–2:00.',
+    notes: 'K-Ultra 7.0, medium-coarse. BrewCadence suggests 93°C. Finish around 1:45–2:00.',
     reference: Grinder.kUltra,
   ),
   Recipe('Hario Switch', 'Coffee Chronicler · Sweet', 20, 16, 54, 93, [
@@ -415,7 +415,7 @@ const recipes = [
   ],
     valveChanges: {0: Valve.open, 1: Valve.closed, 2: Valve.open},
     source: 'https://coffeechronicler.com/hario-switch/',
-    notes: 'The earlier closure extends immersion. OpenBrew suggests 93°C.',
+    notes: 'The earlier closure extends immersion. BrewCadence suggests 93°C.',
   ),
   Recipe('Hario Switch', 'Tetsu Kasuya · Devil', 20, 14, 40, 90, [
     (0, 'Open • bloom at 90°C to', 60 / 280),
@@ -448,7 +448,7 @@ const recipes = [
   ],
     valveChanges: {0: Valve.open, 2: Valve.closed, 3: Valve.open, 4: Valve.closed},
     source: 'https://help.partnerscoffee.com/en-US/hario-switch-413861',
-    notes: 'Medium-fine grind. Use small circles. OpenBrew picks 93°C within the published range.',
+    notes: 'Medium-fine grind. Use small circles. BrewCadence picks 93°C within the published range.',
   ),
   Recipe('Hario Switch', 'La Cabra · Immersion bloom', 15, 250 / 15, 56, 96, [
     (0, 'Close • bloom to', 60 / 250),

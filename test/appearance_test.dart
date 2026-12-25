@@ -1,6 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:openbrew/home.dart';
+import 'package:brewcadence/home.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 void main() {
@@ -12,7 +12,7 @@ void main() {
     device.platformBrightnessTestValue = Brightness.dark;
     SharedPreferences.setMockInitialValues({});
     final prefs = await SharedPreferences.getInstance();
-    await tester.pumpWidget(OpenBrew(prefs));
+    await tester.pumpWidget(BrewCadence(prefs));
 
     Brightness brightness() =>
         Theme.of(tester.element(find.byType(Scaffold))).brightness;
@@ -34,7 +34,7 @@ void main() {
     expect(find.text('Convert grind'), findsOneWidget);
     expect(brightness(), Brightness.dark);
     await tester.pumpWidget(const SizedBox());
-    await tester.pumpWidget(OpenBrew(prefs));
+    await tester.pumpWidget(BrewCadence(prefs));
     expect(brightness(), Brightness.dark);
     await tester.tap(find.text('Grinders'));
     await tester.pumpAndSettle();

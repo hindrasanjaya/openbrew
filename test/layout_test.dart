@@ -1,6 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:openbrew/home.dart';
+import 'package:brewcadence/home.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 void main() {
@@ -11,7 +11,9 @@ void main() {
     tester.view.devicePixelRatio = 1;
     addTearDown(tester.view.reset);
     SharedPreferences.setMockInitialValues({});
-    await tester.pumpWidget(OpenBrew(await SharedPreferences.getInstance()));
+    await tester.pumpWidget(BrewCadence(await SharedPreferences.getInstance()));
+    expect(find.text('BrewCadence'), findsOneWidget);
+    expect(tester.widget<MaterialApp>(find.byType(MaterialApp)).title, 'BrewCadence');
     final start = find.text('Start brewing');
     expect(start.hitTestable(), findsOneWidget);
     final before = tester.getCenter(start);
@@ -27,7 +29,7 @@ void main() {
   ) async {
     SharedPreferences.setMockInitialValues({});
     final storage = await SharedPreferences.getInstance();
-    await tester.pumpWidget(OpenBrew(storage));
+    await tester.pumpWidget(BrewCadence(storage));
     await tester.tap(find.text('Grinders'));
     await tester.pumpAndSettle();
     await tester.enterText(find.byType(TextField), 'K-ULTRA');

@@ -1,7 +1,7 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:openbrew/home.dart';
-import 'package:openbrew/selection.dart';
+import 'package:brewcadence/home.dart';
+import 'package:brewcadence/selection.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 void main() {
@@ -41,7 +41,7 @@ void main() {
     tester.view.devicePixelRatio = 1;
     addTearDown(tester.view.reset);
     SharedPreferences.setMockInitialValues({'appearance': 'dark'});
-    await tester.pumpWidget(OpenBrew(await SharedPreferences.getInstance()));
+    await tester.pumpWidget(BrewCadence(await SharedPreferences.getInstance()));
     for (final text in ['Brewer', 'Hario Switch', 'Recipe']) {
       await tester.tap(find.text(text));
       await tester.pumpAndSettle();
