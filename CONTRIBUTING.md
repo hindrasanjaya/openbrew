@@ -7,3 +7,5 @@ Start with a small pull request. Keep the brewing flow available offline.
 - For a bug, include the platform, steps, expected behavior and actual result. Remove personal details from screenshots.
 
 Run `dart format lib test`, `flutter analyze` and `flutter test` before submitting.
+
+For any future open-source data import, document the project, author, version or commit, source URL, license and affected models in the README. Include required notices and verify redistribution rights before submitting.

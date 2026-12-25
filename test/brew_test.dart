@@ -10,6 +10,19 @@ void main() {
     expect(Grinder.jxPro.convert(91, Grinder.jx), 46);
   });
 
+  test('every grinder has a source and a usable conversion range', () {
+    expect(Grinder.values.map((g) => g.label).toSet(), hasLength(22));
+    for (final g in Grinder.values) {
+      expect(Uri.parse(g.sourceUrl).scheme, 'https');
+      expect(g.inputLimit, greaterThan(2));
+      expect(g.convert(45, g), 45);
+      expect(Grinder.q2.convert(54, g), lessThanOrEqualTo(g.inputLimit));
+    }
+    expect(Grinder.q2.convert(48, Grinder.k6), 75);
+    expect(Grinder.k6.convert(75, Grinder.jUltra), 150);
+    expect(Grinder.p2.convert(30, Grinder.q2), 40);
+  });
+
   test('Switch scales cumulative pours', () {
     expect(recipes[1].instruction(0, 20), endsWith('160 g'));
     expect(recipes[1].instruction(1, 20), endsWith('320 g'));

@@ -1,12 +1,123 @@
 enum Grinder {
-  q2('1Zpresso Q2', 25),
-  xPro('1Zpresso X-Pro', 12.5),
-  jx('1Zpresso JX', 25),
-  jxPro('1Zpresso JX-Pro', 12.5);
+  q2(
+    '1Zpresso Q2',
+    25,
+    'https://1zpresso.coffee/manual-q-jp/',
+  ),
+  xPro(
+    '1Zpresso X-Pro',
+    12.5,
+    'https://1zpresso.coffee/wp-content/uploads/2022/08/X-Pro-User-Manual.pdf',
+  ),
+  jx(
+    '1Zpresso JX',
+    25,
+    'https://1zpresso.coffee/jx-vs-jxpro/',
+  ),
+  jxPro(
+    '1Zpresso JX-Pro',
+    12.5,
+    'https://1zpresso.coffee/jx-vs-jxpro/',
+  ),
+  jMax(
+    '1Zpresso J-Max',
+    8.8,
+    'https://1zpresso.coffee/wp-content/uploads/2021/08/J-Max-User-Manual-20210819.pdf',
+  ),
+  jUltra(
+    '1Zpresso J-Ultra',
+    8,
+    'https://1zpresso.coffee/j-ultra/',
+  ),
+  kUltra(
+    '1Zpresso K-Ultra',
+    20,
+    'https://1zpresso.coffee/manual-kultra-en/',
+  ),
+  xUltra(
+    '1Zpresso X-Ultra',
+    12.5,
+    'https://1zpresso.coffee/manual-xultra-en/',
+  ),
+  zp6(
+    '1Zpresso ZP6 Special',
+    22,
+    'https://1zpresso.coffee/product/zp6-special/',
+  ),
+  kPro(
+    '1Zpresso K-Pro',
+    22,
+    'https://1zpresso.coffee/k/',
+  ),
+  kMax(
+    '1Zpresso K-Max',
+    22,
+    'https://1zpresso.coffee/k/',
+  ),
+  kPlus(
+    '1Zpresso K-Plus',
+    22,
+    'https://1zpresso.coffee/k/',
+  ),
+  k0(
+    'KINGrinder K0',
+    18,
+    'https://www.kingrinder.com/blog/comparison',
+  ),
+  k1(
+    'KINGrinder K1',
+    18,
+    'https://www.kingrinder.com/blog/comparison',
+  ),
+  k2(
+    'KINGrinder K2',
+    18,
+    'https://www.kingrinder.com/blog/comparison',
+  ),
+  k3(
+    'KINGrinder K3',
+    18,
+    'https://www.kingrinder.com/blog/comparison',
+  ),
+  k4(
+    'KINGrinder K4',
+    16,
+    'https://www.kingrinder.com/blog/comparison',
+  ),
+  k5(
+    'KINGrinder K5',
+    18,
+    'https://www.kingrinder.com/blog/comparison',
+  ),
+  k6(
+    'KINGrinder K6',
+    16,
+    'https://www.kingrinder.com/blog/comparison',
+  ),
+  p0(
+    'KINGrinder P0',
+    33.3,
+    'https://www.kingrinder.com/p',
+  ),
+  p1(
+    'KINGrinder P1',
+    33.3,
+    'https://www.kingrinder.com/p',
+  ),
+  p2(
+    'KINGrinder P2',
+    33.3,
+    'https://www.kingrinder.com/p',
+  );
 
-  const Grinder(this.label, this.travel);
+  const Grinder(this.label, this.travel, this.sourceUrl);
   final String label;
   final double travel;
+  final String sourceUrl;
+
+  // Keep the converter's original 2.25 mm input window across all models.
+  // This is a UI limit, not a mechanical end stop.
+  int get inputLimit => (2250 / travel).floor();
 
   int convert(int clicks, Grinder target) =>
       (clicks * travel / target.travel).round();

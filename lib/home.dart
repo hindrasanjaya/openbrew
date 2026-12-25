@@ -162,18 +162,18 @@ class _HomeState extends State<Home> {
   List<Widget> converter() => [
     picker('From', source, (g) {
       source = g;
-      clicks = clicks.clamp(2, source.travel == 12.5 ? 180 : 90);
+      clicks = clicks.clamp(2, source.inputLimit);
     }),
     adjust(
       'clicks',
       clicks,
       2,
-      source.travel == 12.5 ? 180 : 90,
+      source.inputLimit,
       (v) => clicks = v,
     ),
     Slider(
       min: 2,
-      max: source.travel == 12.5 ? 180 : 90,
+      max: source.inputLimit.toDouble(),
       value: clicks.toDouble(),
       onChanged: (v) => setState(() => clicks = v.round()),
     ),
@@ -286,6 +286,26 @@ class _HomeState extends State<Home> {
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
         title: Text(g.label),
         subtitle: Text('${g.travel} μm travel per click'),
+        leading: IconButton(
+          tooltip: 'Source for ${g.label}',
+          icon: const Icon(Icons.info_outline),
+          onPressed: () => showDialog<void>(
+            context: context,
+            builder: (context) => AlertDialog(
+              title: Text(g.label),
+              content: SelectableText(
+                'Manufacturer specification • ${g.travel} μm per click\n\n'
+                '${g.sourceUrl}',
+              ),
+              actions: [
+                TextButton(
+                  onPressed: () => Navigator.pop(context),
+                  child: const Text('Close'),
+                ),
+              ],
+            ),
+          ),
+        ),
         trailing: Icon(
           stars.contains(g.name) ? Icons.star : Icons.star_outline,
           color: pine,

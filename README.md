@@ -15,12 +15,34 @@ Count clicks from calibrated zero. OpenBrew multiplies the source clicks by the 
 
 | Model | Travel per click | Manufacturer reference |
 | --- | ---: | --- |
-| 1Zpresso Q2 | 25 μm | [Q series manual](https://1zpresso.coffee/manual-q-jp/) |
-| 1Zpresso X-Pro | 12.5 μm | [X-Pro manual](https://1zpresso.coffee/wp-content/uploads/2022/08/X-Pro-User-Manual.pdf) |
-| 1Zpresso JX | 25 μm | [JX comparison](https://1zpresso.coffee/jx-vs-jxpro/) |
-| 1Zpresso JX-Pro | 12.5 μm | [JX comparison](https://1zpresso.coffee/jx-vs-jxpro/) |
+| 1Zpresso Q2 | 25 μm | [Manufacturer](https://1zpresso.coffee/manual-q-jp/) |
+| 1Zpresso X-Pro | 12.5 μm | [Manufacturer](https://1zpresso.coffee/wp-content/uploads/2022/08/X-Pro-User-Manual.pdf) |
+| 1Zpresso JX | 25 μm | [Manufacturer](https://1zpresso.coffee/jx-vs-jxpro/) |
+| 1Zpresso JX-Pro | 12.5 μm | [Manufacturer](https://1zpresso.coffee/jx-vs-jxpro/) |
+| 1Zpresso J-Max | 8.8 μm | [Manufacturer](https://1zpresso.coffee/wp-content/uploads/2021/08/J-Max-User-Manual-20210819.pdf) |
+| 1Zpresso J-Ultra | 8 μm | [Manufacturer](https://1zpresso.coffee/j-ultra/) |
+| 1Zpresso K-Ultra | 20 μm | [Manufacturer](https://1zpresso.coffee/manual-kultra-en/) |
+| 1Zpresso X-Ultra | 12.5 μm | [Manufacturer](https://1zpresso.coffee/manual-xultra-en/) |
+| 1Zpresso ZP6 Special | 22 μm | [Manufacturer](https://1zpresso.coffee/product/zp6-special/) |
+| 1Zpresso K-Pro | 22 μm | [Manufacturer](https://1zpresso.coffee/k/) |
+| 1Zpresso K-Max | 22 μm | [Manufacturer](https://1zpresso.coffee/k/) |
+| 1Zpresso K-Plus | 22 μm | [Manufacturer](https://1zpresso.coffee/k/) |
+| KINGrinder K0 | 18 μm | [Manufacturer](https://www.kingrinder.com/blog/comparison) |
+| KINGrinder K1 | 18 μm | [Manufacturer](https://www.kingrinder.com/blog/comparison) |
+| KINGrinder K2 | 18 μm | [Manufacturer](https://www.kingrinder.com/blog/comparison) |
+| KINGrinder K3 | 18 μm | [Manufacturer](https://www.kingrinder.com/blog/comparison) |
+| KINGrinder K4 | 16 μm | [Manufacturer](https://www.kingrinder.com/blog/comparison) |
+| KINGrinder K5 | 18 μm | [Manufacturer](https://www.kingrinder.com/blog/comparison) |
+| KINGrinder K6 | 16 μm | [Manufacturer](https://www.kingrinder.com/blog/comparison) |
+| KINGrinder P0 | 33.3 μm | [Manufacturer](https://www.kingrinder.com/p) |
+| KINGrinder P1 | 33.3 μm | [Manufacturer](https://www.kingrinder.com/p) |
+| KINGrinder P2 | 33.3 μm | [Manufacturer](https://www.kingrinder.com/p) |
 
-Burr geometry, alignment and coffee affect the grounds. These are starting estimates. Check the usable adjustment range in your manual and dial in by taste. Recipe settings have yet to be validated by tasting.
+## Data sources and licensing
+
+OpenBrew compiled these 22 entries directly from manufacturer specifications. No third-party open-source dataset was imported. Apache 2.0 covers OpenBrew's code. Linked manuals and product pages remain with their respective owners. Use the info button beside a grinder to view its citation offline and copy the URL.
+
+The slider covers up to 2.25 mm of nominal movement. This interface limit does not describe a grinder's physical stops. Burr geometry, alignment and coffee affect the grounds. These are starting estimates. Check the usable adjustment range in your manual and dial in by taste. Recipe settings have yet to be validated by tasting.
 
 ## Run locally
 
