@@ -49,7 +49,7 @@ Use the result as a starting point and adjust by taste. [See supported models, d
 
 ## Catalog updates
 
-Recipes, timers and conversions work offline. Version 1.2.0 ships with a fixed catalog. Newer builds check the [catalog on GitHub](https://raw.githubusercontent.com/hindrasanjaya/brewcadence/main/data/catalog.json) on launch if a day has passed since the last successful check. Updates appear on the next launch. Your favorites stay on your device.
+Recipes, timers and conversions work offline. Builds after 1.3.0 check the [GitHub catalog](https://raw.githubusercontent.com/hindrasanjaya/brewcadence/main/data/catalog.json) at launch, every five minutes while open, and when you return if at least a minute has passed since the last check. New recipes appear automatically. If you’re brewing or choosing a recipe, the update waits until you return to the main screen. Your favorites stay on your device.
 
 ## Run locally
 

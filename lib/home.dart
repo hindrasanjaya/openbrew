@@ -4,6 +4,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 import 'brew.dart';
 import 'catalog.dart';
+import 'catalog_sync.dart';
 import 'brew_timer.dart';
 import 'brew_dock.dart';
 import 'recipe_summary.dart';
@@ -14,7 +15,8 @@ import 'selection.dart';
 import 'source_links.dart';
 
 class BrewCadence extends StatefulWidget {
-  const BrewCadence(this.catalog, this.storage, {super.key});
+  const BrewCadence(this.catalog, this.storage, {super.key, this.refresh});
+  final Future<Catalog?> Function(Catalog)? refresh;
   final Catalog catalog;
   final SharedPreferences storage;
 
@@ -48,7 +50,11 @@ class _BrewCadenceState extends State<BrewCadence> {
           : SystemUiOverlayStyle.dark,
       child: child!,
     ),
-    home: Home(widget.catalog, widget.storage, mode, changeMode),
+    home: CatalogSync(
+      initial: widget.catalog,
+      refresh: widget.refresh,
+      builder: (active) => Home(active, widget.storage, mode, changeMode),
+    ),
   );
 }
 
@@ -322,7 +328,24 @@ class _HomeState extends State<Home> {
     ];
   }
 
-  late final byBrewer = catalog.byBrewer;
+  Map<String, List<Recipe>> get byBrewer => catalog.byBrewer;
+
+  @override
+  void didUpdateWidget(Home oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (identical(oldWidget.catalog, catalog)) return;
+
+    // The new snapshot has new object identities, including profile map keys.
+    final selected = catalog.recipes
+        .where((r) => r.id == recipe.id)
+        .firstOrNull;
+    recipe = selected ?? catalog.recipes.first;
+    grams = selected == null ? recipe.dose : grams.clamp(8, recipe.maxDose);
+    grinder = catalog.grinders[grinder.name] ?? model('q2');
+    source = catalog.grinders[source.name] ?? model('q2');
+    target = catalog.grinders[target.name] ?? model('xPro');
+    clicks = clicks.clamp(2, source.inputLimit);
+  }
 
   void selectRecipe(Recipe selected) {
     setState(() {

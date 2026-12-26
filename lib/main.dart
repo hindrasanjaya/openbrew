@@ -1,4 +1,3 @@
-import 'dart:async';
 import 'dart:io';
 
 import 'package:flutter/services.dart';
@@ -24,26 +23,5 @@ Future<void> main() async {
     // Storage may be unavailable. Start with bundled data.
   }
   final active = await store?.load(bundled) ?? bundled;
-  runApp(BrewCadence(active, storage));
-  if (store != null) unawaited(_checkForUpdates(store, active, storage));
-}
-
-Future<void> _checkForUpdates(
-  CatalogStore store,
-  Catalog active,
-  SharedPreferences storage,
-) async {
-  final now = DateTime.now().millisecondsSinceEpoch;
-  const key = 'catalogLastCheck';
-  final last = storage.getInt(key) ?? 0;
-  if (now >= last && now - last < const Duration(hours: 24).inMilliseconds) {
-    return;
-  }
-  if (await store.refresh(active)) {
-    try {
-      await storage.setInt(key, now);
-    } on PlatformException {
-      // Retry on the next launch.
-    }
-  }
+  runApp(BrewCadence(active, storage, refresh: store?.refresh));
 }

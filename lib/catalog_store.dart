@@ -50,8 +50,8 @@ class CatalogStore {
     return bundled;
   }
 
-  // Keep the active catalog stable for the entire brewing session.
-  Future<bool> refresh(Catalog current) async {
+  // Only publish a new snapshot after the on-disk replacement succeeds.
+  Future<Catalog?> refresh(Catalog current) async {
     try {
       final raw = await fetch();
       final next = Catalog.parse(raw);
@@ -59,11 +59,12 @@ class CatalogStore {
         final temp = File('${file.path}.tmp');
         await temp.writeAsString(raw, flush: true);
         await temp.rename(file.path);
+        return next;
       }
-      return true;
+      return null;
     } catch (_) {
       // Offline, incompatible schema or write failure. Keep the good copy.
-      return false;
+      return null;
     }
   }
 }

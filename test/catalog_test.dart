@@ -77,19 +77,19 @@ void main() {
       var response = changed((data) => data['recipes'][0]['name'] = 'Updated');
       final store = CatalogStore(file, fetch: () async => response);
       expect(await store.load(catalog), same(catalog));
-      expect(await store.refresh(catalog), isTrue);
+      expect((await store.refresh(catalog))?.revision, catalog.revision + 1);
       expect(catalog.recipes.first.name, isNot('Updated'));
       final active = await store.load(catalog);
       expect(active.recipes.first.name, 'Updated');
       response = bundled;
-      await store.refresh(active);
+      expect(await store.refresh(active), isNull);
       response = '{';
-      expect(await store.refresh(active), isFalse);
+      expect(await store.refresh(active), isNull);
       final offline = CatalogStore(
         file,
         fetch: () async => throw const SocketException('Offline'),
       );
-      expect(await offline.refresh(active), isFalse);
+      expect(await offline.refresh(active), isNull);
       expect((await offline.load(catalog)).revision, active.revision);
       final newerBundle = Catalog.parse(changed((d) => d['revision']++));
       expect(await store.load(newerBundle), same(newerBundle));
