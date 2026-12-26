@@ -9,6 +9,7 @@ import 'recipe_summary.dart';
 import 'dial_control.dart';
 import 'palette.dart';
 import 'selection.dart';
+import 'source_links.dart';
 
 class BrewCadence extends StatefulWidget {
   const BrewCadence(this.storage, {super.key});
@@ -186,9 +187,13 @@ class _HomeState extends State<Home> {
         )
       else
         panel(target.setting(result), target.label),
+      if (result > target.inputLimit)
+        Text(
+          'This setting exceeds the input range for ${target.label}. Check the grinder manual before adjusting.',
+        ),
       const Text(
         'Count from calibrated zero. Use whole divisions for Kinu. '
-        'These estimates compare adjustment distance. Check the physical limits of your grinder.',
+        'This estimates burr movement. Different burrs can produce different grind sizes at the same setting.',
       ),
     ];
   }
@@ -250,13 +255,17 @@ class _HomeState extends State<Home> {
       ExpansionTile(
         key: ValueKey(recipe.name),
         title: const Text('Recipe notes & source'),
-        children: [Text(recipe.notes!), SelectableText(recipe.source!)],
+        children: [
+          Text(recipe.notes!),
+          SourceLink(recipe.source!),
+          if (recipe.videoId case final id?) RecipeVideo(id),
+        ],
       ),
   ];
 
   Widget startButton() => FilledButton.icon(
     style: FilledButton.styleFrom(
-      backgroundColor: ember,
+      backgroundColor: periwinkle,
       foregroundColor: midnight,
     ),
     onPressed: () => Navigator.of(context).push<void>(
@@ -309,11 +318,17 @@ class _HomeState extends State<Home> {
               builder: (context) => AlertDialog(
                 title: Text(g.label),
                 scrollable: true,
-                content: SelectableText(
-                  '${g.attribution} • ${g.travel} μm per ${g.unit}\n\n'
-                  '${g.sourceUrl}'
-                  '${g.dial == null ? "" : "\n\nDial guide\n${Dial.chart}"}'
-                  '${g.extraSource == null ? "" : "\n\n${g.extraSource}"}',
+                content: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    Text('${g.attribution} • ${g.travel} μm per ${g.unit}'),
+                    SourceLink(g.sourceUrl),
+                    if (g.dial != null)
+                      const SourceLink(Dial.chart, label: 'Dial guide'),
+                    if (g.extraSource case final link?)
+                      SourceLink(link, label: 'Estimate'),
+                  ],
                 ),
                 actions: [
                   TextButton(
@@ -327,7 +342,7 @@ class _HomeState extends State<Home> {
           trailing: Icon(
             stars.contains(g.name) ? Icons.star : Icons.star_outline,
             color: stars.contains(g.name)
-                ? ember
+                ? Theme.of(context).colorScheme.primary
                 : Theme.of(context).colorScheme.onSurfaceVariant,
           ),
           onTap: () async {
@@ -356,17 +371,12 @@ class _HomeState extends State<Home> {
             children: [
               Row(
                 children: [
-                  Container(
-                    width: 34,
-                    height: 34,
-                    decoration: BoxDecoration(
-                      color: midnight,
-                      borderRadius: BorderRadius.circular(11),
-                    ),
-                    child: const Icon(
-                      Icons.local_cafe_rounded,
-                      color: ember,
-                      size: 21,
+                  ClipRRect(
+                    borderRadius: BorderRadius.circular(11),
+                    child: Image.asset(
+                      'assets/brand.png',
+                      width: 34,
+                      height: 34,
                     ),
                   ),
                   const SizedBox(width: 8),

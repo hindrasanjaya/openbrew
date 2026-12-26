@@ -109,7 +109,7 @@ class StepPlan extends StatelessWidget {
                       DecoratedBox(
                         decoration: BoxDecoration(
                           shape: BoxShape.circle,
-                          color: i == 0 ? ember : colors.outlineVariant,
+                          color: i == 0 ? periwinkle : colors.outlineVariant,
                         ),
                         child: const SizedBox.square(dimension: 9),
                       ),

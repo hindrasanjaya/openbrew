@@ -1,3 +1,4 @@
+import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:brewcadence/brew.dart';
@@ -7,7 +8,27 @@ import 'package:shared_preferences/shared_preferences.dart';
 void main() {
   test('matches mechanical travel and rounds to whole clicks', () {
     expect(Grinder.q2.convert(45, Grinder.xPro), 90);
+    expect(Grinder.q2.convert(22, Grinder.jMax), 63); // Exactly 62.5.
+    expect(Grinder.c40.convert(26, Grinder.redClix), 52);
+    expect(Grinder.c40.convert(26, Grinder.kUltra), 75);
+    expect(Grinder.c40.convert(21, Grinder.kUltra), 61);
+    expect(Grinder.c40.convert(26, Grinder.k6), 94);
     expect(Grinder.jxPro.convert(91, Grinder.jx), 46);
+  });
+
+  test('all supported settings land within half a target step, ties up', () {
+    for (final source in Grinder.values) {
+      for (final target in Grinder.values) {
+        for (var clicks = 2; clicks <= source.inputLimit; clicks++) {
+          final result = source.convert(clicks, target);
+          final error = result * target.travel - clicks * source.travel;
+          if (error <= -target.travel / 2 + 1e-8 ||
+              error > target.travel / 2 + 1e-8) {
+            fail('$source $clicks → $target $result (error $error μm)');
+          }
+        }
+      }
+    }
   });
 
   test('every grinder has a source and a usable conversion range', () {
@@ -90,6 +111,7 @@ void main() {
     await tester.pumpWidget(BrewCadence(await SharedPreferences.getInstance()));
     Future<void> tap(String text) async {
       await tester.ensureVisible(find.text(text));
+      await tester.pumpAndSettle();
       await tester.tap(find.text(text));
       await tester.pumpAndSettle();
     }
@@ -99,10 +121,28 @@ void main() {
     await tester.tap(find.byTooltip('Increase g coffee'));
     await tester.pumpAndSettle();
     expect(find.text('256 g'), findsOneWidget);
+    await tester.drag(find.byType(ListView), const Offset(0, -650));
+    await tester.pumpAndSettle();
+    await tap('Recipe notes & source');
+    expect(find.text('Watch video'), findsOneWidget);
+    const launcher = MethodChannel('plugins.flutter.io/url_launcher');
+    final messenger = tester.binding.defaultBinaryMessenger;
+    String? opened;
+    messenger.setMockMethodCallHandler(launcher, (call) async {
+      opened = call.arguments['url'] as String;
+      return true;
+    });
+    addTearDown(() => messenger.setMockMethodCallHandler(launcher, null));
+    await tap('Open source · coffeechronicler.com');
+    expect(opened, 'https://coffeechronicler.com/hario-switch/');
     await tap('Start brewing');
+    await tap('Start timer');
     await tap('Pause');
     expect(find.text('Resume'), findsOneWidget);
     await tap('Reset');
+    expect(find.text('Start timer'), findsOneWidget);
+    await tester.pageBack();
+    await tester.pumpAndSettle();
     expect(find.text('Start brewing'), findsOneWidget);
   });
 

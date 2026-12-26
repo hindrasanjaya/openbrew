@@ -17,7 +17,7 @@
 
 | ① Pick your grinder | ② Scale the recipe | ③ Follow the timer |
 | --- | --- | --- |
-| Star your gear in **Grinders**. | Choose a brewer, recipe and coffee weight in **Recipes**. | Tare your scale, tap **Start brewing** and keep the app visible. |
+| Star your gear in **Grinders**. | Choose a brewer, recipe and coffee weight in **Recipes**. | Open **Start brewing**, tare your scale and tap **Start timer**. |
 
 > **Try it with the Hario Switch** · Choose *Coffee Chronicler · Half & half* and set the dose to **15 g**. At 1:16, you'll use **240 g** of water. Pour to 120 g with the switch open. At 0:45, close it and pour until the scale reads 240 g. Open at 2:00 and let it drain.
 
@@ -25,7 +25,7 @@
 
 Tap **Start brewing** for a countdown to the next step. The ring tracks the entire brew. For example, when the scale reads 150 g and the next target is 240 g, add 90 g. Switch recipes also show the valve position.
 
-The timer runs offline. Sound and vibration can be toggled separately and follow device settings. Keep the timer visible for cues. Switching apps releases the screen lock override and suppresses cues until you return. Elapsed time catches up when the app resumes. Pause freezes the countdown. Reset or going back ends the session.
+The timer runs offline. Sound and vibration can be toggled separately and follow device settings. Keep the timer visible for cues. Switching apps releases the screen lock override and suppresses cues until you return. Elapsed time catches up when the app resumes. Pause freezes the countdown. **Reset** returns the timer to 00:00 on the first step. Back returns to recipe setup.
 
 ## Recipe library
 
@@ -46,11 +46,11 @@ Pour targets are cumulative. Choose a vessel that fits the full dose and allow e
 
 Try [Sherry Hsu’s three pours](https://www.youtube.com/watch?v=wCNxPYyGWoo) for a two-minute brew or compare [The Coffee Chronicler’s standard and sweet versions](https://coffeechronicler.com/hario-switch/). Both use two equal pours. Closing at 0:25 instead of 0:45 gives the coffee longer to steep.
 
-Open **Recipe notes & source** in the app for the original link and any adjustments. The guide includes ten sourced methods with step-by-step timers, alongside the app’s two other Switch recipes.
+Open **Recipe notes & source** in the app for the original link and any adjustments. Tap **Watch video** on Half & half, Sweet, Sherrycipe or Devil to load a YouTube player. Only links and videos require internet access. The guide includes ten sourced methods with step-by-step timers, alongside the app’s two other Switch recipes.
 
 ## Grinder guide
 
-**31 settings · 5 brands** · Open a brand below for specifications and citations. In the app, tap ⓘ beside a grinder to copy its source URL.
+**31 settings · 5 brands** · Open a brand below for specifications and citations. In the app, tap ⓘ beside a grinder to open its sources. Long-press a link to copy it.
 
 ### Reading a 1Zpresso dial
 
@@ -70,6 +70,19 @@ In **Convert**, count from calibrated zero. BrewCadence multiplies the source se
 
 > [!NOTE]
 > Micrometers (μm) here describe adjustment increments. Actual particle size depends on the burrs, alignment and coffee. Manufacturers may measure increments differently. Treat conversions and untested recipe settings as starting points. Check your grinder's physical limits before adjusting. Slider bounds are input limits, not physical stops.
+
+### How the estimates compare
+
+All results below are total clicks from zero. The [1Zpresso dial guide](https://1zpresso.coffee/grind-setting/) gives 10 clicks per K-Ultra number, so 85 clicks reads **8.5**.
+
+| Starting point | Target | BrewCadence | Independent reference |
+| --- | --- | ---: | --- |
+| C40 · 26 clicks | Red Clix | 52 | 52 using [Comandante’s 2× ratio](https://comandantegrinder.com/products/red-clix-drivetrain-set) |
+| C40 · 26 clicks | K-Ultra | 75 | 85 on [Mikron](https://mikron.coffee/grinders/1zpresso-k-ultra), 92 on [CuppaData](https://cuppadata.com/grind/comandante-c40-mk4-to-1zpresso-k-ultra) |
+| C40 · 21 clicks | K-Ultra | 61 | 74 on [CuppaData](https://cuppadata.com/grind/comandante-c40-mk4-to-1zpresso-k-ultra) |
+| C40 · 26 clicks | K6 | 94 | [Mikron](https://mikron.coffee/grinders/kingrinder-k6) gives 1 turn + 45, or [105 clicks](https://www.kingrinder.com/blog/comparison) |
+
+Why the spread? BrewCadence uses estimated movement per click (26 × 58 ÷ 20 = 75.4 for the K-Ultra). [Mikron’s C40 chart](https://mikron.coffee/grinders/comandante-c40-mk4) puts 26 clicks around 775 μm for pour-over. CuppaData fits brew-method charts and places 26 clicks around 700 μm for Chemex. These are different estimates. For a specific recipe, prefer the author’s setting for your exact grinder when available.
 
 <details>
 <summary><strong>Timemore</strong> · 5 settings</summary>

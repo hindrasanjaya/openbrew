@@ -228,8 +228,11 @@ enum Grinder {
     _ => (2250 / travel).floor(),
   };
 
+  // Keep half-click ties exact for decimal specifications such as 8.8 μm.
+  int get _tenths => (travel * 10).round();
+
   int convert(int clicks, Grinder target) =>
-      (clicks * travel / target.travel).round();
+      (clicks * _tenths + target._tenths ~/ 2) ~/ target._tenths;
 }
 
 enum Valve { open, closed }
@@ -245,13 +248,14 @@ class Recipe {
     this.steps, {
     this.valveChanges = const {},
     this.source,
+    this.videoId,
     this.notes,
     this.reference = Grinder.q2,
   });
   final String brewer, name;
   final int dose, clicks, temperature;
   final num ratio;
-  final String? source, notes;
+  final String? source, videoId, notes;
   final Grinder reference;
   // Step index to valve position. Unlisted steps retain the previous position.
   final Map<int, Valve> valveChanges;
@@ -290,6 +294,7 @@ const recipes = [
     (180, 'Serve', 0),
   ],
     valveChanges: {0: Valve.open, 1: Valve.closed, 2: Valve.open},
+    videoId: '68ZOXrXbVHc',
     source: 'https://coffeechronicler.com/hario-switch/',
     notes: 'Standard timing, scaled to 15 g. BrewCadence suggests 93°C.',
   ),
@@ -403,6 +408,7 @@ const recipes = [
     (120, 'Serve once drained', 0),
   ],
     valveChanges: {0: Valve.open, 2: Valve.closed, 3: Valve.open},
+    videoId: 'wCNxPYyGWoo',
     source: 'https://www.youtube.com/watch?v=wCNxPYyGWoo',
     notes: 'K-Ultra 7.0, medium-coarse. BrewCadence suggests 93°C. Finish around 1:45–2:00.',
     reference: Grinder.kUltra,
@@ -414,6 +420,7 @@ const recipes = [
     (180, 'Serve once drained', 0),
   ],
     valveChanges: {0: Valve.open, 1: Valve.closed, 2: Valve.open},
+    videoId: 'KYvSzfIxfDY',
     source: 'https://coffeechronicler.com/hario-switch/',
     notes: 'The earlier closure extends immersion. BrewCadence suggests 93°C.',
   ),
@@ -425,6 +432,7 @@ const recipes = [
     (180, 'Remove dripper and taste', 0),
   ],
     valveChanges: {0: Valve.open, 2: Valve.closed, 3: Valve.open},
+    videoId: 'gC8K40kZ_6E',
     source: 'https://klaire.codes/coffee/coffee/tetsu-kasuya-hario-switch-god-devil/',
     notes: 'Grind relatively fine. Prepare water at both 90°C and 70°C.',
   ),

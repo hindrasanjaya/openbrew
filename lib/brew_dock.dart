@@ -44,7 +44,7 @@ class BrewDock extends StatelessWidget {
                             Icon(
                               tab.$1,
                               color: index == i
-                                  ? ember
+                                  ? periwinkle
                                   : const Color(0xffb9bcc6),
                             ),
                             const SizedBox(height: 3),

@@ -1,6 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 
-const ember = Color(0xffff792e);
+const periwinkle = Color(0xffa1adff);
 const midnight = Color(0xff141518);
 
 ThemeData brewTheme(Brightness brightness) {
@@ -10,17 +10,17 @@ ThemeData brewTheme(Brightness brightness) {
   final card = pair(0xffffffff, 0xff1d1f24);
   final ink = pair(0xff141518, 0xfffafafb);
   final muted = pair(0xff606471, 0xffb6bac5);
-  final accent = pair(0xffad4008, 0xffffa56d);
-  final wash = pair(0xffffeee3, 0xff41281e);
+  final accent = pair(0xff404bac, 0xffb6beff);
+  final wash = pair(0xffe9ebff, 0xff292e54);
   final line = pair(0xffe5e6eb, 0xff33353c);
   final colors = ColorScheme.fromSeed(
-    seedColor: ember,
+    seedColor: periwinkle,
     brightness: brightness,
     surface: paper,
     onSurface: ink,
     onSurfaceVariant: muted,
     primary: accent,
-    onPrimary: pair(0xffffffff, 0xff2a1509),
+    onPrimary: pair(0xffffffff, 0xff13193d),
     primaryContainer: wash,
     onPrimaryContainer: accent,
     secondaryContainer: wash,
@@ -33,7 +33,7 @@ ThemeData brewTheme(Brightness brightness) {
     surfaceContainerHighest: pair(0xffe4e6ec, 0xff373941),
     inverseSurface: midnight,
     onInverseSurface: Colors.white,
-    inversePrimary: const Color(0xffffb787),
+    inversePrimary: const Color(0xffb6beff),
   );
   return ThemeData(
     fontFamily: 'Manrope',

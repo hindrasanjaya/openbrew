@@ -54,13 +54,12 @@ class _BrewTimerState extends State<BrewTimer> with WidgetsBindingObserver {
   late bool sound = widget.storage.getBool('timerSound') ?? true;
   late bool haptics = widget.storage.getBool('timerHaptics') ?? true;
   bool visible = true;
+  bool ready = true;
 
   @override
   void initState() {
     super.initState();
     WidgetsBinding.instance.addObserver(this);
-    watch.start();
-    _sync();
   }
 
   Future<void> _send(String method, [bool? value]) async {
@@ -107,12 +106,24 @@ class _BrewTimerState extends State<BrewTimer> with WidgetsBindingObserver {
     _sync();
   }
 
+  void _reset() {
+    watch
+      ..stop()
+      ..reset();
+    _sync();
+    setState(() {
+      ready = true;
+      frame = BrewFrame(widget.recipe, widget.grams, 0);
+    });
+  }
+
   void _toggle() {
     if (watch.isRunning) {
       _tick();
       if (frame.done) return;
       watch.stop();
     } else {
+      ready = false;
       watch.start();
     }
     _sync();
@@ -185,7 +196,7 @@ class _BrewTimerState extends State<BrewTimer> with WidgetsBindingObserver {
                               CircularProgressIndicator(
                                 value: frame.elapsed / frame.total,
                                 strokeWidth: 9,
-                                color: ember,
+                                color: colors.primary,
                                 strokeCap: StrokeCap.round,
                                 backgroundColor: colors.surfaceContainerHighest,
                               ),
@@ -202,10 +213,14 @@ class _BrewTimerState extends State<BrewTimer> with WidgetsBindingObserver {
                                               ? 'Complete'
                                               : running
                                               ? 'Next step in'
+                                              : ready
+                                              ? 'Ready'
                                               : 'Paused',
                                         ),
                                         Text(
-                                          clock(frame.remaining),
+                                          ready
+                                              ? '00:00'
+                                              : clock(frame.remaining),
                                           style: text.displayMedium?.copyWith(
                                             fontWeight: FontWeight.w700,
                                             letterSpacing: -1.5,
@@ -310,12 +325,11 @@ class _BrewTimerState extends State<BrewTimer> with WidgetsBindingObserver {
                   padding: const EdgeInsets.all(16),
                   child: Row(
                     children: [
-                      if (!frame.done)
-                        TextButton(
-                          onPressed: () => Navigator.pop(context),
-                          child: const Text('Reset'),
-                        ),
-                      if (!frame.done) const SizedBox(width: 12),
+                      TextButton(
+                        onPressed: ready ? null : _reset,
+                        child: const Text('Reset'),
+                      ),
+                      const SizedBox(width: 12),
                       Expanded(
                         child: FilledButton.icon(
                           onPressed: frame.done
@@ -333,6 +347,8 @@ class _BrewTimerState extends State<BrewTimer> with WidgetsBindingObserver {
                                 ? 'Done'
                                 : running
                                 ? 'Pause'
+                                : ready
+                                ? 'Start timer'
                                 : 'Resume',
                           ),
                         ),

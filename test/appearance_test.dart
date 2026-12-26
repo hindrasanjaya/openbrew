@@ -20,7 +20,9 @@ void main() {
     Future<void> choose(String label) async {
       await tester.tap(find.byTooltip('Appearance'));
       await tester.pumpAndSettle();
-      await tester.tap(find.text(label));
+      await tester.tap(
+        find.widgetWithText(CheckedPopupMenuItem<ThemeMode>, label),
+      );
       await tester.pumpAndSettle();
     }
 

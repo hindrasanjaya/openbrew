@@ -54,6 +54,11 @@ void main() {
     await tester.pumpWidget(MaterialApp(
       home: BrewTimer(recipe: sherry, grams: 16, storage: storage),
     ));
+    await tester.pump(const Duration(seconds: 35));
+    expect(calls, isEmpty);
+    expect(find.text('00:00'), findsOneWidget);
+    await tester.tap(find.text('Start timer'));
+    await tester.pump();
     expect(calls.last, 'awake true');
     expect(find.text('Next at 0:30'), findsOneWidget);
     await tester.pump(const Duration(seconds: 30));
@@ -76,6 +81,16 @@ void main() {
     await tester.pump(const Duration(seconds: 60));
     expect(find.text('Done'), findsOneWidget);
     expect(calls.where((s) => s == 'cue null'), hasLength(1));
+    expect(calls.last, 'awake false');
+    await tester.tap(find.text('Reset'));
+    await tester.pump();
+    expect(find.text('Start timer'), findsOneWidget);
+    await tester.tap(find.text('Start timer'));
+    await tester.pump(const Duration(seconds: 4));
+    await tester.tap(find.text('Reset'));
+    await tester.pump(const Duration(seconds: 40));
+    expect(find.text('00:00'), findsOneWidget);
+    expect(find.text('Next at 0:30'), findsOneWidget);
     expect(calls.last, 'awake false');
   });
 }
