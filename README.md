@@ -23,16 +23,16 @@ BrewCadence scales a recipe to your coffee dose, suggests a grind setting and gu
 
 ## Recipe library
 
-Choose from **27 recipes across 6 brewers**. Select a brewer below to see all its recipes, doses and brew times.
+Choose from **52 recipes across 6 brewers**. Select a brewer below to see all its recipes, doses and brew times.
 
 | Brewer | Recipes | Try first | Time |
 | --- | ---: | --- | ---: |
-| [AeroPress](docs/recipes.md#aeropress) | 3 | Morning press | 2:00 |
+| [AeroPress](docs/recipes.md#aeropress) | 8 | Morning press | 2:00 |
 | [Hario Switch](docs/recipes.md#hario-switch) | 12 | Half & half | 3:00 |
-| [V60](docs/recipes.md#v60) | 3 | Three pours | 3:00 |
-| [French press](docs/recipes.md#french-press) | 3 | Classic steep | 4:30 |
-| [Clever Dripper](docs/recipes.md#clever-dripper) | 3 | Easy immersion | 3:15 |
-| [Kalita Wave](docs/recipes.md#kalita-wave) | 3 | Low pulses | 3:00 |
+| [V60](docs/recipes.md#v60) | 8 | Three pours | 3:00 |
+| [French press](docs/recipes.md#french-press) | 8 | Classic steep | 4:30 |
+| [Clever Dripper](docs/recipes.md#clever-dripper) | 8 | Easy immersion | 3:15 |
+| [Kalita Wave](docs/recipes.md#kalita-wave) | 8 | Low pulses | 3:00 |
 
 Below the brew steps, you’ll find the recipe creator, notes and original source. Available videos appear inline with a separate credit for the channel. The player loads from YouTube when shown and waits for you to press play.
 

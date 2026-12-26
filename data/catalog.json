@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "revision": 2,
+  "revision": 3,
   "grinders": [
     {
       "id": "q2",
@@ -1600,6 +1600,1127 @@
       ],
       "source": "https://www.reddit.com/r/pourover/comments/tc5jd1/",
       "notes": "C40 at 16 clicks. Use a fast filter and two cups. Keep the cumulative water count when swapping cups."
+    },
+    {
+      "id": "aeropress-hoffmann",
+      "brewer": "AeroPress",
+      "name": "James Hoffmann · Gentle swirl",
+      "author": "James Hoffmann",
+      "dose": 11,
+      "maxDose": 13,
+      "ratio": 18.181818181818183,
+      "grinder": "c3",
+      "clicks": 11,
+      "temperature": 99,
+      "steps": [
+        {
+          "seconds": 0,
+          "action": "Wet all the grounds • pour to",
+          "water": 1.0
+        },
+        {
+          "seconds": 12,
+          "action": "Insert the plunger about 1 cm to seal",
+          "water": 0.0
+        },
+        {
+          "seconds": 120,
+          "action": "Hold both parts and swirl gently",
+          "water": 0.0
+        },
+        {
+          "seconds": 150,
+          "action": "Press slowly for about 30 seconds",
+          "water": 0.0
+        },
+        {
+          "seconds": 180,
+          "action": "Serve",
+          "water": 0.0
+        }
+      ],
+      "source": "https://aeroprecipe.com/recipes/james-hoffmann-aeropress-recipe",
+      "notes": "Use an upright brewer and a fine-medium grind. The temperature is for light roasts. AeroPrecipe suggests 11 C3 clicks and 90–95°C for medium roasts. Allow longer if the press resists.",
+      "videoId": "j6VlT_jUVPc",
+      "videoAuthor": "James Hoffmann"
+    },
+    {
+      "id": "aeropress-gagne",
+      "brewer": "AeroPress",
+      "name": "Jonathan Gagné · Ten-minute steep",
+      "author": "Jonathan Gagné",
+      "dose": 18,
+      "maxDose": 18,
+      "ratio": 14.444444444444445,
+      "grinder": "q2",
+      "clicks": 36,
+      "temperature": 100,
+      "steps": [
+        {
+          "seconds": 0,
+          "action": "Level the grounds • pour to",
+          "water": 1.0
+        },
+        {
+          "seconds": 20,
+          "action": "Stir back and forth from bottom to top",
+          "water": 0.0
+        },
+        {
+          "seconds": 30,
+          "action": "Seal lightly and swirl to level the bed",
+          "water": 0.0
+        },
+        {
+          "seconds": 300,
+          "action": "Swirl again with the plunger in place",
+          "water": 0.0
+        },
+        {
+          "seconds": 540,
+          "action": "Press gently without forcing",
+          "water": 0.0
+        },
+        {
+          "seconds": 600,
+          "action": "Serve when the press is complete",
+          "water": 0.0
+        }
+      ],
+      "source": "https://aeroprecipe.com/recipes/jonathan-gagne",
+      "notes": "Use fine light-roast coffee, a dry paper filter and a sturdy mug. The guide uses a Prismo. Leave room for the plunger and reduce the dose if needed. The press may take over a minute. Q2 clicks are a BrewCadence estimate.",
+      "videoId": "CJpLMpAfN8Q",
+      "videoAuthor": "JGagne"
+    },
+    {
+      "id": "aeropress-wendelboe",
+      "brewer": "AeroPress",
+      "name": "Tim Wendelboe · Double stir",
+      "author": "Tim Wendelboe",
+      "dose": 14,
+      "maxDose": 17,
+      "ratio": 14.285714285714286,
+      "grinder": "q2",
+      "clicks": 40,
+      "temperature": 100,
+      "steps": [
+        {
+          "seconds": 0,
+          "action": "Stand upright • pour to",
+          "water": 1.0
+        },
+        {
+          "seconds": 10,
+          "action": "Stir three times",
+          "water": 0.0
+        },
+        {
+          "seconds": 15,
+          "action": "Fit the plunger and steep",
+          "water": 0.0
+        },
+        {
+          "seconds": 75,
+          "action": "Remove plunger and stir three times",
+          "water": 0.0
+        },
+        {
+          "seconds": 80,
+          "action": "Press gently",
+          "water": 0.0
+        },
+        {
+          "seconds": 100,
+          "action": "Serve",
+          "water": 0.0
+        }
+      ],
+      "source": "https://timwendelboe.no/pages/how-to-brew-with-an-aeropress",
+      "notes": "Rinse the filter and use a fine filter grind with a light roast. Steep for one minute after sealing. BrewCadence allows 20 seconds for the press. Q2 clicks are a BrewCadence estimate.",
+      "videoId": "ggCK_oOS_08",
+      "videoAuthor": "Tim Wendelboe"
+    },
+    {
+      "id": "aeropress-wendelboe-moka",
+      "brewer": "AeroPress",
+      "name": "Tim Wendelboe · Moka style",
+      "author": "Tim Wendelboe",
+      "dose": 20,
+      "maxDose": 30,
+      "ratio": 6.25,
+      "grinder": "q2",
+      "clicks": 34,
+      "temperature": 100,
+      "steps": [
+        {
+          "seconds": 0,
+          "action": "Wet the coffee evenly • pour to",
+          "water": 1.0
+        },
+        {
+          "seconds": 10,
+          "action": "Stir vigorously three times",
+          "water": 0.0
+        },
+        {
+          "seconds": 15,
+          "action": "Fit plunger and press steadily",
+          "water": 0.0
+        },
+        {
+          "seconds": 45,
+          "action": "Serve",
+          "water": 0.0
+        }
+      ],
+      "source": "https://timwendelboe.no/pages/how-to-brew-with-an-aeropress",
+      "notes": "For a short, strong cup, rinse the paper and grind an espresso roast as fine as for a moka pot. BrewCadence uses the midpoint of the 100–150 g water range and estimates the stir and press times. Q2 clicks are a BrewCadence estimate."
+    },
+    {
+      "id": "aeropress-stone",
+      "brewer": "AeroPress",
+      "name": "Jo Stone · Five swirls",
+      "author": "Jo Stone",
+      "dose": 14,
+      "maxDose": 17,
+      "ratio": 14.285714285714286,
+      "grinder": "q2",
+      "clicks": 43,
+      "temperature": 99,
+      "steps": [
+        {
+          "seconds": 0,
+          "action": "Start with a small pour to",
+          "water": 0.25
+        },
+        {
+          "seconds": 5,
+          "action": "Stir to wet any dry grounds",
+          "water": 0.0
+        },
+        {
+          "seconds": 15,
+          "action": "Top up to",
+          "water": 1.0
+        },
+        {
+          "seconds": 25,
+          "action": "Seal without pressing",
+          "water": 0.0
+        },
+        {
+          "seconds": 60,
+          "action": "Hold securely and swirl five times",
+          "water": 0.0
+        },
+        {
+          "seconds": 90,
+          "action": "Press slowly",
+          "water": 0.0
+        },
+        {
+          "seconds": 120,
+          "action": "Serve or dilute to taste",
+          "water": 0.0
+        }
+      ],
+      "source": "https://aeroprecipe.com/recipes/worked-today-will-it-tomorrow",
+      "notes": "Use medium-fine coffee in an upright AeroPress. The timer allows 15 seconds for the first pour and stir. Taste the concentrate before adding hot water or milk. Q2 clicks are a BrewCadence estimate."
+    },
+    {
+      "id": "v60-kasuya",
+      "brewer": "V60",
+      "name": "Tetsu Kasuya · 4:6 method",
+      "author": "Tetsu Kasuya",
+      "dose": 20,
+      "maxDose": 30,
+      "ratio": 15,
+      "grinder": "q2",
+      "clicks": 64,
+      "temperature": 92,
+      "steps": [
+        {
+          "seconds": 0,
+          "action": "Bloom • pour to",
+          "water": 0.16666666666666666
+        },
+        {
+          "seconds": 45,
+          "action": "Complete the first 40% • pour to",
+          "water": 0.4
+        },
+        {
+          "seconds": 90,
+          "action": "Start the equal pours • pour to",
+          "water": 0.6
+        },
+        {
+          "seconds": 130,
+          "action": "Repeat • pour to",
+          "water": 0.8
+        },
+        {
+          "seconds": 160,
+          "action": "Finish pouring to",
+          "water": 1.0
+        },
+        {
+          "seconds": 210,
+          "action": "Remove the cone and mix the brew",
+          "water": 0.0
+        }
+      ],
+      "source": "https://www.hario-europe.com/blogs/hario-community/v60-ambassadors-tetsu-kasuya",
+      "notes": "Use a coarse grind. The first two pours make up 40% of the water. A smaller first pour shifts the balance toward sweetness. The last three equal pours control strength. Q2 clicks are a BrewCadence estimate."
+    },
+    {
+      "id": "v60-hoffmann-one",
+      "brewer": "V60",
+      "name": "James Hoffmann · One cup",
+      "author": "James Hoffmann",
+      "dose": 15,
+      "maxDose": 20,
+      "ratio": 16.666666666666668,
+      "grinder": "q2",
+      "clicks": 43,
+      "temperature": 100,
+      "steps": [
+        {
+          "seconds": 0,
+          "action": "Bloom • pour to",
+          "water": 0.2
+        },
+        {
+          "seconds": 10,
+          "action": "Swirl gently to wet the bed",
+          "water": 0.0
+        },
+        {
+          "seconds": 45,
+          "action": "Over 15 seconds pour to",
+          "water": 0.4
+        },
+        {
+          "seconds": 70,
+          "action": "Over 10 seconds pour to",
+          "water": 0.6
+        },
+        {
+          "seconds": 90,
+          "action": "Over 10 seconds pour to",
+          "water": 0.8
+        },
+        {
+          "seconds": 110,
+          "action": "Over 10 seconds pour to",
+          "water": 1.0
+        },
+        {
+          "seconds": 120,
+          "action": "Swirl gently and let it drain",
+          "water": 0.0
+        },
+        {
+          "seconds": 180,
+          "action": "Serve once drained",
+          "water": 0.0
+        }
+      ],
+      "source": "https://www.youtube.com/watch?v=1oB1oDrDkHM",
+      "notes": "Use a medium-fine grind and freshly boiled water for light roasts. Make a hollow in the grounds. Keep the kettle close and steady. The finish time is approximate. Q2 clicks are a BrewCadence estimate.",
+      "videoId": "1oB1oDrDkHM",
+      "videoAuthor": "James Hoffmann"
+    },
+    {
+      "id": "v60-hoffmann-batch",
+      "brewer": "V60",
+      "name": "James Hoffmann · Two cups",
+      "author": "James Hoffmann",
+      "dose": 30,
+      "maxDose": 40,
+      "ratio": 16.666666666666668,
+      "grinder": "q2",
+      "clicks": 46,
+      "temperature": 100,
+      "steps": [
+        {
+          "seconds": 0,
+          "action": "Bloom • pour to",
+          "water": 0.12
+        },
+        {
+          "seconds": 10,
+          "action": "Swirl until no dry pockets remain",
+          "water": 0.0
+        },
+        {
+          "seconds": 30,
+          "action": "By 1:15 pour to",
+          "water": 0.6
+        },
+        {
+          "seconds": 75,
+          "action": "Slow the stream • pour to",
+          "water": 1.0
+        },
+        {
+          "seconds": 105,
+          "action": "Stir once in each direction",
+          "water": 0.0
+        },
+        {
+          "seconds": 120,
+          "action": "Swirl gently as the level falls",
+          "water": 0.0
+        },
+        {
+          "seconds": 210,
+          "action": "Serve once drained",
+          "water": 0.0
+        }
+      ],
+      "source": "https://mcjones.ca/docs/recipes-for-v60/",
+      "notes": "Use a size 02 or larger and a medium-fine grind. Keep the cone full during the main pour. BrewCadence suggests boiling water for light roasts and estimates the finish. Q2 clicks are a BrewCadence estimate.",
+      "videoId": "AI4ynXzkSQo",
+      "videoAuthor": "James Hoffmann"
+    },
+    {
+      "id": "v60-hedrick",
+      "brewer": "V60",
+      "name": "Lance Hedrick · Double bloom",
+      "author": "Lance Hedrick",
+      "dose": 15,
+      "maxDose": 20,
+      "ratio": 16.666666666666668,
+      "grinder": "q2",
+      "clicks": 44,
+      "temperature": 95,
+      "steps": [
+        {
+          "seconds": 0,
+          "action": "Bloom evenly • pour to",
+          "water": 0.18
+        },
+        {
+          "seconds": 45,
+          "action": "Rewet the bed • pour to",
+          "water": 0.26
+        },
+        {
+          "seconds": 90,
+          "action": "Pour briskly to",
+          "water": 1.0
+        },
+        {
+          "seconds": 117,
+          "action": "Let the coffee drain",
+          "water": 0.0
+        },
+        {
+          "seconds": 165,
+          "action": "Serve once drained",
+          "water": 0.0
+        }
+      ],
+      "source": "https://beanbook.app/recipes/lance-hedrick--lance-s-daily-two-pours-v60-recipe__b0b48d5d-e80d-4fd7-873e-c19f805d1b13",
+      "notes": "For a dry, cracked bed after the first pour, use BeanBook’s optional second bloom. Grind medium-fine and pour the final stream at about 7 g per second. BrewCadence suggests 95°C and a finish midway through the 2:30–3:00 window. Q2 clicks are a BrewCadence estimate."
+    },
+    {
+      "id": "v60-sample",
+      "brewer": "V60",
+      "name": "Sample Coffee Roasters · Gentle circles",
+      "author": "Sample Coffee Roasters",
+      "dose": 15,
+      "maxDose": 20,
+      "ratio": 16.666666666666668,
+      "grinder": "q2",
+      "clicks": 48,
+      "temperature": 100,
+      "steps": [
+        {
+          "seconds": 0,
+          "action": "Spiral inward • pour to",
+          "water": 0.2
+        },
+        {
+          "seconds": 10,
+          "action": "Swirl to moisten all grounds",
+          "water": 0.0
+        },
+        {
+          "seconds": 45,
+          "action": "Pour in gentle circles to",
+          "water": 0.6
+        },
+        {
+          "seconds": 105,
+          "action": "Repeat the gentle circles to",
+          "water": 1.0
+        },
+        {
+          "seconds": 210,
+          "action": "Remove the dripper and serve",
+          "water": 0.0
+        }
+      ],
+      "source": "https://samplecoffee.com.au/brewguides/hario-v60",
+      "notes": "Rinse the paper and start with a medium grind. Work from the outside toward the centre. The timer splits the remaining water evenly and suggests 1:45 for the final pour. Adjust to the flow. Q2 clicks are a BrewCadence estimate."
+    },
+    {
+      "id": "french-press-hoffmann",
+      "brewer": "French press",
+      "name": "James Hoffmann · Low sediment",
+      "author": "James Hoffmann",
+      "dose": 30,
+      "maxDose": 50,
+      "ratio": 16.666666666666668,
+      "grinder": "q2",
+      "clicks": 50,
+      "temperature": 95,
+      "steps": [
+        {
+          "seconds": 0,
+          "action": "Saturate evenly • pour to",
+          "water": 1.0
+        },
+        {
+          "seconds": 240,
+          "action": "Break the crust with a gentle stir",
+          "water": 0.0
+        },
+        {
+          "seconds": 255,
+          "action": "Leave the grounds to settle",
+          "water": 0.0
+        },
+        {
+          "seconds": 480,
+          "action": "Lower the mesh just below the surface",
+          "water": 0.0
+        },
+        {
+          "seconds": 490,
+          "action": "Pour gently and leave the sediment",
+          "water": 0.0
+        }
+      ],
+      "source": "https://www.drivencoffee.com/pages/brew-guide-french-press",
+      "notes": "This follows Driven Coffee’s adaptation. Use medium grounds and leave the lid off as the coffee settles. The timer uses four extra minutes within their three-to-five-minute range. Keep the mesh near the surface. Q2 clicks are a BrewCadence estimate.",
+      "videoId": "st571DYYTR8",
+      "videoAuthor": "James Hoffmann"
+    },
+    {
+      "id": "french-press-verve",
+      "brewer": "French press",
+      "name": "Verve Coffee Roasters · Halfway fill",
+      "author": "Verve Coffee Roasters",
+      "dose": 56,
+      "maxDose": 56,
+      "ratio": 15,
+      "grinder": "q2",
+      "clicks": 64,
+      "temperature": 96,
+      "steps": [
+        {
+          "seconds": 0,
+          "action": "Wet the grounds • fill to",
+          "water": 0.5
+        },
+        {
+          "seconds": 60,
+          "action": "Break the crust with a wooden spoon",
+          "water": 0.0
+        },
+        {
+          "seconds": 70,
+          "action": "Fill to",
+          "water": 1.0
+        },
+        {
+          "seconds": 90,
+          "action": "Cover with the plunger raised",
+          "water": 0.0
+        },
+        {
+          "seconds": 240,
+          "action": "Press slowly",
+          "water": 0.0
+        },
+        {
+          "seconds": 260,
+          "action": "Decant into a carafe",
+          "water": 0.0
+        }
+      ],
+      "source": "https://www.vervecoffee.com/blogs/the-verve-blog/how-to-brew-at-home-french-press",
+      "notes": "Use a preheated one-litre press and coarse grounds. BrewCadence starts timing with the first pour, suggests 96°C and allows 20 seconds to press. Q2 clicks are a BrewCadence estimate."
+    },
+    {
+      "id": "french-press-blue-bottle",
+      "brewer": "French press",
+      "name": "Blue Bottle Coffee · Rich short brew",
+      "author": "Blue Bottle Coffee",
+      "dose": 30,
+      "maxDose": 50,
+      "ratio": 11.666666666666666,
+      "grinder": "q2",
+      "clicks": 64,
+      "temperature": 97,
+      "steps": [
+        {
+          "seconds": 0,
+          "action": "Cover all grounds • pour to",
+          "water": 1.0
+        },
+        {
+          "seconds": 15,
+          "action": "Stir gently to wet dry pockets",
+          "water": 0.0
+        },
+        {
+          "seconds": 25,
+          "action": "Set the lid on without pressing",
+          "water": 0.0
+        },
+        {
+          "seconds": 240,
+          "action": "Press evenly over 20 seconds",
+          "water": 0.0
+        },
+        {
+          "seconds": 260,
+          "action": "Decant and serve",
+          "water": 0.0
+        }
+      ],
+      "source": "https://bluebottlecoffee.com/brew-guides/french-press",
+      "notes": "Grind as coarse as sea salt. This concentrated recipe uses less water per gram of coffee. The timer places the stir just after filling. Decant promptly to stop the steep. Q2 clicks are a BrewCadence estimate."
+    },
+    {
+      "id": "french-press-pilot",
+      "brewer": "French press",
+      "name": "Pilot Coffee Roasters · Late stir",
+      "author": "Pilot Coffee Roasters",
+      "dose": 30,
+      "maxDose": 50,
+      "ratio": 16,
+      "grinder": "q2",
+      "clicks": 48,
+      "temperature": 96,
+      "steps": [
+        {
+          "seconds": 0,
+          "action": "Pour in slow circles to",
+          "water": 1.0
+        },
+        {
+          "seconds": 240,
+          "action": "Stir gently to sink the crust",
+          "water": 0.0
+        },
+        {
+          "seconds": 250,
+          "action": "Insert the plunger and press slowly",
+          "water": 0.0
+        },
+        {
+          "seconds": 270,
+          "action": "Transfer immediately to a carafe",
+          "water": 0.0
+        }
+      ],
+      "source": "https://pilotcoffeeroasters.com/pages/how-to-brew-with-a-french-press",
+      "notes": "Grind a little finer than standard drip coffee. Let the kettle rest for 30 seconds after boiling. BrewCadence estimates 96°C and adds time for the stir and press after the four-minute steep. Q2 clicks are a BrewCadence estimate."
+    },
+    {
+      "id": "french-press-gro",
+      "brewer": "French press",
+      "name": "GRO Coffee · Two mugs",
+      "author": "GRO Coffee",
+      "dose": 30,
+      "maxDose": 50,
+      "ratio": 16.666666666666668,
+      "grinder": "q2",
+      "clicks": 64,
+      "temperature": 93,
+      "steps": [
+        {
+          "seconds": 0,
+          "action": "Saturate the grounds • pour to",
+          "water": 1.0
+        },
+        {
+          "seconds": 20,
+          "action": "Stir briefly to wet dry patches",
+          "water": 0.0
+        },
+        {
+          "seconds": 30,
+          "action": "Cover with the plunger raised",
+          "water": 0.0
+        },
+        {
+          "seconds": 240,
+          "action": "Press slowly until you feel resistance",
+          "water": 0.0
+        },
+        {
+          "seconds": 260,
+          "action": "Decant gently into mugs",
+          "water": 0.0
+        }
+      ],
+      "source": "https://roastgro.com/en/brew/french-press/",
+      "notes": "Preheat and empty the press. Use an even coarse grind. BrewCadence allows 20 seconds for the plunge. Stop at resistance and leave the last splash behind. Q2 clicks are a BrewCadence estimate."
+    },
+    {
+      "id": "clever-dripper-hoffmann",
+      "brewer": "Clever Dripper",
+      "name": "James Hoffmann · Water first",
+      "author": "James Hoffmann",
+      "dose": 15,
+      "maxDose": 22,
+      "ratio": 16.666666666666668,
+      "grinder": "q2",
+      "clicks": 44,
+      "temperature": 95,
+      "steps": [
+        {
+          "seconds": 0,
+          "action": "With the valve closed • pour to",
+          "water": 1.0
+        },
+        {
+          "seconds": 10,
+          "action": "Add coffee and stir gently",
+          "water": 0.0
+        },
+        {
+          "seconds": 20,
+          "action": "Leave undisturbed for two minutes",
+          "water": 0.0
+        },
+        {
+          "seconds": 140,
+          "action": "Stir lightly to break the crust",
+          "water": 0.0
+        },
+        {
+          "seconds": 150,
+          "action": "Set on the server to drain",
+          "water": 0.0
+        },
+        {
+          "seconds": 210,
+          "action": "Serve once drained",
+          "water": 0.0
+        }
+      ],
+      "source": "https://www.timer.coffee/recipes/clever-dripper/james-hoffmann-ultimate-clever-dripper-recipe/",
+      "notes": "Rinse the filter and take the brewer off the mug. Adding water first helps the brew drain freely. Use a medium-fine grind. The timing follows Timer.Coffee’s adaptation. Q2 clicks are a BrewCadence estimate.",
+      "videoId": "RpOdennxP24",
+      "videoAuthor": "James Hoffmann"
+    },
+    {
+      "id": "clever-dripper-causeway",
+      "brewer": "Clever Dripper",
+      "name": "Causeway Coffee · Coffee first",
+      "author": "Causeway Coffee",
+      "dose": 15,
+      "maxDose": 22,
+      "ratio": 16.666666666666668,
+      "grinder": "q2",
+      "clicks": 50,
+      "temperature": 95,
+      "steps": [
+        {
+          "seconds": 0,
+          "action": "Wet all the grounds • pour to",
+          "water": 1.0
+        },
+        {
+          "seconds": 10,
+          "action": "Stir for 15 seconds",
+          "water": 0.0
+        },
+        {
+          "seconds": 25,
+          "action": "Cover and steep",
+          "water": 0.0
+        },
+        {
+          "seconds": 135,
+          "action": "Place on the mug to drain",
+          "water": 0.0
+        },
+        {
+          "seconds": 195,
+          "action": "Serve once drained",
+          "water": 0.0
+        }
+      ],
+      "source": "https://causewaycoffee.com/pages/clever-dripper-brew-guide",
+      "notes": "Rinse the filter on the mug, discard the rinse and move the brewer to the scale. Add medium grounds before the water. Expect the last drops between 3:00 and 3:30. Q2 clicks are a BrewCadence estimate."
+    },
+    {
+      "id": "clever-dripper-pact",
+      "brewer": "Clever Dripper",
+      "name": "Pact Coffee · Covered steep",
+      "author": "Pact Coffee",
+      "dose": 15,
+      "maxDose": 22,
+      "ratio": 16.666666666666668,
+      "grinder": "q2",
+      "clicks": 50,
+      "temperature": 96,
+      "steps": [
+        {
+          "seconds": 0,
+          "action": "Off the mug • pour water to",
+          "water": 1.0
+        },
+        {
+          "seconds": 10,
+          "action": "Add the coffee and cover",
+          "water": 0.0
+        },
+        {
+          "seconds": 130,
+          "action": "Swirl the brewer gently",
+          "water": 0.0
+        },
+        {
+          "seconds": 135,
+          "action": "Set on a mug to release the coffee",
+          "water": 0.0
+        },
+        {
+          "seconds": 195,
+          "action": "Serve once drained",
+          "water": 0.0
+        }
+      ],
+      "source": "https://www.pactcoffee.com/brew-guides/cleverdripper",
+      "notes": "Use medium grounds. Rest the kettle for 30 seconds after boiling. BrewCadence estimates 96°C and allows a few seconds to swirl before draining. Q2 clicks are a BrewCadence estimate.",
+      "videoId": "IHfwkuMaee8",
+      "videoAuthor": "Pact Coffee"
+    },
+    {
+      "id": "clever-dripper-tintico",
+      "brewer": "Clever Dripper",
+      "name": "Tintico · Settle and release",
+      "author": "Tintico",
+      "dose": 15,
+      "maxDose": 22,
+      "ratio": 16.666666666666668,
+      "grinder": "q2",
+      "clicks": 50,
+      "temperature": 94,
+      "steps": [
+        {
+          "seconds": 0,
+          "action": "Off the mug • pour water to",
+          "water": 1.0
+        },
+        {
+          "seconds": 15,
+          "action": "Add coffee and stir gently 3–4 times",
+          "water": 0.0
+        },
+        {
+          "seconds": 150,
+          "action": "Break the crust and let it settle",
+          "water": 0.0
+        },
+        {
+          "seconds": 180,
+          "action": "Place on the warm mug to drain",
+          "water": 0.0
+        },
+        {
+          "seconds": 225,
+          "action": "Serve once drained",
+          "water": 0.0
+        }
+      ],
+      "source": "https://www.tintico.co.uk/blogs/brew-guides/clever-dripper",
+      "notes": "Rinse the filter and warm the mug. Use a medium grind and water in the 93–96°C range. Give the grounds a full 30 seconds to settle after breaking the crust. Q2 clicks are a BrewCadence estimate."
+    },
+    {
+      "id": "clever-dripper-prima",
+      "brewer": "Clever Dripper",
+      "name": "Prima Coffee Equipment · Long drawdown",
+      "author": "Prima Coffee Equipment",
+      "dose": 22,
+      "maxDose": 26,
+      "ratio": 14.545454545454545,
+      "grinder": "q2",
+      "clicks": 57,
+      "temperature": 99,
+      "steps": [
+        {
+          "seconds": 0,
+          "action": "Pour in concentric circles to",
+          "water": 1.0
+        },
+        {
+          "seconds": 20,
+          "action": "Stir to wet any dry pockets",
+          "water": 0.0
+        },
+        {
+          "seconds": 30,
+          "action": "Cover and steep",
+          "water": 0.0
+        },
+        {
+          "seconds": 180,
+          "action": "Place on the server to drain",
+          "water": 0.0
+        },
+        {
+          "seconds": 300,
+          "action": "Serve once drained",
+          "water": 0.0
+        }
+      ],
+      "source": "https://prima-coffee.com/learn/video/brewing-guides/how-brew-clever-coffee-dripper/31771",
+      "notes": "Choose a large Clever. Rinse the paper and level medium-coarse grounds in the filter. Keep the brewer off the server until the three-minute mark. Allow about two minutes to drain. Q2 clicks are a BrewCadence estimate."
+    },
+    {
+      "id": "kalita-wave-sample-155",
+      "brewer": "Kalita Wave",
+      "name": "Sample Coffee Roasters · Wave 155",
+      "author": "Sample Coffee Roasters",
+      "dose": 15,
+      "maxDose": 16,
+      "ratio": 16.666666666666668,
+      "grinder": "q2",
+      "clicks": 47,
+      "temperature": 100,
+      "steps": [
+        {
+          "seconds": 0,
+          "action": "Bloom • pour to",
+          "water": 0.18
+        },
+        {
+          "seconds": 10,
+          "action": "Stir or swirl to wet the bed",
+          "water": 0.0
+        },
+        {
+          "seconds": 45,
+          "action": "Pour slowly to",
+          "water": 0.44
+        },
+        {
+          "seconds": 90,
+          "action": "Finish pouring to",
+          "water": 1.0
+        },
+        {
+          "seconds": 120,
+          "action": "Swirl gently and let it drain",
+          "water": 0.0
+        },
+        {
+          "seconds": 195,
+          "action": "Serve once drained",
+          "water": 0.0
+        }
+      ],
+      "source": "https://samplecoffee.com.au/brewguides/kalita-wave",
+      "notes": "For the smaller Wave, start with a medium grind. Rinse the paper gently to preserve the flutes. A light final swirl frees grounds caught in the folds. Aim for three to four minutes. Q2 clicks are a BrewCadence estimate."
+    },
+    {
+      "id": "kalita-wave-sample-185",
+      "brewer": "Kalita Wave",
+      "name": "Sample Coffee Roasters · Wave 185",
+      "author": "Sample Coffee Roasters",
+      "dose": 30,
+      "maxDose": 32,
+      "ratio": 16.666666666666668,
+      "grinder": "q2",
+      "clicks": 52,
+      "temperature": 100,
+      "steps": [
+        {
+          "seconds": 0,
+          "action": "Bloom • pour to",
+          "water": 0.18
+        },
+        {
+          "seconds": 15,
+          "action": "Stir or swirl to wet the bed",
+          "water": 0.0
+        },
+        {
+          "seconds": 45,
+          "action": "Fill steadily to",
+          "water": 0.64
+        },
+        {
+          "seconds": 90,
+          "action": "Finish pouring to",
+          "water": 1.0
+        },
+        {
+          "seconds": 125,
+          "action": "Swirl gently to level the bed",
+          "water": 0.0
+        },
+        {
+          "seconds": 225,
+          "action": "Serve once drained",
+          "water": 0.0
+        }
+      ],
+      "source": "https://samplecoffee.com.au/brewguides/kalita-wave",
+      "notes": "Use the larger Wave and a carafe. Start a little coarser than for the 155. This version puts more water into the second pour. Aim for three to four minutes. Q2 clicks are a BrewCadence estimate."
+    },
+    {
+      "id": "kalita-wave-partners",
+      "brewer": "Kalita Wave",
+      "name": "Partners Coffee · Short pulses",
+      "author": "Partners Coffee",
+      "dose": 20,
+      "maxDose": 25,
+      "ratio": 16,
+      "grinder": "q2",
+      "clicks": 50,
+      "temperature": 93,
+      "steps": [
+        {
+          "seconds": 0,
+          "action": "Bloom in circles • pour to",
+          "water": 0.125
+        },
+        {
+          "seconds": 40,
+          "action": "Pour slowly to",
+          "water": 0.625
+        },
+        {
+          "seconds": 75,
+          "action": "Top up to",
+          "water": 0.8125
+        },
+        {
+          "seconds": 105,
+          "action": "Finish pouring to",
+          "water": 1.0
+        },
+        {
+          "seconds": 120,
+          "action": "Swirl once and let it drain",
+          "water": 0.0
+        },
+        {
+          "seconds": 165,
+          "action": "Serve once drained",
+          "water": 0.0
+        }
+      ],
+      "source": "https://help.partnerscoffee.com/en-US/kalita-wave-4302305",
+      "notes": "Grind medium and use water between 91 and 96°C. The published steps stop at 260 g for a 320 g brew. BrewCadence adds a final pour at 1:45 to reach the stated total. Q2 clicks are a BrewCadence estimate."
+    },
+    {
+      "id": "kalita-wave-copan",
+      "brewer": "Kalita Wave",
+      "name": "Copan Coffee Roasters · Spiral pours",
+      "author": "Copan Coffee Roasters",
+      "dose": 20,
+      "maxDose": 25,
+      "ratio": 16,
+      "grinder": "q2",
+      "clicks": 57,
+      "temperature": 96,
+      "steps": [
+        {
+          "seconds": 0,
+          "action": "Bloom • pour to",
+          "water": 0.125
+        },
+        {
+          "seconds": 25,
+          "action": "Stir the bloom gently",
+          "water": 0.0
+        },
+        {
+          "seconds": 45,
+          "action": "Pour in a spiral to",
+          "water": 0.375
+        },
+        {
+          "seconds": 105,
+          "action": "Pour steadily to",
+          "water": 0.75
+        },
+        {
+          "seconds": 120,
+          "action": "Finish pouring to",
+          "water": 1.0
+        },
+        {
+          "seconds": 180,
+          "action": "Remove the Wave and stir the brew",
+          "water": 0.0
+        }
+      ],
+      "source": "https://www.copancoffeeroasters.com/pages/brew-guide-kalita",
+      "notes": "Use a medium-coarse grind. The guide gives conflicting totals for the second pour. BrewCadence follows the listed additions of 40 g then 80 g, and estimates a three-minute finish. Q2 clicks are a BrewCadence estimate."
+    },
+    {
+      "id": "kalita-wave-new-harvest",
+      "brewer": "Kalita Wave",
+      "name": "New Harvest Coffee · Steady level",
+      "author": "New Harvest Coffee",
+      "dose": 20,
+      "maxDose": 25,
+      "ratio": 16,
+      "grinder": "q2",
+      "clicks": 50,
+      "temperature": 94,
+      "steps": [
+        {
+          "seconds": 0,
+          "action": "Spiral firmly from the centre to",
+          "water": 0.1875
+        },
+        {
+          "seconds": 35,
+          "action": "Pour in outward spirals to",
+          "water": 0.5
+        },
+        {
+          "seconds": 60,
+          "action": "Maintain the level • pour to",
+          "water": 0.625
+        },
+        {
+          "seconds": 70,
+          "action": "Top up to",
+          "water": 0.75
+        },
+        {
+          "seconds": 80,
+          "action": "Top up to",
+          "water": 0.875
+        },
+        {
+          "seconds": 90,
+          "action": "Finish pouring to",
+          "water": 1.0
+        },
+        {
+          "seconds": 210,
+          "action": "Serve once drained",
+          "water": 0.0
+        }
+      ],
+      "source": "https://newharvestcoffee.com/blogs/brew-methods-and-recipes/pour-over",
+      "notes": "Grind medium, like table salt. Keep the water level steady after the second pour. BrewCadence suggests 94°C and four equal top-ups about ten seconds apart. Follow the bed if it drains more slowly. Q2 clicks are a BrewCadence estimate."
     }
   ]
 }

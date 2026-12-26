@@ -49,6 +49,8 @@ void main() {
       expect(find.text('★ KINGrinder K6'), findsOneWidget);
       await tester.tap(find.text('Recipe'));
       await tester.pumpAndSettle();
+      await tester.enterText(find.byType(TextField), 'extra');
+      await tester.pumpAndSettle();
       expect(find.text('Extra brew'), findsOneWidget);
       await tester.pumpWidget(const SizedBox());
     },
@@ -88,7 +90,11 @@ void main() {
       await tester.pumpAndSettle();
       request.complete(updated());
       await tester.pumpAndSettle();
+      await tester.enterText(find.byType(TextField), 'extra');
+      await tester.pumpAndSettle();
       expect(find.text('Extra brew'), findsNothing);
+      await tester.enterText(find.byType(TextField), 'long');
+      await tester.pumpAndSettle();
       await tester.tap(find.text('Long steep'));
       await tester.pumpAndSettle();
       expect(find.text('Long steep'), findsOneWidget);

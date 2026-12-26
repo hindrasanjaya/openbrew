@@ -60,7 +60,7 @@ void main() {
   });
 
   test('all recipes have timed steps and complete scaled pours', () {
-    expect(recipes, hasLength(greaterThanOrEqualTo(27)));
+    expect(recipes, hasLength(greaterThanOrEqualTo(52)));
     for (final recipe in recipes) {
       expect(recipe.steps.first.$1, 0);
       var previous = -1;
@@ -83,13 +83,20 @@ void main() {
     }
   });
 
-  test('Switch sources, reference grinders and fractional pours', () {
-    final sourced = recipes.where((r) => r.source != null);
-    expect(sourced, hasLength(greaterThanOrEqualTo(10)));
-    for (final r in sourced) {
-      expect(Uri.parse(r.source!).scheme, 'https');
-      expect(r.notes, isNotEmpty);
+  test('every brewer has credited recipes with source notes', () {
+    for (final group in catalog.byBrewer.entries) {
+      final methods = group.value.where((r) => r.source != null);
+      expect(methods.length, greaterThanOrEqualTo(5), reason: group.key);
+      for (final r in methods) {
+        expect(r.author, isNotEmpty);
+        expect(Uri.parse(r.source!).scheme, 'https');
+        expect(r.notes, isNotEmpty);
+        if (r.videoId != null) expect(r.videoAuthor, isNotEmpty);
+      }
     }
+  });
+
+  test('Switch reference grinders and fractional pours', () {
     final sherry = recipes.firstWhere((r) => r.name.startsWith('Sherry'));
     expect(sherry.reference, model('kUltra'));
     expect(sherry.instruction(1, 16), endsWith('150 g'));
