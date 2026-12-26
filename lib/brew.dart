@@ -75,17 +75,19 @@ class Recipe {
     this.steps, {
     this.valveChanges = const {},
     this.source,
+    required this.author,
+    this.videoAuthor,
     this.videoId,
     this.notes,
     required this.reference,
     required this.id,
     required this.maxDose,
   });
-  final String id, brewer, name;
+  final String id, brewer, name, author;
   final int maxDose;
   final int dose, clicks, temperature;
   final num ratio;
-  final String? source, videoId, notes;
+  final String? source, videoId, videoAuthor, notes;
   final Grinder reference;
   // Step index to valve position. Unlisted steps retain the previous position.
   final Map<int, Valve> valveChanges;

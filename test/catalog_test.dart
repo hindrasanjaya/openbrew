@@ -54,6 +54,8 @@ void main() {
     () {
       for (final edit in <void Function(Map<String, dynamic>)>[
         (d) => d['schema'] = 2,
+        (d) => d['recipes'][1]['author'] = '',
+        (d) => d['recipes'][1].remove('videoAuthor'),
         (d) => d['grinders'][0]['source'] = 'file:///private',
         (d) => d['grinders'][1]['id'] = d['grinders'][0]['id'],
         (d) => d['grinders'][1]['travel'] = 0,

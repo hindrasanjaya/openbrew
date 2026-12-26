@@ -2,6 +2,7 @@ import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:brewcadence/home.dart';
+import 'package:brewcadence/source_links.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import 'fixture.dart';
@@ -33,7 +34,10 @@ void main() {
   });
 
   test('every grinder has a source and a usable conversion range', () {
-    expect(catalog.grinders.values.map((g) => g.label).toSet(), hasLength(greaterThanOrEqualTo(31)));
+    expect(
+      catalog.grinders.values.map((g) => g.label).toSet(),
+      hasLength(greaterThanOrEqualTo(31)),
+    );
     for (final g in catalog.grinders.values) {
       expect(Uri.parse(g.sourceUrl).scheme, 'https');
       expect(g.inputLimit, greaterThan(2));
@@ -109,7 +113,9 @@ void main() {
     tester.view.devicePixelRatio = 1;
     addTearDown(tester.view.reset);
     SharedPreferences.setMockInitialValues({});
-    await tester.pumpWidget(BrewCadence(catalog, await SharedPreferences.getInstance()));
+    await tester.pumpWidget(
+      BrewCadence(catalog, await SharedPreferences.getInstance()),
+    );
     Future<void> tap(String text) async {
       await tester.ensureVisible(find.text(text));
       await tester.pumpAndSettle();
@@ -124,8 +130,17 @@ void main() {
     expect(find.text('256 g'), findsOneWidget);
     await tester.drag(find.byType(ListView), const Offset(0, -650));
     await tester.pumpAndSettle();
-    await tap('Recipe notes & source');
-    expect(find.text('Watch video'), findsOneWidget);
+    expect(find.text('Watch video'), findsNothing);
+    expect(find.byType(ExpansionTile), findsNothing);
+    expect(
+      find.text('Asser Christensen · The Coffee Chronicler'),
+      findsOneWidget,
+    );
+    expect(find.text('Video by The Coffee Chronicler'), findsOneWidget);
+    expect(
+      tester.widget<RecipeVideo>(find.byType(RecipeVideo)).id,
+      '68ZOXrXbVHc',
+    );
     const launcher = MethodChannel('plugins.flutter.io/url_launcher');
     final messenger = tester.binding.defaultBinaryMessenger;
     String? opened;
@@ -134,7 +149,9 @@ void main() {
       return true;
     });
     addTearDown(() => messenger.setMockMethodCallHandler(launcher, null));
-    await tap('Open source · coffeechronicler.com');
+    await tap('Open on YouTube');
+    expect(opened, 'https://www.youtube.com/watch?v=68ZOXrXbVHc');
+    await tap('Original recipe · coffeechronicler.com');
     expect(opened, 'https://coffeechronicler.com/hario-switch/');
     await tap('Start brewing');
     await tap('Start timer');

@@ -389,16 +389,7 @@ class _HomeState extends State<Home> {
     ),
     picker('Grinder', grinder, (g) => grinder = g),
     StepPlan(recipe: recipe, grams: grams),
-    if (recipe.source != null)
-      ExpansionTile(
-        key: ValueKey(recipe.id),
-        title: const Text('Recipe notes & source'),
-        children: [
-          Text(recipe.notes!),
-          SourceLink(recipe.source!),
-          if (recipe.videoId case final id?) RecipeVideo(id),
-        ],
-      ),
+    RecipeCredits(recipe, key: ValueKey(recipe.id)),
   ];
 
   Widget startButton() => FilledButton.icon(

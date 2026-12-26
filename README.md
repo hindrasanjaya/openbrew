@@ -34,7 +34,7 @@ Choose from **27 recipes across 6 brewers**. Select a brewer below to see all it
 | [Clever Dripper](docs/recipes.md#clever-dripper) | 3 | Easy immersion | 3:15 |
 | [Kalita Wave](docs/recipes.md#kalita-wave) | 3 | Low pulses | 3:00 |
 
-In the app, open **Recipe notes & source** for the original guide and **Watch video** where available.
+Below the brew steps, you’ll find the recipe creator, notes and original source. Available videos appear inline with a separate credit for the channel. The player loads from YouTube when shown and waits for you to press play.
 
 ## Grinder guide
 

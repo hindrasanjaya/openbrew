@@ -131,6 +131,13 @@ class Catalog {
       _check(steps.length >= 2 && poured == 1, 'Incomplete recipe $id');
       final house = row['origin'] == 'house';
       final video = row['videoId'] as String?;
+      // Revision 1 predates explicit credits. It used creator-prefixed names.
+      final legacy = revision == 1;
+      final author = house
+          ? 'BrewCadence'
+          : legacy
+          ? _text(row['name']).split(' · ').first
+          : _text(row['author']);
       _check(
         video == null ||
             (!house && RegExp(r'^[A-Za-z0-9_-]{11}$').hasMatch(video)),
@@ -149,6 +156,10 @@ class Catalog {
           id: id,
           maxDose: _int(row['maxDose'], dose, 200),
           reference: reference,
+          author: author,
+          videoAuthor: video == null || legacy
+              ? null
+              : _text(row['videoAuthor']),
           source: house ? null : _link(row['source']),
           notes: house ? null : _text(row['notes']),
           videoId: video,
