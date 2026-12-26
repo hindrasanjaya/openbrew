@@ -8,6 +8,7 @@ import 'brew_dock.dart';
 import 'recipe_summary.dart';
 import 'dial_control.dart';
 import 'palette.dart';
+import 'particle_size.dart';
 import 'selection.dart';
 import 'source_links.dart';
 
@@ -61,6 +62,7 @@ class Home extends StatefulWidget {
 class _HomeState extends State<Home> {
   late final stars = (widget.storage.getStringList('stars') ?? []).toSet();
   int page = 0, clicks = 45;
+  bool particles = false;
   String filter = '';
   Grinder source = Grinder.q2, target = Grinder.xPro;
   late Grinder grinder = Grinder.values.firstWhere(
@@ -70,25 +72,36 @@ class _HomeState extends State<Home> {
   Recipe recipe = recipes.first;
   late int grams = recipe.dose;
 
-  Widget picker(String label, Grinder value, ValueChanged<Grinder> change) =>
-      SelectionField<Grinder>(
-        label: label,
-        hint: label == 'Grinder'
-            ? grinder.setting(recipe.reference.convert(recipe.clicks, grinder))
-            : null,
-        searchNoun: 'grinder',
-        contextLabel: label == 'Grinder' ? 'Choose grinder' : '$label grinder',
-        icon: Icons.tune_rounded,
-        current: value,
-        options: [
-          for (final starred in [true, false])
-            for (final g in Grinder.values)
-              if (stars.contains(g.name) == starred) g,
-        ],
-        title: (g) => '${stars.contains(g.name) ? "★ " : ""}${g.label}',
-        detail: (g) => g.specification,
-        onChanged: (g) => setState(() => change(g)),
-      );
+  Widget picker(
+    String label,
+    Grinder value,
+    ValueChanged<Grinder> change,
+  ) => SelectionField<Grinder>(
+    label: label,
+    hint: label == 'Grinder'
+        ? grinder.setting(recipe.reference.convert(recipe.clicks, grinder))
+        : null,
+    searchNoun: 'grinder',
+    contextLabel: label == 'Grinder' ? 'Choose grinder' : '$label grinder',
+    icon: Icons.tune_rounded,
+    current: value,
+    options: [
+      for (final starred in [true, false])
+        for (final g in Grinder.values)
+          if (stars.contains(g.name) == starred &&
+              (label == 'Grinder' ||
+                  !particles ||
+                  particleProfiles.containsKey(g)))
+            g,
+    ],
+    title: (g) => '${stars.contains(g.name) ? "★ " : ""}${g.label}',
+    detail: (g) => label == 'Grinder' || !particles
+        ? g.specification
+        : particleProfiles[g] == null
+        ? 'No particle data'
+        : '${particleProfiles[g]!.min}–${particleProfiles[g]!.max} clicks · ${particleProfiles[g]!.indirect ? "Sieve estimate" : "Measured"}',
+    onChanged: (g) => setState(() => change(g)),
+  );
 
   Widget adjust(
     String unit,
@@ -150,51 +163,149 @@ class _HomeState extends State<Home> {
   );
 
   List<Widget> converter() {
-    final result = source.convert(clicks, target);
+    final from = particleProfiles[source];
+    final to = particleProfiles[target];
+    final size = particles ? from?.microns(clicks) : null;
+    final result = particles
+        ? (size == null ? null : to?.setting(size))
+        : source.convert(clicks, target);
     final targetDial = target.dial;
+    final minimum = particles ? from?.min ?? 2 : 2;
+    final maximum = particles
+        ? from?.max ?? source.inputLimit
+        : source.inputLimit;
+    final supported = from != null && to != null;
+    final inRange = clicks >= minimum && clicks <= maximum;
     return [
+      SegmentedButton<bool>(
+        showSelectedIcon: false,
+        segments: const [
+          ButtonSegment(value: false, label: Text('Mechanical')),
+          ButtonSegment(value: true, label: Text('Particle size')),
+        ],
+        selected: {particles},
+        onSelectionChanged: (value) => setState(() => particles = value.single),
+      ),
+      if (particles) ...[
+        const Text(
+          'Match estimated median particle size (D50) across six supported grinders.',
+        ),
+        if (!supported)
+          BrewSurface(
+            padding: const EdgeInsets.all(12),
+            child: Column(
+              children: [
+                Text(
+                  'No particle data for ${[if (from == null) source.label, if (to == null) target.label].join(' or ')}.',
+                ),
+                TextButton(
+                  onPressed: () => setState(() {
+                    source = Grinder.c40;
+                    target = Grinder.kUltra;
+                    clicks = 26;
+                  }),
+                  child: const Text('Try C40 → K-Ultra'),
+                ),
+              ],
+            ),
+          ),
+      ],
       picker('From', source, (g) {
         source = g;
-        clicks = clicks.clamp(2, source.inputLimit);
+        final profile = particles ? particleProfiles[g] : null;
+        clicks = clicks.clamp(profile?.min ?? 2, profile?.max ?? g.inputLimit);
       }),
-      if (source.dial case final dial?)
-        DialControl(
-          dial: dial,
-          limit: source.inputLimit,
-          clicks: clicks,
-          onChanged: (v) => setState(() => clicks = v),
+      if (particles && from != null && !inRange)
+        OutlinedButton(
+          onPressed: () =>
+              setState(() => clicks = clicks.clamp(minimum, maximum)),
+          child: Text(
+            '$clicks clicks outside $minimum–$maximum. Use ${clicks.clamp(minimum, maximum)} clicks',
+          ),
         )
-      else
-        adjust(
-          '${source.unit}s',
-          clicks,
-          2,
-          source.inputLimit,
-          (v) => clicks = v,
+      else if (!particles || from != null) ...[
+        if (source.dial case final dial?)
+          DialControl(
+            dial: dial,
+            minimum: minimum,
+            limit: maximum,
+            clicks: clicks,
+            onChanged: (v) => setState(() => clicks = v),
+          )
+        else
+          adjust(
+            '${source.unit}s',
+            clicks,
+            minimum,
+            maximum,
+            (v) => clicks = v,
+          ),
+        Slider(
+          min: minimum.toDouble(),
+          divisions: maximum - minimum,
+          max: maximum.toDouble(),
+          value: clicks.toDouble(),
+          onChanged: (v) => setState(() => clicks = v.round()),
         ),
-      Slider(
-        min: 2,
-        divisions: source.inputLimit - 2,
-        max: source.inputLimit.toDouble(),
-        value: clicks.toDouble(),
-        onChanged: (v) => setState(() => clicks = v.round()),
-      ),
+      ],
       picker('To', target, (g) => target = g),
-      if (targetDial != null && result > 0)
+      if (result != null) ...[
+        if (targetDial != null && result > 0)
+          panel(
+            '≈ ${targetDial.describe(result)}',
+            '$result ${result == 1 ? "click" : "clicks"}  ·  ${target.label}',
+          )
+        else
+          panel(target.setting(result), target.label),
+        if (result > target.inputLimit)
+          Text(
+            'This setting exceeds the input range for ${target.label}. Check the grinder manual before adjusting.',
+          ),
+      ] else if (size != null && to != null)
         panel(
-          '≈ ${targetDial.describe(result)}',
-          '$result ${result == 1 ? "click" : "clicks"}  ·  ${target.label}',
-        )
-      else
-        panel(target.setting(result), target.label),
-      if (result > target.inputLimit)
-        Text(
-          'This setting exceeds the input range for ${target.label}. Check the grinder manual before adjusting.',
+          'Outside target range',
+          '${target.label} covers about ${to.microns(to.min)!.round()}–${to.microns(to.max)!.round()} μm. Adjust the input or choose another grinder.',
         ),
-      const Text(
-        'Count from calibrated zero. Use whole divisions for Kinu. '
-        'This estimates burr movement. Different burrs can produce different grind sizes at the same setting.',
-      ),
+      if (!particles)
+        const Text(
+          'Count from calibrated zero. Use whole divisions for Kinu. '
+          'This estimates burr movement. Different burrs can produce different grind sizes at the same setting.',
+        )
+      else if (supported) ...[
+        if (size != null)
+          Text(
+            'Estimated median · ${size.round()} μm',
+            style: Theme.of(context).textTheme.titleMedium,
+          ),
+        Text(
+          from.indirect || to.indirect
+              ? 'Indirect estimate. A C40 sieve comparison links these settings to K-Ultra measurements. Bean and calibration differences can shift the result.'
+              : 'Based on 9 Bar Benchmark scans. Settings between tests are interpolated. Beans and calibration affect the result.',
+        ),
+        ExpansionTile(
+          title: const Text('Data & sources'),
+          children: [
+            for (final g in {source, target})
+              Text(
+                '${g.label} · ${particleProfiles[g]!.min}–${particleProfiles[g]!.max} clicks',
+              ),
+            for (final g in {
+              source,
+              target,
+              if (from.indirect || to.indirect) Grinder.kUltra,
+            })
+              if (!particleProfiles[g]!.indirect)
+                SourceLink(particleProfiles[g]!.url, label: g.label),
+            if (from.indirect || to.indirect)
+              SourceLink(
+                particleProfiles[Grinder.c40]!.url,
+                label: 'C40 sieve test',
+              ),
+            if (source == Grinder.redClix || target == Grinder.redClix)
+              SourceLink(Grinder.redClix.sourceUrl, label: 'Red Clix ratio'),
+          ],
+        ),
+      ],
     ];
   }
 

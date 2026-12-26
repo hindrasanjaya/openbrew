@@ -7,12 +7,13 @@ class DialControl extends StatelessWidget {
     super.key,
     required this.dial,
     required this.limit,
+    this.minimum = 2,
     required this.clicks,
     required this.onChanged,
   });
 
   final Dial dial;
-  final int limit, clicks;
+  final int minimum, limit, clicks;
   final ValueChanged<int> onChanged;
 
   @override
@@ -33,11 +34,13 @@ class DialControl extends StatelessWidget {
           ),
           Text(
             '$value',
-            style: theme.textTheme.headlineMedium?.copyWith(color: colors.primary),
+            style: theme.textTheme.headlineMedium?.copyWith(
+              color: colors.primary,
+            ),
           ),
           IconButton(
             tooltip: 'Decrease $label',
-            onPressed: clicks - jump < 2
+            onPressed: clicks - jump < minimum
                 ? null
                 : () => onChanged(clicks - jump),
             icon: const Icon(Icons.keyboard_arrow_down_rounded),

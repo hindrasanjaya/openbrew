@@ -66,23 +66,44 @@ Use **Turns**, **Number** and **Clicks** in Convert. Count from calibrated zero.
 
 ### How conversion works
 
-In **Convert**, count from calibrated zero. BrewCadence multiplies the source setting by its nominal adjustment per step, divides by the target adjustment and rounds to a whole step. For example, **24 standard C40 clicks ≈ 48 Red Clix clicks**.
+In **Convert**, count from calibrated zero and choose a mode. Both work offline.
+
+**Mechanical** is the default for all 31 settings and for recipe suggestions. BrewCadence multiplies the source setting by its nominal adjustment per step, divides by the target adjustment and rounds to a whole step. For example, **24 standard C40 clicks ≈ 48 Red Clix clicks**.
 
 > [!NOTE]
 > Micrometers (μm) here describe adjustment increments. Actual particle size depends on the burrs, alignment and coffee. Manufacturers may measure increments differently. Treat conversions and untested recipe settings as starting points. Check your grinder's physical limits before adjusting. Slider bounds are input limits, not physical stops.
+
+### Particle size
+
+**Particle size** matches the estimated median size of the grounds (D50). Choose **Try C40 → K-Ultra** if your current pair lacks data, or select a supported pair. Open **Data & sources** under the result for the relevant charts. Switch back to **Mechanical** to compare the same setting.
+
+| Grinder | Total clicks supported | Evidence |
+| --- | ---: | --- |
+| 1Zpresso K-Ultra | 10–130 | [9 Bar Benchmark · K-Ultra](https://www.9barbenchmark.com/grinders/1zpresso-k-ultra-review) |
+| 1Zpresso J-Ultra | 100–450 | [9 Bar Benchmark · J-Ultra](https://www.9barbenchmark.com/grinders/1zpresso-j-ultra-review) |
+| KINGrinder K6 | 20–120 | [9 Bar Benchmark · K6](https://www.9barbenchmark.com/grinders/kingrinder-k6-review) |
+| Timemore C5 ESP Pro | 20–150 | [9 Bar Benchmark · C5 ESP Pro](https://www.9barbenchmark.com/grinders/timemore-c5-esp-pro-review) |
+| Comandante C40 | 21–26 | Indirect estimate from [八嘎手冲’s sieve comparison via How It Fared](https://howitfared.com/reviews/1zpresso-k-ultra-c40-sieve-grind-settings/) |
+| Comandante Red Clix | 41–52 | Same sieve estimate with [Comandante’s doubled click count](https://comandantegrinder.com/products/red-clix-drivetrain-set) |
+
+The [offline profiles](lib/particle_size.dart) average five DiFluid Omni D50 readings per tested setting. BrewCadence draws straight lines between those averages, looks up the same size on the target curve and rounds to a whole click. For example, 65 K-Ultra clicks gives about 750 μm, or 70 K6 clicks. If the size falls outside the target curve, the app shows a warning and leaves the result blank.
+
+- The K6 averages reversed slightly at 90 and 100 clicks. We combined those points at 95 clicks and 939.08 μm to keep the curve increasing. The J-Ultra profile stops at the app’s 450-click limit.
+- The C40 comparison comes from one sieve test. We mapped 20.5 (midpoint of 20–21), 22 and 26 standard clicks to 74, 77 and 91 K-Ultra clicks, then used the K-Ultra curve to estimate D50. The original test did not specify the C40 generation. We assume the standard adjustment thread. These are indirect estimates with greater uncertainty.
+- Even an equal median can hide different amounts of fine particles. Dial in by taste for your beans and zero point.
 
 ### How the estimates compare
 
 All results below are total clicks from zero. The [1Zpresso dial guide](https://1zpresso.coffee/grind-setting/) gives 10 clicks per K-Ultra number, so 85 clicks reads **8.5**.
 
-| Starting point | Target | BrewCadence | Independent reference |
-| --- | --- | ---: | --- |
-| C40 · 26 clicks | Red Clix | 52 | 52 using [Comandante’s 2× ratio](https://comandantegrinder.com/products/red-clix-drivetrain-set) |
-| C40 · 26 clicks | K-Ultra | 75 | 85 on [Mikron](https://mikron.coffee/grinders/1zpresso-k-ultra), 92 on [CuppaData](https://cuppadata.com/grind/comandante-c40-mk4-to-1zpresso-k-ultra) |
-| C40 · 21 clicks | K-Ultra | 61 | 74 on [CuppaData](https://cuppadata.com/grind/comandante-c40-mk4-to-1zpresso-k-ultra) |
-| C40 · 26 clicks | K6 | 94 | [Mikron](https://mikron.coffee/grinders/kingrinder-k6) gives 1 turn + 45, or [105 clicks](https://www.kingrinder.com/blog/comparison) |
+| Starting point | Target | Mechanical | Particle size | Independent reference |
+| --- | --- | ---: | ---: | --- |
+| C40 · 26 clicks | Red Clix | 52 | 52 | 52 using [Comandante’s 2× ratio](https://comandantegrinder.com/products/red-clix-drivetrain-set) |
+| C40 · 26 clicks | K-Ultra | 75 | 91 | 85 on [Mikron](https://mikron.coffee/grinders/1zpresso-k-ultra), 92 on [CuppaData](https://cuppadata.com/grind/comandante-c40-mk4-to-1zpresso-k-ultra) |
+| C40 · 21 clicks | K-Ultra | 61 | 75 | 74 on [CuppaData](https://cuppadata.com/grind/comandante-c40-mk4-to-1zpresso-k-ultra) |
+| C40 · 26 clicks | K6 | 94 | Outside range | [Mikron](https://mikron.coffee/grinders/kingrinder-k6) gives 1 turn + 45, or [105 clicks](https://www.kingrinder.com/blog/comparison) |
 
-Why the spread? BrewCadence uses estimated movement per click (26 × 58 ÷ 20 = 75.4 for the K-Ultra). [Mikron’s C40 chart](https://mikron.coffee/grinders/comandante-c40-mk4) puts 26 clicks around 775 μm for pour-over. CuppaData fits brew-method charts and places 26 clicks around 700 μm for Chemex. These are different estimates. For a specific recipe, prefer the author’s setting for your exact grinder when available.
+Why the spread? Mechanical mode uses estimated movement per click (26 × 58 ÷ 20 = 75.4 for the K-Ultra). [Mikron’s C40 chart](https://mikron.coffee/grinders/comandante-c40-mk4) puts 26 clicks around 775 μm for pour-over. CuppaData fits brew-method charts and places 26 clicks around 700 μm for Chemex. These are different estimates. For a specific recipe, prefer the author’s setting for your exact grinder when available.
 
 <details>
 <summary><strong>Timemore</strong> · 5 settings</summary>
