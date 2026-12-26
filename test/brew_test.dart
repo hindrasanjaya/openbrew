@@ -1,24 +1,25 @@
 import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:brewcadence/brew.dart';
 import 'package:brewcadence/home.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+import 'fixture.dart';
+
 void main() {
   test('matches mechanical travel and rounds to whole clicks', () {
-    expect(Grinder.q2.convert(45, Grinder.xPro), 90);
-    expect(Grinder.q2.convert(22, Grinder.jMax), 63); // Exactly 62.5.
-    expect(Grinder.c40.convert(26, Grinder.redClix), 52);
-    expect(Grinder.c40.convert(26, Grinder.kUltra), 75);
-    expect(Grinder.c40.convert(21, Grinder.kUltra), 61);
-    expect(Grinder.c40.convert(26, Grinder.k6), 94);
-    expect(Grinder.jxPro.convert(91, Grinder.jx), 46);
+    expect(model('q2').convert(45, model('xPro')), 90);
+    expect(model('q2').convert(22, model('jMax')), 63); // Exactly 62.5.
+    expect(model('c40').convert(26, model('redClix')), 52);
+    expect(model('c40').convert(26, model('kUltra')), 75);
+    expect(model('c40').convert(21, model('kUltra')), 61);
+    expect(model('c40').convert(26, model('k6')), 94);
+    expect(model('jxPro').convert(91, model('jx')), 46);
   });
 
   test('all supported settings land within half a target step, ties up', () {
-    for (final source in Grinder.values) {
-      for (final target in Grinder.values) {
+    for (final source in catalog.grinders.values) {
+      for (final target in catalog.grinders.values) {
         for (var clicks = 2; clicks <= source.inputLimit; clicks++) {
           final result = source.convert(clicks, target);
           final error = result * target.travel - clicks * source.travel;
@@ -32,30 +33,30 @@ void main() {
   });
 
   test('every grinder has a source and a usable conversion range', () {
-    expect(Grinder.values.map((g) => g.label).toSet(), hasLength(31));
-    for (final g in Grinder.values) {
+    expect(catalog.grinders.values.map((g) => g.label).toSet(), hasLength(greaterThanOrEqualTo(31)));
+    for (final g in catalog.grinders.values) {
       expect(Uri.parse(g.sourceUrl).scheme, 'https');
       expect(g.inputLimit, greaterThan(2));
       expect(g.convert(45, g), 45);
-      expect(Grinder.q2.convert(54, g), lessThanOrEqualTo(g.inputLimit));
+      expect(model('q2').convert(54, g), lessThanOrEqualTo(g.inputLimit));
     }
-    expect(Grinder.q2.convert(48, Grinder.k6), 75);
-    expect(Grinder.k6.convert(75, Grinder.jUltra), 150);
-    expect(Grinder.p2.convert(30, Grinder.q2), 40);
+    expect(model('q2').convert(48, model('k6')), 75);
+    expect(model('k6').convert(75, model('jUltra')), 150);
+    expect(model('p2').convert(30, model('q2')), 40);
   });
 
   test('dial variants, stepless divisions and sub-click estimates', () {
-    expect(Grinder.c40.convert(24, Grinder.redClix), 48);
-    expect(Grinder.c3.convert(12, Grinder.c3Esp), 43);
-    expect(Grinder.c5Pro.convert(10, Grinder.c5EspPro), 21);
-    expect(Grinder.traveler.setting(50), '≈ 50 divisions');
-    expect(Grinder.rebel.convert(45, Grinder.s5Pro), 30);
-    final tiny = Grinder.jUltra.convert(2, Grinder.c3);
-    expect(Grinder.c3.setting(tiny), 'Less than 1 click');
+    expect(model('c40').convert(24, model('redClix')), 48);
+    expect(model('c3').convert(12, model('c3Esp')), 43);
+    expect(model('c5Pro').convert(10, model('c5EspPro')), 21);
+    expect(model('traveler').setting(50), '≈ 50 divisions');
+    expect(model('rebel').convert(45, model('s5Pro')), 30);
+    final tiny = model('jUltra').convert(2, model('c3'));
+    expect(model('c3').setting(tiny), 'Less than 1 click');
   });
 
   test('all recipes have timed steps and complete scaled pours', () {
-    expect(recipes, hasLength(27));
+    expect(recipes, hasLength(greaterThanOrEqualTo(27)));
     for (final recipe in recipes) {
       expect(recipe.steps.first.$1, 0);
       var previous = -1;
@@ -80,13 +81,13 @@ void main() {
 
   test('Switch sources, reference grinders and fractional pours', () {
     final sourced = recipes.where((r) => r.source != null);
-    expect(sourced, hasLength(10));
+    expect(sourced, hasLength(greaterThanOrEqualTo(10)));
     for (final r in sourced) {
       expect(Uri.parse(r.source!).scheme, 'https');
       expect(r.notes, isNotEmpty);
     }
     final sherry = recipes.firstWhere((r) => r.name.startsWith('Sherry'));
-    expect(sherry.reference, Grinder.kUltra);
+    expect(sherry.reference, model('kUltra'));
     expect(sherry.instruction(1, 16), endsWith('150 g'));
     expect(sherry.instruction(2, 20), endsWith('300 g'));
     final ryan = recipes.firstWhere((r) => r.name.startsWith('Ryan'));
@@ -108,7 +109,7 @@ void main() {
     tester.view.devicePixelRatio = 1;
     addTearDown(tester.view.reset);
     SharedPreferences.setMockInitialValues({});
-    await tester.pumpWidget(BrewCadence(await SharedPreferences.getInstance()));
+    await tester.pumpWidget(BrewCadence(catalog, await SharedPreferences.getInstance()));
     Future<void> tap(String text) async {
       await tester.ensureVisible(find.text(text));
       await tester.pumpAndSettle();
@@ -154,14 +155,14 @@ void main() {
     addTearDown(tester.view.reset);
     SharedPreferences.setMockInitialValues({});
     final prefs = await SharedPreferences.getInstance();
-    await tester.pumpWidget(BrewCadence(prefs));
+    await tester.pumpWidget(BrewCadence(catalog, prefs));
     for (final label in ['Grinders', '1Zpresso Q2', '1Zpresso JX']) {
       await tester.tap(find.text(label));
       await tester.pumpAndSettle();
     }
     expect(prefs.getStringList('stars'), ['q2', 'jx']);
     await tester.pumpWidget(const SizedBox());
-    await tester.pumpWidget(BrewCadence(prefs));
+    await tester.pumpWidget(BrewCadence(catalog, prefs));
     await tester.tap(find.text('Grinders'));
     await tester.pumpAndSettle();
     expect(find.byIcon(Icons.star), findsNWidgets(2));

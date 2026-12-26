@@ -3,6 +3,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import 'brew.dart';
+import 'catalog.dart';
 import 'brew_timer.dart';
 import 'brew_dock.dart';
 import 'recipe_summary.dart';
@@ -13,7 +14,8 @@ import 'selection.dart';
 import 'source_links.dart';
 
 class BrewCadence extends StatefulWidget {
-  const BrewCadence(this.storage, {super.key});
+  const BrewCadence(this.catalog, this.storage, {super.key});
+  final Catalog catalog;
   final SharedPreferences storage;
 
   @override
@@ -46,12 +48,19 @@ class _BrewCadenceState extends State<BrewCadence> {
           : SystemUiOverlayStyle.dark,
       child: child!,
     ),
-    home: Home(widget.storage, mode, changeMode),
+    home: Home(widget.catalog, widget.storage, mode, changeMode),
   );
 }
 
 class Home extends StatefulWidget {
-  const Home(this.storage, this.mode, this.onModeChanged, {super.key});
+  const Home(
+    this.catalog,
+    this.storage,
+    this.mode,
+    this.onModeChanged, {
+    super.key,
+  });
+  final Catalog catalog;
   final SharedPreferences storage;
   final ThemeMode mode;
   final ValueChanged<ThemeMode> onModeChanged;
@@ -61,15 +70,19 @@ class Home extends StatefulWidget {
 
 class _HomeState extends State<Home> {
   late final stars = (widget.storage.getStringList('stars') ?? []).toSet();
+  Catalog get catalog => widget.catalog;
+  Map<Grinder, ParticleProfile> get particleProfiles => catalog.profiles;
+  Iterable<Grinder> get grinders => catalog.grinders.values;
+  Grinder model(String id) => catalog.grinders[id]!;
   int page = 0, clicks = 45;
   bool particles = false;
   String filter = '';
-  Grinder source = Grinder.q2, target = Grinder.xPro;
-  late Grinder grinder = Grinder.values.firstWhere(
+  late Grinder source = model('q2'), target = model('xPro');
+  late Grinder grinder = grinders.firstWhere(
     (g) => stars.contains(g.name),
-    orElse: () => Grinder.q2,
+    orElse: () => model('q2'),
   );
-  Recipe recipe = recipes.first;
+  late Recipe recipe = catalog.recipes.first;
   late int grams = recipe.dose;
 
   Widget picker(
@@ -87,7 +100,7 @@ class _HomeState extends State<Home> {
     current: value,
     options: [
       for (final starred in [true, false])
-        for (final g in Grinder.values)
+        for (final g in grinders)
           if (stars.contains(g.name) == starred &&
               (label == 'Grinder' ||
                   !particles ||
@@ -187,8 +200,8 @@ class _HomeState extends State<Home> {
         onSelectionChanged: (value) => setState(() => particles = value.single),
       ),
       if (particles) ...[
-        const Text(
-          'Match estimated median particle size (D50) across six supported grinders.',
+        Text(
+          'Match estimated median particle size (D50) across ${particleProfiles.length} supported grinders.',
         ),
         if (!supported)
           BrewSurface(
@@ -200,8 +213,8 @@ class _HomeState extends State<Home> {
                 ),
                 TextButton(
                   onPressed: () => setState(() {
-                    source = Grinder.c40;
-                    target = Grinder.kUltra;
+                    source = model('c40');
+                    target = model('kUltra');
                     clicks = 26;
                   }),
                   child: const Text('Try C40 → K-Ultra'),
@@ -280,7 +293,7 @@ class _HomeState extends State<Home> {
         Text(
           from.indirect || to.indirect
               ? 'Indirect estimate. A C40 sieve comparison links these settings to K-Ultra measurements. Bean and calibration differences can shift the result.'
-              : 'Based on 9 Bar Benchmark scans. Settings between tests are interpolated. Beans and calibration affect the result.',
+              : 'Based on published particle measurements. Settings between tests are interpolated. Beans and calibration affect the result.',
         ),
         ExpansionTile(
           title: const Text('Data & sources'),
@@ -292,27 +305,24 @@ class _HomeState extends State<Home> {
             for (final g in {
               source,
               target,
-              if (from.indirect || to.indirect) Grinder.kUltra,
+              if (from.indirect || to.indirect) model('kUltra'),
             })
               if (!particleProfiles[g]!.indirect)
                 SourceLink(particleProfiles[g]!.url, label: g.label),
             if (from.indirect || to.indirect)
               SourceLink(
-                particleProfiles[Grinder.c40]!.url,
+                particleProfiles[model('c40')]!.url,
                 label: 'C40 sieve test',
               ),
-            if (source == Grinder.redClix || target == Grinder.redClix)
-              SourceLink(Grinder.redClix.sourceUrl, label: 'Red Clix ratio'),
+            if (source == model('redClix') || target == model('redClix'))
+              SourceLink(model('redClix').sourceUrl, label: 'Red Clix ratio'),
           ],
         ),
       ],
     ];
   }
 
-  static final byBrewer = <String, List<Recipe>>{
-    for (final brewer in recipes.map((r) => r.brewer).toSet())
-      brewer: recipes.where((r) => r.brewer == brewer).toList(),
-  };
+  late final byBrewer = catalog.byBrewer;
 
   void selectRecipe(Recipe selected) {
     setState(() {
@@ -352,19 +362,13 @@ class _HomeState extends State<Home> {
     RecipeSummary(
       recipe: recipe,
       grams: grams,
-      adjuster: adjust(
-        'g coffee',
-        grams,
-        8,
-        recipe.brewer == 'AeroPress' ? 16 : 20,
-        (v) => grams = v,
-      ),
+      adjuster: adjust('g coffee', grams, 8, recipe.maxDose, (v) => grams = v),
     ),
     picker('Grinder', grinder, (g) => grinder = g),
     StepPlan(recipe: recipe, grams: grams),
     if (recipe.source != null)
       ExpansionTile(
-        key: ValueKey(recipe.name),
+        key: ValueKey(recipe.id),
         title: const Text('Recipe notes & source'),
         children: [
           Text(recipe.notes!),
@@ -398,7 +402,7 @@ class _HomeState extends State<Home> {
       onChanged: (value) => setState(() => filter = value),
       decoration: InputDecoration(
         prefixIcon: const Icon(Icons.search_rounded),
-        hintText: 'Search ${Grinder.values.length} grinders',
+        hintText: 'Search ${grinders.length} grinders',
         filled: true,
         fillColor: Theme.of(context).colorScheme.surfaceContainerLow,
         border: OutlineInputBorder(
@@ -411,9 +415,9 @@ class _HomeState extends State<Home> {
       '${stars.length} starred  ·  Tap a grinder to save it',
       style: Theme.of(context).textTheme.labelMedium,
     ),
-    if (!Grinder.values.any(matchesFilter))
+    if (!grinders.any(matchesFilter))
       const Text('No grinders found. Try another name.'),
-    for (final g in Grinder.values.where(matchesFilter))
+    for (final g in grinders.where(matchesFilter))
       BrewSurface(
         child: ListTile(
           shape: RoundedRectangleBorder(
@@ -435,7 +439,7 @@ class _HomeState extends State<Home> {
                   children: [
                     Text('${g.attribution} • ${g.travel} μm per ${g.unit}'),
                     SourceLink(g.sourceUrl),
-                    if (g.dial != null)
+                    if (g.dial != null && g.label.startsWith('1Zpresso '))
                       const SourceLink(Dial.chart, label: 'Dial guide'),
                     if (g.extraSource case final link?)
                       SourceLink(link, label: 'Estimate'),

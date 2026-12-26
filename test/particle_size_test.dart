@@ -1,16 +1,16 @@
 import 'package:flutter/services.dart';
-import 'package:brewcadence/brew.dart';
 import 'package:brewcadence/home.dart';
-import 'package:brewcadence/particle_size.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+import 'fixture.dart';
+
 void main() {
-  final ultra = particleProfiles[Grinder.kUltra]!;
-  final c40 = particleProfiles[Grinder.c40]!;
-  final red = particleProfiles[Grinder.redClix]!;
-  final k6 = particleProfiles[Grinder.k6]!;
+  final ultra = particleProfiles[model('kUltra')]!;
+  final c40 = particleProfiles[model('c40')]!;
+  final red = particleProfiles[model('redClix')]!;
+  final k6 = particleProfiles[model('k6')]!;
 
   test('scan averages, interpolation and inverse settings', () {
     expect(ultra.microns(60), 679.5);
@@ -21,7 +21,7 @@ void main() {
     expect(k6.setting(ultra.microns(130)!), isNull);
     expect(k6.setting(c40.microns(26)!), isNull);
     expect(ultra.setting(c40.microns(21)!), 75);
-    expect(particleProfiles[Grinder.q2], isNull);
+    expect(particleProfiles[model('q2')], isNull);
   });
 
   test('C40 and Red Clix use the sieve matches in both directions', () {
@@ -35,7 +35,7 @@ void main() {
     expect(c40.microns(20), isNull);
     expect(c40.setting(ultra.microns(73)!), isNull);
     expect(c40.setting(ultra.microns(92)!), isNull);
-    expect(Grinder.c40.convert(26, Grinder.kUltra), 75);
+    expect(model('c40').convert(26, model('kUltra')), 75);
   });
 
   test('all profiles round trip without extrapolation or reversals', () {
@@ -62,7 +62,7 @@ void main() {
     tester.view.devicePixelRatio = 1;
     addTearDown(tester.view.reset);
     SharedPreferences.setMockInitialValues({});
-    await tester.pumpWidget(BrewCadence(await SharedPreferences.getInstance()));
+    await tester.pumpWidget(BrewCadence(catalog, await SharedPreferences.getInstance()));
     Future<void> tap(String label) async {
       await tester.ensureVisible(find.text(label));
       await tester.pumpAndSettle();

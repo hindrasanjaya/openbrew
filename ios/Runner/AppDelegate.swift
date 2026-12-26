@@ -15,10 +15,10 @@ import UIKit
 
   func didInitializeImplicitFlutterEngine(_ engineBridge: FlutterImplicitEngineBridge) {
     GeneratedPluginRegistrant.register(with: engineBridge.pluginRegistry)
-    guard let registrar = engineBridge.pluginRegistry.registrar(forPlugin: "OpenBrewTimer") else {
+    guard let registrar = engineBridge.pluginRegistry.registrar(forPlugin: "BrewCadenceTimer") else {
       return
     }
-    let channel = FlutterMethodChannel(name: "openbrew/timer", binaryMessenger: registrar.messenger())
+    let channel = FlutterMethodChannel(name: "brewcadence/timer", binaryMessenger: registrar.messenger())
     let key = registrar.lookupKey(forAsset: "assets/step.wav")
     if let path = Bundle.main.path(forResource: key, ofType: nil) {
       player = try? AVAudioPlayer(contentsOf: URL(fileURLWithPath: path))

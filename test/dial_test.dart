@@ -1,21 +1,22 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:brewcadence/brew.dart';
 import 'package:brewcadence/home.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+import 'fixture.dart';
+
 void main() {
   test('1Zpresso chart examples and model-specific rollovers', () {
-    expect(Grinder.kUltra.dial!.describe(65), 'Dial 6.5');
-    expect(Grinder.kUltra.dial!.describe(123), '1 turn · Dial 2.3');
-    expect(Grinder.zp6.dial!.parts(90), (1, 0, 0));
-    expect(Grinder.q2.dial!.parts(42), (1, 4, 0));
-    expect(Grinder.jxPro.dial!.parts(112), (2, 8, 0));
-    expect(Grinder.xUltra.dial!.parts(100), (1, 4, 0));
-    expect(Grinder.jMax.dial!.parts(135), (1, 4, 5));
-    expect(Grinder.jUltra.dial!.parts(150), (1, 5, 0));
-    expect(Grinder.k6.setting(65), '≈ 65 clicks');
-    for (final g in Grinder.values) {
+    expect(model('kUltra').dial!.describe(65), 'Dial 6.5');
+    expect(model('kUltra').dial!.describe(123), '1 turn · Dial 2.3');
+    expect(model('zp6').dial!.parts(90), (1, 0, 0));
+    expect(model('q2').dial!.parts(42), (1, 4, 0));
+    expect(model('jxPro').dial!.parts(112), (2, 8, 0));
+    expect(model('xUltra').dial!.parts(100), (1, 4, 0));
+    expect(model('jMax').dial!.parts(135), (1, 4, 5));
+    expect(model('jUltra').dial!.parts(150), (1, 5, 0));
+    expect(model('k6').setting(65), '≈ 65 clicks');
+    for (final g in catalog.grinders.values) {
       final dial = g.dial;
       if (dial == null) continue;
       for (var n = 0; n <= g.inputLimit; n++) {
@@ -30,7 +31,7 @@ void main() {
     tester.view.devicePixelRatio = 1;
     addTearDown(tester.view.reset);
     SharedPreferences.setMockInitialValues({});
-    await tester.pumpWidget(BrewCadence(await SharedPreferences.getInstance()));
+    await tester.pumpWidget(BrewCadence(catalog, await SharedPreferences.getInstance()));
     await tester.tap(find.text('Convert'));
     await tester.pumpAndSettle();
     expect(find.textContaining('45 total clicks'), findsOneWidget);

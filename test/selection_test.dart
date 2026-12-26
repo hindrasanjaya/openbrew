@@ -4,6 +4,8 @@ import 'package:brewcadence/home.dart';
 import 'package:brewcadence/selection.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+import 'fixture.dart';
+
 void main() {
   testWidgets('search a 20-brewer list and select the last result', (tester) async {
     tester.view.physicalSize = const Size(360, 740);
@@ -41,7 +43,7 @@ void main() {
     tester.view.devicePixelRatio = 1;
     addTearDown(tester.view.reset);
     SharedPreferences.setMockInitialValues({'appearance': 'dark'});
-    await tester.pumpWidget(BrewCadence(await SharedPreferences.getInstance()));
+    await tester.pumpWidget(BrewCadence(catalog, await SharedPreferences.getInstance()));
     for (final text in ['Brewer', 'Hario Switch', 'Recipe']) {
       await tester.tap(find.text(text));
       await tester.pumpAndSettle();

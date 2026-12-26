@@ -1,0 +1,1591 @@
+{
+  "schema": 1,
+  "revision": 1,
+  "grinders": [
+    {
+      "id": "q2",
+      "label": "1Zpresso Q2",
+      "travel": 25.0,
+      "unit": "click",
+      "limit": 90,
+      "dial": [
+        10,
+        3
+      ],
+      "source": "https://1zpresso.coffee/manual-q-jp/",
+      "attribution": "Manufacturer specification"
+    },
+    {
+      "id": "xPro",
+      "label": "1Zpresso X-Pro",
+      "travel": 12.5,
+      "unit": "click",
+      "limit": 240,
+      "dial": [
+        6,
+        10
+      ],
+      "source": "https://1zpresso.coffee/wp-content/uploads/2022/08/X-Pro-User-Manual.pdf",
+      "attribution": "Manufacturer specification"
+    },
+    {
+      "id": "jx",
+      "label": "1Zpresso JX",
+      "travel": 25.0,
+      "unit": "click",
+      "limit": 90,
+      "dial": [
+        10,
+        3
+      ],
+      "source": "https://1zpresso.coffee/jx-vs-jxpro/",
+      "attribution": "Manufacturer specification"
+    },
+    {
+      "id": "jxPro",
+      "label": "1Zpresso JX-Pro",
+      "travel": 12.5,
+      "unit": "click",
+      "limit": 200,
+      "dial": [
+        10,
+        4
+      ],
+      "source": "https://1zpresso.coffee/jx-vs-jxpro/",
+      "attribution": "Manufacturer specification"
+    },
+    {
+      "id": "jMax",
+      "label": "1Zpresso J-Max",
+      "travel": 8.8,
+      "unit": "click",
+      "limit": 405,
+      "dial": [
+        9,
+        10
+      ],
+      "source": "https://1zpresso.coffee/wp-content/uploads/2021/08/J-Max-User-Manual-20210819.pdf",
+      "attribution": "Manufacturer specification"
+    },
+    {
+      "id": "jUltra",
+      "label": "1Zpresso J-Ultra",
+      "travel": 8.0,
+      "unit": "click",
+      "limit": 450,
+      "dial": [
+        10,
+        10
+      ],
+      "source": "https://1zpresso.coffee/j-ultra/",
+      "attribution": "Manufacturer specification"
+    },
+    {
+      "id": "kUltra",
+      "label": "1Zpresso K-Ultra",
+      "travel": 20.0,
+      "unit": "click",
+      "limit": 130,
+      "dial": [
+        10,
+        10
+      ],
+      "source": "https://1zpresso.coffee/manual-kultra-en/",
+      "attribution": "Manufacturer specification"
+    },
+    {
+      "id": "xUltra",
+      "label": "1Zpresso X-Ultra",
+      "travel": 12.5,
+      "unit": "click",
+      "limit": 240,
+      "dial": [
+        6,
+        10
+      ],
+      "source": "https://1zpresso.coffee/manual-xultra-en/",
+      "attribution": "Manufacturer specification"
+    },
+    {
+      "id": "zp6",
+      "label": "1Zpresso ZP6 Special",
+      "travel": 22.0,
+      "unit": "click",
+      "limit": 102,
+      "dial": [
+        9,
+        10
+      ],
+      "source": "https://1zpresso.coffee/product/zp6-special/",
+      "attribution": "Manufacturer specification"
+    },
+    {
+      "id": "kPro",
+      "label": "1Zpresso K-Pro",
+      "travel": 22.0,
+      "unit": "click",
+      "limit": 102,
+      "dial": [
+        9,
+        10
+      ],
+      "source": "https://1zpresso.coffee/k/",
+      "attribution": "Manufacturer specification"
+    },
+    {
+      "id": "kMax",
+      "label": "1Zpresso K-Max",
+      "travel": 22.0,
+      "unit": "click",
+      "limit": 102,
+      "dial": [
+        9,
+        10
+      ],
+      "source": "https://1zpresso.coffee/k/",
+      "attribution": "Manufacturer specification"
+    },
+    {
+      "id": "kPlus",
+      "label": "1Zpresso K-Plus",
+      "travel": 22.0,
+      "unit": "click",
+      "limit": 102,
+      "dial": [
+        9,
+        10
+      ],
+      "source": "https://1zpresso.coffee/k/",
+      "attribution": "Manufacturer specification"
+    },
+    {
+      "id": "k0",
+      "label": "KINGrinder K0",
+      "travel": 18.0,
+      "unit": "click",
+      "limit": 125,
+      "source": "https://www.kingrinder.com/blog/comparison",
+      "attribution": "Manufacturer specification"
+    },
+    {
+      "id": "k1",
+      "label": "KINGrinder K1",
+      "travel": 18.0,
+      "unit": "click",
+      "limit": 125,
+      "source": "https://www.kingrinder.com/blog/comparison",
+      "attribution": "Manufacturer specification"
+    },
+    {
+      "id": "k2",
+      "label": "KINGrinder K2",
+      "travel": 18.0,
+      "unit": "click",
+      "limit": 125,
+      "source": "https://www.kingrinder.com/blog/comparison",
+      "attribution": "Manufacturer specification"
+    },
+    {
+      "id": "k3",
+      "label": "KINGrinder K3",
+      "travel": 18.0,
+      "unit": "click",
+      "limit": 125,
+      "source": "https://www.kingrinder.com/blog/comparison",
+      "attribution": "Manufacturer specification"
+    },
+    {
+      "id": "k4",
+      "label": "KINGrinder K4",
+      "travel": 16.0,
+      "unit": "click",
+      "limit": 140,
+      "source": "https://www.kingrinder.com/blog/comparison",
+      "attribution": "Manufacturer specification"
+    },
+    {
+      "id": "k5",
+      "label": "KINGrinder K5",
+      "travel": 18.0,
+      "unit": "click",
+      "limit": 125,
+      "source": "https://www.kingrinder.com/blog/comparison",
+      "attribution": "Manufacturer specification"
+    },
+    {
+      "id": "k6",
+      "label": "KINGrinder K6",
+      "travel": 16.0,
+      "unit": "click",
+      "limit": 140,
+      "source": "https://www.kingrinder.com/blog/comparison",
+      "attribution": "Manufacturer specification"
+    },
+    {
+      "id": "p0",
+      "label": "KINGrinder P0",
+      "travel": 33.3,
+      "unit": "click",
+      "limit": 67,
+      "source": "https://www.kingrinder.com/p",
+      "attribution": "Manufacturer specification"
+    },
+    {
+      "id": "p1",
+      "label": "KINGrinder P1",
+      "travel": 33.3,
+      "unit": "click",
+      "limit": 67,
+      "source": "https://www.kingrinder.com/p",
+      "attribution": "Manufacturer specification"
+    },
+    {
+      "id": "p2",
+      "label": "KINGrinder P2",
+      "travel": 33.3,
+      "unit": "click",
+      "limit": 67,
+      "source": "https://www.kingrinder.com/p",
+      "attribution": "Manufacturer specification"
+    },
+    {
+      "id": "c3",
+      "label": "Timemore C3 Classic",
+      "travel": 83.3,
+      "unit": "click",
+      "limit": 27,
+      "source": "https://www.timemore.com/collections/manual-grinders/products/c3-series",
+      "attribution": "Manufacturer specification"
+    },
+    {
+      "id": "c3Esp",
+      "label": "Timemore C3 ESP",
+      "travel": 23.3,
+      "unit": "click",
+      "limit": 96,
+      "source": "https://www.timemore.com/collections/manual-grinders/products/c3-series",
+      "attribution": "Manufacturer specification"
+    },
+    {
+      "id": "c5Pro",
+      "label": "Timemore C5 Pro",
+      "travel": 31.0,
+      "unit": "click",
+      "limit": 72,
+      "source": "https://www.timemore.com/collections/manual-grinders/products/timemore-manual-coffee-grinder-chestnut-c5-series",
+      "attribution": "Manufacturer specification"
+    },
+    {
+      "id": "c5EspPro",
+      "label": "Timemore C5 ESP Pro",
+      "travel": 15.0,
+      "unit": "click",
+      "limit": 150,
+      "source": "https://www.timemore.com/collections/manual-grinders/products/timemore-manual-coffee-grinder-chestnut-c5-series",
+      "attribution": "Manufacturer specification"
+    },
+    {
+      "id": "s5Pro",
+      "label": "Timemore S5 Pro",
+      "travel": 15.0,
+      "unit": "click",
+      "limit": 150,
+      "source": "https://www.timemore.com/products/timemore-manual-coffee-grinder-chestnut-s5-pro",
+      "attribution": "Manufacturer specification"
+    },
+    {
+      "id": "c40",
+      "label": "Comandante C40",
+      "travel": 58.0,
+      "unit": "click",
+      "limit": 38,
+      "source": "https://www.reddit.com/r/1zpresso/comments/14f3qrk/",
+      "attribution": "Community estimate of vertical movement"
+    },
+    {
+      "id": "redClix",
+      "label": "Comandante C40 Red Clix",
+      "travel": 29.0,
+      "unit": "click",
+      "limit": 77,
+      "source": "https://comandantegrinder.com/products/red-clix-drivetrain-set",
+      "attribution": "Half the estimated C40 travel • manufacturer ratio",
+      "extraSource": "https://www.reddit.com/r/1zpresso/comments/14f3qrk/"
+    },
+    {
+      "id": "traveler",
+      "label": "Kinu M47 Traveler",
+      "travel": 10.0,
+      "unit": "division",
+      "limit": 225,
+      "source": "https://kinugrinders.com/products/m47-traveler",
+      "attribution": "Manufacturer specification"
+    },
+    {
+      "id": "rebel",
+      "label": "Kinu M47 Rebel",
+      "travel": 10.0,
+      "unit": "division",
+      "limit": 225,
+      "source": "https://kinugrinders.com/products/m47-rebel",
+      "attribution": "Manufacturer specification"
+    }
+  ],
+  "profiles": [
+    {
+      "grinder": "kUltra",
+      "source": "https://www.9barbenchmark.com/grinders/1zpresso-k-ultra-review",
+      "samples": [
+        [
+          10.0,
+          426.96
+        ],
+        [
+          20.0,
+          452.86
+        ],
+        [
+          30.0,
+          503.14
+        ],
+        [
+          40.0,
+          578.7
+        ],
+        [
+          50.0,
+          625.7
+        ],
+        [
+          60.0,
+          679.5
+        ],
+        [
+          70.0,
+          820.42
+        ],
+        [
+          80.0,
+          1098.2
+        ],
+        [
+          90.0,
+          1163.82
+        ],
+        [
+          100.0,
+          1224.98
+        ],
+        [
+          110.0,
+          1294.88
+        ],
+        [
+          120.0,
+          1372.36
+        ],
+        [
+          130.0,
+          1446.38
+        ]
+      ]
+    },
+    {
+      "grinder": "jUltra",
+      "source": "https://www.9barbenchmark.com/grinders/1zpresso-j-ultra-review",
+      "samples": [
+        [
+          100.0,
+          409.96
+        ],
+        [
+          150.0,
+          496.06
+        ],
+        [
+          200.0,
+          637.5
+        ],
+        [
+          250.0,
+          848.98
+        ],
+        [
+          300.0,
+          1134.38
+        ],
+        [
+          350.0,
+          1217.1
+        ],
+        [
+          400.0,
+          1405.18
+        ],
+        [
+          450.0,
+          1413.86
+        ]
+      ]
+    },
+    {
+      "grinder": "k6",
+      "source": "https://www.9barbenchmark.com/grinders/kingrinder-k6-review",
+      "samples": [
+        [
+          20.0,
+          350.38
+        ],
+        [
+          30.0,
+          369.22
+        ],
+        [
+          40.0,
+          441.56
+        ],
+        [
+          50.0,
+          582.6
+        ],
+        [
+          60.0,
+          629.8
+        ],
+        [
+          70.0,
+          747.8
+        ],
+        [
+          80.0,
+          801.82
+        ],
+        [
+          95.0,
+          939.08
+        ],
+        [
+          110.0,
+          1151.04
+        ],
+        [
+          120.0,
+          1161.32
+        ]
+      ]
+    },
+    {
+      "grinder": "c5EspPro",
+      "source": "https://www.9barbenchmark.com/grinders/timemore-c5-esp-pro-review",
+      "samples": [
+        [
+          20.0,
+          331.5
+        ],
+        [
+          30.0,
+          371.46
+        ],
+        [
+          40.0,
+          432.98
+        ],
+        [
+          50.0,
+          497.32
+        ],
+        [
+          60.0,
+          564.84
+        ],
+        [
+          70.0,
+          724.34
+        ],
+        [
+          80.0,
+          730.66
+        ],
+        [
+          90.0,
+          922.54
+        ],
+        [
+          100.0,
+          1157.7
+        ],
+        [
+          110.0,
+          1235.86
+        ],
+        [
+          120.0,
+          1373.68
+        ],
+        [
+          130.0,
+          1465.62
+        ],
+        [
+          140.0,
+          1492.46
+        ],
+        [
+          150.0,
+          1636.06
+        ]
+      ]
+    },
+    {
+      "grinder": "c40",
+      "source": "https://howitfared.com/reviews/1zpresso-k-ultra-c40-sieve-grind-settings/",
+      "via": "kUltra",
+      "multiplier": 1,
+      "samples": [
+        [
+          20.5,
+          74.0
+        ],
+        [
+          22.0,
+          77.0
+        ],
+        [
+          26.0,
+          91.0
+        ]
+      ]
+    },
+    {
+      "grinder": "redClix",
+      "source": "https://howitfared.com/reviews/1zpresso-k-ultra-c40-sieve-grind-settings/",
+      "via": "kUltra",
+      "multiplier": 2,
+      "samples": [
+        [
+          20.5,
+          74.0
+        ],
+        [
+          22.0,
+          77.0
+        ],
+        [
+          26.0,
+          91.0
+        ]
+      ]
+    }
+  ],
+  "recipes": [
+    {
+      "id": "aeropress-morning-press",
+      "brewer": "AeroPress",
+      "name": "Morning press",
+      "dose": 14,
+      "maxDose": 16,
+      "ratio": 14,
+      "grinder": "q2",
+      "clicks": 42,
+      "temperature": 90,
+      "steps": [
+        {
+          "seconds": 0,
+          "action": "Stand upright • pour to",
+          "water": 1.0
+        },
+        {
+          "seconds": 10,
+          "action": "Stir gently and fit plunger",
+          "water": 0.0
+        },
+        {
+          "seconds": 90,
+          "action": "Press slowly",
+          "water": 0.0
+        },
+        {
+          "seconds": 120,
+          "action": "Serve",
+          "water": 0.0
+        }
+      ],
+      "origin": "house"
+    },
+    {
+      "id": "hario-switch-coffee-chronicler-half-half",
+      "brewer": "Hario Switch",
+      "name": "Coffee Chronicler · Half & half",
+      "dose": 15,
+      "maxDose": 20,
+      "ratio": 16,
+      "grinder": "q2",
+      "clicks": 54,
+      "temperature": 93,
+      "steps": [
+        {
+          "seconds": 0,
+          "action": "Open switch • pour to",
+          "water": 0.5,
+          "valve": "open"
+        },
+        {
+          "seconds": 45,
+          "action": "Close switch • pour to",
+          "water": 1.0,
+          "valve": "closed"
+        },
+        {
+          "seconds": 120,
+          "action": "Open switch and drain",
+          "water": 0.0,
+          "valve": "open"
+        },
+        {
+          "seconds": 180,
+          "action": "Serve",
+          "water": 0.0
+        }
+      ],
+      "source": "https://coffeechronicler.com/hario-switch/",
+      "notes": "Standard timing, scaled to 15 g. BrewCadence suggests 93°C.",
+      "videoId": "68ZOXrXbVHc"
+    },
+    {
+      "id": "v60-three-pours",
+      "brewer": "V60",
+      "name": "Three pours",
+      "dose": 18,
+      "maxDose": 20,
+      "ratio": 16,
+      "grinder": "q2",
+      "clicks": 50,
+      "temperature": 94,
+      "steps": [
+        {
+          "seconds": 0,
+          "action": "Bloom to",
+          "water": 0.2
+        },
+        {
+          "seconds": 40,
+          "action": "Pour to",
+          "water": 0.6
+        },
+        {
+          "seconds": 85,
+          "action": "Pour to",
+          "water": 1.0
+        },
+        {
+          "seconds": 180,
+          "action": "Serve once drained",
+          "water": 0.0
+        }
+      ],
+      "origin": "house"
+    },
+    {
+      "id": "aeropress-short-strong",
+      "brewer": "AeroPress",
+      "name": "Short & strong",
+      "dose": 16,
+      "maxDose": 16,
+      "ratio": 10,
+      "grinder": "q2",
+      "clicks": 38,
+      "temperature": 92,
+      "steps": [
+        {
+          "seconds": 0,
+          "action": "Stand upright • pour to",
+          "water": 1.0
+        },
+        {
+          "seconds": 15,
+          "action": "Stir and fit plunger",
+          "water": 0.0
+        },
+        {
+          "seconds": 60,
+          "action": "Press slowly",
+          "water": 0.0
+        },
+        {
+          "seconds": 90,
+          "action": "Serve or dilute to taste",
+          "water": 0.0
+        }
+      ],
+      "origin": "house"
+    },
+    {
+      "id": "hario-switch-full-immersion",
+      "brewer": "Hario Switch",
+      "name": "Full immersion",
+      "dose": 15,
+      "maxDose": 20,
+      "ratio": 15,
+      "grinder": "q2",
+      "clicks": 48,
+      "temperature": 94,
+      "steps": [
+        {
+          "seconds": 0,
+          "action": "Close switch • pour to",
+          "water": 1.0,
+          "valve": "closed"
+        },
+        {
+          "seconds": 20,
+          "action": "Stir gently",
+          "water": 0.0
+        },
+        {
+          "seconds": 150,
+          "action": "Open switch and drain",
+          "water": 0.0,
+          "valve": "open"
+        },
+        {
+          "seconds": 210,
+          "action": "Serve once drained",
+          "water": 0.0
+        }
+      ],
+      "origin": "house"
+    },
+    {
+      "id": "v60-steady-pour",
+      "brewer": "V60",
+      "name": "Steady pour",
+      "dose": 16,
+      "maxDose": 20,
+      "ratio": 15,
+      "grinder": "q2",
+      "clicks": 46,
+      "temperature": 92,
+      "steps": [
+        {
+          "seconds": 0,
+          "action": "Bloom to",
+          "water": 0.2
+        },
+        {
+          "seconds": 35,
+          "action": "Pour slowly to",
+          "water": 1.0
+        },
+        {
+          "seconds": 150,
+          "action": "Serve once drained",
+          "water": 0.0
+        }
+      ],
+      "origin": "house"
+    },
+    {
+      "id": "aeropress-long-steep",
+      "brewer": "AeroPress",
+      "name": "Long steep",
+      "dose": 13,
+      "maxDose": 16,
+      "ratio": 15,
+      "grinder": "q2",
+      "clicks": 47,
+      "temperature": 94,
+      "steps": [
+        {
+          "seconds": 0,
+          "action": "Stand upright • pour to",
+          "water": 1.0
+        },
+        {
+          "seconds": 15,
+          "action": "Stir twice and fit plunger",
+          "water": 0.0
+        },
+        {
+          "seconds": 180,
+          "action": "Press gently",
+          "water": 0.0
+        },
+        {
+          "seconds": 210,
+          "action": "Serve",
+          "water": 0.0
+        }
+      ],
+      "origin": "house"
+    },
+    {
+      "id": "hario-switch-bloom-then-steep",
+      "brewer": "Hario Switch",
+      "name": "Bloom then steep",
+      "dose": 14,
+      "maxDose": 20,
+      "ratio": 15,
+      "grinder": "q2",
+      "clicks": 51,
+      "temperature": 92,
+      "steps": [
+        {
+          "seconds": 0,
+          "action": "Open switch • bloom to",
+          "water": 0.2,
+          "valve": "open"
+        },
+        {
+          "seconds": 40,
+          "action": "Close switch • pour to",
+          "water": 1.0,
+          "valve": "closed"
+        },
+        {
+          "seconds": 110,
+          "action": "Open switch and drain",
+          "water": 0.0,
+          "valve": "open"
+        },
+        {
+          "seconds": 165,
+          "action": "Serve once drained",
+          "water": 0.0
+        }
+      ],
+      "origin": "house"
+    },
+    {
+      "id": "v60-five-equal-pours",
+      "brewer": "V60",
+      "name": "Five equal pours",
+      "dose": 15,
+      "maxDose": 20,
+      "ratio": 16,
+      "grinder": "q2",
+      "clicks": 55,
+      "temperature": 93,
+      "steps": [
+        {
+          "seconds": 0,
+          "action": "Bloom to",
+          "water": 0.2
+        },
+        {
+          "seconds": 40,
+          "action": "Pour to",
+          "water": 0.4
+        },
+        {
+          "seconds": 75,
+          "action": "Pour to",
+          "water": 0.6
+        },
+        {
+          "seconds": 110,
+          "action": "Pour to",
+          "water": 0.8
+        },
+        {
+          "seconds": 145,
+          "action": "Pour to",
+          "water": 1.0
+        },
+        {
+          "seconds": 210,
+          "action": "Serve once drained",
+          "water": 0.0
+        }
+      ],
+      "origin": "house"
+    },
+    {
+      "id": "french-press-classic-steep",
+      "brewer": "French press",
+      "name": "Classic steep",
+      "dose": 20,
+      "maxDose": 20,
+      "ratio": 15,
+      "grinder": "q2",
+      "clicks": 65,
+      "temperature": 94,
+      "steps": [
+        {
+          "seconds": 0,
+          "action": "Saturate grounds • pour to",
+          "water": 1.0
+        },
+        {
+          "seconds": 30,
+          "action": "Stir gently and cover",
+          "water": 0.0
+        },
+        {
+          "seconds": 240,
+          "action": "Lower plunger slowly",
+          "water": 0.0
+        },
+        {
+          "seconds": 270,
+          "action": "Decant into a cup",
+          "water": 0.0
+        }
+      ],
+      "origin": "house"
+    },
+    {
+      "id": "french-press-quiet-settle",
+      "brewer": "French press",
+      "name": "Quiet settle",
+      "dose": 18,
+      "maxDose": 20,
+      "ratio": 17,
+      "grinder": "q2",
+      "clicks": 54,
+      "temperature": 95,
+      "steps": [
+        {
+          "seconds": 0,
+          "action": "Pour to",
+          "water": 1.0
+        },
+        {
+          "seconds": 240,
+          "action": "Break crust and skim foam",
+          "water": 0.0
+        },
+        {
+          "seconds": 480,
+          "action": "Rest filter at surface and decant gently",
+          "water": 0.0
+        }
+      ],
+      "origin": "house"
+    },
+    {
+      "id": "french-press-rich-cup",
+      "brewer": "French press",
+      "name": "Rich cup",
+      "dose": 20,
+      "maxDose": 20,
+      "ratio": 12,
+      "grinder": "q2",
+      "clicks": 60,
+      "temperature": 89,
+      "steps": [
+        {
+          "seconds": 0,
+          "action": "Saturate grounds • pour to",
+          "water": 0.3
+        },
+        {
+          "seconds": 30,
+          "action": "Top up to",
+          "water": 1.0
+        },
+        {
+          "seconds": 45,
+          "action": "Stir and cover",
+          "water": 0.0
+        },
+        {
+          "seconds": 210,
+          "action": "Press slowly",
+          "water": 0.0
+        },
+        {
+          "seconds": 240,
+          "action": "Decant and serve",
+          "water": 0.0
+        }
+      ],
+      "origin": "house"
+    },
+    {
+      "id": "clever-dripper-easy-immersion",
+      "brewer": "Clever Dripper",
+      "name": "Easy immersion",
+      "dose": 16,
+      "maxDose": 20,
+      "ratio": 16,
+      "grinder": "q2",
+      "clicks": 49,
+      "temperature": 93,
+      "steps": [
+        {
+          "seconds": 0,
+          "action": "Off the cup • pour to",
+          "water": 1.0
+        },
+        {
+          "seconds": 15,
+          "action": "Stir to wet all grounds",
+          "water": 0.0
+        },
+        {
+          "seconds": 120,
+          "action": "Set on cup to drain",
+          "water": 0.0
+        },
+        {
+          "seconds": 195,
+          "action": "Serve once drained",
+          "water": 0.0
+        }
+      ],
+      "origin": "house"
+    },
+    {
+      "id": "clever-dripper-split-steep",
+      "brewer": "Clever Dripper",
+      "name": "Split steep",
+      "dose": 18,
+      "maxDose": 20,
+      "ratio": 15,
+      "grinder": "q2",
+      "clicks": 54,
+      "temperature": 91,
+      "steps": [
+        {
+          "seconds": 0,
+          "action": "Off the cup • pour to",
+          "water": 0.5
+        },
+        {
+          "seconds": 45,
+          "action": "Top up to",
+          "water": 1.0
+        },
+        {
+          "seconds": 150,
+          "action": "Set on cup to drain",
+          "water": 0.0
+        },
+        {
+          "seconds": 225,
+          "action": "Serve once drained",
+          "water": 0.0
+        }
+      ],
+      "origin": "house"
+    },
+    {
+      "id": "clever-dripper-gentle-bloom",
+      "brewer": "Clever Dripper",
+      "name": "Gentle bloom",
+      "dose": 15,
+      "maxDose": 20,
+      "ratio": 17,
+      "grinder": "q2",
+      "clicks": 52,
+      "temperature": 95,
+      "steps": [
+        {
+          "seconds": 0,
+          "action": "Off the cup • bloom to",
+          "water": 0.2
+        },
+        {
+          "seconds": 35,
+          "action": "Pour to",
+          "water": 1.0
+        },
+        {
+          "seconds": 90,
+          "action": "Swirl once",
+          "water": 0.0
+        },
+        {
+          "seconds": 180,
+          "action": "Set on cup to drain",
+          "water": 0.0
+        },
+        {
+          "seconds": 255,
+          "action": "Serve once drained",
+          "water": 0.0
+        }
+      ],
+      "origin": "house"
+    },
+    {
+      "id": "kalita-wave-low-pulses",
+      "brewer": "Kalita Wave",
+      "name": "Low pulses",
+      "dose": 16,
+      "maxDose": 20,
+      "ratio": 16,
+      "grinder": "q2",
+      "clicks": 52,
+      "temperature": 93,
+      "steps": [
+        {
+          "seconds": 0,
+          "action": "Bloom to",
+          "water": 0.2
+        },
+        {
+          "seconds": 35,
+          "action": "Pour low to",
+          "water": 0.5
+        },
+        {
+          "seconds": 70,
+          "action": "Pour low to",
+          "water": 0.75
+        },
+        {
+          "seconds": 105,
+          "action": "Pour low to",
+          "water": 1.0
+        },
+        {
+          "seconds": 180,
+          "action": "Serve once drained",
+          "water": 0.0
+        }
+      ],
+      "origin": "house"
+    },
+    {
+      "id": "kalita-wave-slow-spiral",
+      "brewer": "Kalita Wave",
+      "name": "Slow spiral",
+      "dose": 15,
+      "maxDose": 20,
+      "ratio": 15,
+      "grinder": "q2",
+      "clicks": 48,
+      "temperature": 91,
+      "steps": [
+        {
+          "seconds": 0,
+          "action": "Bloom to",
+          "water": 0.2
+        },
+        {
+          "seconds": 40,
+          "action": "Slow spiral pour to",
+          "water": 1.0
+        },
+        {
+          "seconds": 165,
+          "action": "Serve once drained",
+          "water": 0.0
+        }
+      ],
+      "origin": "house"
+    },
+    {
+      "id": "kalita-wave-three-equal-pours",
+      "brewer": "Kalita Wave",
+      "name": "Three equal pours",
+      "dose": 18,
+      "maxDose": 20,
+      "ratio": 16,
+      "grinder": "q2",
+      "clicks": 56,
+      "temperature": 95,
+      "steps": [
+        {
+          "seconds": 0,
+          "action": "Wet evenly to",
+          "water": 0.3333333333333333
+        },
+        {
+          "seconds": 45,
+          "action": "Pour to",
+          "water": 0.6666666666666666
+        },
+        {
+          "seconds": 90,
+          "action": "Pour to",
+          "water": 1.0
+        },
+        {
+          "seconds": 195,
+          "action": "Serve once drained",
+          "water": 0.0
+        }
+      ],
+      "origin": "house"
+    },
+    {
+      "id": "hario-switch-sherry-hsu-sherrycipe",
+      "brewer": "Hario Switch",
+      "name": "Sherry Hsu · Sherrycipe",
+      "dose": 16,
+      "maxDose": 20,
+      "ratio": 15,
+      "grinder": "kUltra",
+      "clicks": 70,
+      "temperature": 93,
+      "steps": [
+        {
+          "seconds": 0,
+          "action": "Open • circle to",
+          "water": 0.20833333333333334,
+          "valve": "open"
+        },
+        {
+          "seconds": 30,
+          "action": "Stay open • circle to",
+          "water": 0.625
+        },
+        {
+          "seconds": 60,
+          "action": "Close • pour down the center to",
+          "water": 1.0,
+          "valve": "closed"
+        },
+        {
+          "seconds": 90,
+          "action": "Open and drain",
+          "water": 0.0,
+          "valve": "open"
+        },
+        {
+          "seconds": 120,
+          "action": "Serve once drained",
+          "water": 0.0
+        }
+      ],
+      "source": "https://www.youtube.com/watch?v=wCNxPYyGWoo",
+      "notes": "K-Ultra 7.0, medium-coarse. BrewCadence suggests 93°C. Finish around 1:45–2:00.",
+      "videoId": "wCNxPYyGWoo"
+    },
+    {
+      "id": "hario-switch-coffee-chronicler-sweet",
+      "brewer": "Hario Switch",
+      "name": "Coffee Chronicler · Sweet",
+      "dose": 20,
+      "maxDose": 20,
+      "ratio": 16,
+      "grinder": "q2",
+      "clicks": 54,
+      "temperature": 93,
+      "steps": [
+        {
+          "seconds": 0,
+          "action": "Open • pour to",
+          "water": 0.5,
+          "valve": "open"
+        },
+        {
+          "seconds": 25,
+          "action": "Close • pour to",
+          "water": 1.0,
+          "valve": "closed"
+        },
+        {
+          "seconds": 120,
+          "action": "Open and drain",
+          "water": 0.0,
+          "valve": "open"
+        },
+        {
+          "seconds": 180,
+          "action": "Serve once drained",
+          "water": 0.0
+        }
+      ],
+      "source": "https://coffeechronicler.com/hario-switch/",
+      "notes": "The earlier closure extends immersion. BrewCadence suggests 93°C.",
+      "videoId": "KYvSzfIxfDY"
+    },
+    {
+      "id": "hario-switch-tetsu-kasuya-devil",
+      "brewer": "Hario Switch",
+      "name": "Tetsu Kasuya · Devil",
+      "dose": 20,
+      "maxDose": 20,
+      "ratio": 14,
+      "grinder": "q2",
+      "clicks": 40,
+      "temperature": 90,
+      "steps": [
+        {
+          "seconds": 0,
+          "action": "Open • bloom at 90°C to",
+          "water": 0.21428571428571427,
+          "valve": "open"
+        },
+        {
+          "seconds": 30,
+          "action": "Stay open • pour at 90°C to",
+          "water": 0.42857142857142855
+        },
+        {
+          "seconds": 75,
+          "action": "Close • use 70°C water to reach",
+          "water": 1.0,
+          "valve": "closed"
+        },
+        {
+          "seconds": 105,
+          "action": "Open and drain",
+          "water": 0.0,
+          "valve": "open"
+        },
+        {
+          "seconds": 180,
+          "action": "Remove dripper and taste",
+          "water": 0.0
+        }
+      ],
+      "source": "https://klaire.codes/coffee/coffee/tetsu-kasuya-hario-switch-god-devil/",
+      "notes": "Grind relatively fine. Prepare water at both 90°C and 70°C.",
+      "videoId": "gC8K40kZ_6E"
+    },
+    {
+      "id": "hario-switch-ryan-wibawa-two-steeps",
+      "brewer": "Hario Switch",
+      "name": "Ryan Wibawa · Two steeps",
+      "dose": 15,
+      "maxDose": 20,
+      "ratio": 14.666666666666666,
+      "grinder": "q2",
+      "clicks": 50,
+      "temperature": 86,
+      "steps": [
+        {
+          "seconds": 0,
+          "action": "Close • use 86°C water to reach",
+          "water": 0.45454545454545453,
+          "valve": "closed"
+        },
+        {
+          "seconds": 40,
+          "action": "Open for about 5 seconds",
+          "water": 0.0,
+          "valve": "open"
+        },
+        {
+          "seconds": 45,
+          "action": "Close • use 92°C water to reach",
+          "water": 1.0,
+          "valve": "closed"
+        },
+        {
+          "seconds": 110,
+          "action": "Open and drain",
+          "water": 0.0,
+          "valve": "open"
+        },
+        {
+          "seconds": 150,
+          "action": "Serve once drained",
+          "water": 0.0
+        }
+      ],
+      "source": "https://www.hario-europe.com/blogs/hario-community/interview-with-ryan-wibawa-switch-recipe",
+      "notes": "Medium grind. Prepare 86°C and 92°C water. One clock includes the first 5-second drain and 65-second second steep."
+    },
+    {
+      "id": "hario-switch-partners-coffee-three-pours",
+      "brewer": "Hario Switch",
+      "name": "Partners Coffee · Three pours",
+      "dose": 15,
+      "maxDose": 20,
+      "ratio": 16,
+      "grinder": "q2",
+      "clicks": 44,
+      "temperature": 93,
+      "steps": [
+        {
+          "seconds": 0,
+          "action": "Open • pour over 10 seconds to",
+          "water": 0.125,
+          "valve": "open"
+        },
+        {
+          "seconds": 40,
+          "action": "Stay open • pour over 15 seconds to",
+          "water": 0.5833333333333334
+        },
+        {
+          "seconds": 75,
+          "action": "Close • pour slowly to",
+          "water": 1.0,
+          "valve": "closed"
+        },
+        {
+          "seconds": 150,
+          "action": "Open and drain",
+          "water": 0.0,
+          "valve": "open"
+        },
+        {
+          "seconds": 240,
+          "action": "Close and lift off the brewer",
+          "water": 0.0,
+          "valve": "closed"
+        }
+      ],
+      "source": "https://help.partnerscoffee.com/en-US/hario-switch-413861",
+      "notes": "Medium-fine grind. Use small circles. BrewCadence picks 93°C within the published range."
+    },
+    {
+      "id": "hario-switch-la-cabra-immersion-bloom",
+      "brewer": "Hario Switch",
+      "name": "La Cabra · Immersion bloom",
+      "dose": 15,
+      "maxDose": 20,
+      "ratio": 16.666666666666668,
+      "grinder": "q2",
+      "clicks": 56,
+      "temperature": 96,
+      "steps": [
+        {
+          "seconds": 0,
+          "action": "Close • bloom to",
+          "water": 0.24,
+          "valve": "closed"
+        },
+        {
+          "seconds": 45,
+          "action": "Open • continue pouring to",
+          "water": 1.0,
+          "valve": "open"
+        },
+        {
+          "seconds": 120,
+          "action": "Serve once drained",
+          "water": 0.0
+        }
+      ],
+      "source": "https://lacabra.com/pages/hario-switch-brew-guide",
+      "notes": "Medium-coarse grind. Release the bloom as you begin the second pour."
+    },
+    {
+      "id": "hario-switch-hario-uk-steep-and-swirl",
+      "brewer": "Hario Switch",
+      "name": "Hario UK · Steep and swirl",
+      "dose": 15,
+      "maxDose": 20,
+      "ratio": 16.666666666666668,
+      "grinder": "q2",
+      "clicks": 50,
+      "temperature": 93,
+      "steps": [
+        {
+          "seconds": 0,
+          "action": "Close • bloom to",
+          "water": 0.2,
+          "valve": "closed"
+        },
+        {
+          "seconds": 30,
+          "action": "Keep closed • fill to",
+          "water": 1.0
+        },
+        {
+          "seconds": 120,
+          "action": "Open and swirl gently",
+          "water": 0.0,
+          "valve": "open"
+        },
+        {
+          "seconds": 180,
+          "action": "Serve once drained",
+          "water": 0.0
+        }
+      ],
+      "source": "https://www.hario.co.uk/pages/brew-guides-switch",
+      "notes": "Medium grind, 92–94°C. Use a cone large enough for the full immersion volume."
+    },
+    {
+      "id": "hario-switch-reddit-four-pours",
+      "brewer": "Hario Switch",
+      "name": "Reddit · Four pours",
+      "dose": 20,
+      "maxDose": 20,
+      "ratio": 15,
+      "grinder": "c40",
+      "clicks": 21,
+      "temperature": 92,
+      "steps": [
+        {
+          "seconds": 0,
+          "action": "Close • bloom to",
+          "water": 0.2,
+          "valve": "closed"
+        },
+        {
+          "seconds": 30,
+          "action": "Keep closed • pour to",
+          "water": 0.5
+        },
+        {
+          "seconds": 75,
+          "action": "Open • pour to",
+          "water": 0.8,
+          "valve": "open"
+        },
+        {
+          "seconds": 95,
+          "action": "At bed level, close and pour to",
+          "water": 1.0,
+          "valve": "closed"
+        },
+        {
+          "seconds": 130,
+          "action": "Open and drain",
+          "water": 0.0,
+          "valve": "open"
+        },
+        {
+          "seconds": 160,
+          "action": "Serve once drained",
+          "water": 0.0
+        }
+      ],
+      "source": "https://www.reddit.com/r/pourover/comments/1o0ltl5/",
+      "notes": "C40 MK4 at 21 clicks. For pour four, wait until the water reaches the bed, around 1:35–1:40."
+    },
+    {
+      "id": "hario-switch-reddit-split-bloom",
+      "brewer": "Hario Switch",
+      "name": "Reddit · Split bloom",
+      "dose": 15,
+      "maxDose": 20,
+      "ratio": 16.666666666666668,
+      "grinder": "c40",
+      "clicks": 16,
+      "temperature": 93,
+      "steps": [
+        {
+          "seconds": 0,
+          "action": "Close • wet evenly to",
+          "water": 0.2,
+          "valve": "closed"
+        },
+        {
+          "seconds": 30,
+          "action": "Open • reserve bloom in first cup",
+          "water": 0.0,
+          "valve": "open"
+        },
+        {
+          "seconds": 45,
+          "action": "Over second cup, close, pour briskly and stir. Total",
+          "water": 1.0,
+          "valve": "closed"
+        },
+        {
+          "seconds": 105,
+          "action": "Open and drain",
+          "water": 0.0,
+          "valve": "open"
+        },
+        {
+          "seconds": 150,
+          "action": "Blend reserved bloom to taste",
+          "water": 0.0
+        }
+      ],
+      "source": "https://www.reddit.com/r/pourover/comments/tc5jd1/",
+      "notes": "C40 at 16 clicks. Use a fast filter and two cups. Keep the cumulative water count when swapping cups."
+    }
+  ]
+}

@@ -1,9 +1,11 @@
+import 'package:brewcadence/brew.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:brewcadence/brew.dart';
 import 'package:brewcadence/brew_timer.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+
+import 'fixture.dart';
 
 void main() {
   final sherry = recipes.firstWhere((r) => r.name.startsWith('Sherry'));
@@ -41,7 +43,7 @@ void main() {
     tester.view.physicalSize = const Size(375, 812);
     tester.view.devicePixelRatio = 1;
     addTearDown(tester.view.reset);
-    const channel = MethodChannel('openbrew/timer');
+    const channel = MethodChannel('brewcadence/timer');
     final calls = <String>[];
     final messenger = tester.binding.defaultBinaryMessenger;
     messenger.setMockMethodCallHandler(channel, (call) async {

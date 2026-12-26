@@ -47,7 +47,7 @@ class BrewTimer extends StatefulWidget {
 }
 
 class _BrewTimerState extends State<BrewTimer> with WidgetsBindingObserver {
-  static const device = MethodChannel('openbrew/timer');
+  static const device = MethodChannel('brewcadence/timer');
   final watch = time.clock.stopwatch();
   Timer? ticker;
   late BrewFrame frame = BrewFrame(widget.recipe, widget.grams, 0);

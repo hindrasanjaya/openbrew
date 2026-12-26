@@ -12,7 +12,7 @@ class MainActivity : FlutterActivity() {
 
     override fun configureFlutterEngine(flutterEngine: FlutterEngine) {
         super.configureFlutterEngine(flutterEngine)
-        MethodChannel(flutterEngine.dartExecutor.binaryMessenger, "openbrew/timer")
+        MethodChannel(flutterEngine.dartExecutor.binaryMessenger, "brewcadence/timer")
             .setMethodCallHandler { call, result ->
                 when (call.method) {
                     "awake" -> {

@@ -3,6 +3,8 @@ import 'package:material_ui/material_ui.dart';
 import 'package:brewcadence/home.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+import 'fixture.dart';
+
 void main() {
   testWidgets('small screens keep the brew action visible when scrolling', (
     tester,
@@ -11,7 +13,7 @@ void main() {
     tester.view.devicePixelRatio = 1;
     addTearDown(tester.view.reset);
     SharedPreferences.setMockInitialValues({});
-    await tester.pumpWidget(BrewCadence(await SharedPreferences.getInstance()));
+    await tester.pumpWidget(BrewCadence(catalog, await SharedPreferences.getInstance()));
     expect(find.text('BrewCadence'), findsOneWidget);
     expect(tester.widget<MaterialApp>(find.byType(MaterialApp)).title, 'BrewCadence');
     final start = find.text('Start brewing');
@@ -29,7 +31,7 @@ void main() {
   ) async {
     SharedPreferences.setMockInitialValues({});
     final storage = await SharedPreferences.getInstance();
-    await tester.pumpWidget(BrewCadence(storage));
+    await tester.pumpWidget(BrewCadence(catalog, storage));
     await tester.tap(find.text('Grinders'));
     await tester.pumpAndSettle();
     await tester.enterText(find.byType(TextField), 'K-ULTRA');

@@ -46,7 +46,7 @@ Pour targets are cumulative. Choose a vessel that fits the full dose and allow e
 
 Try [Sherry Hsu’s three pours](https://www.youtube.com/watch?v=wCNxPYyGWoo) for a two-minute brew or compare [The Coffee Chronicler’s standard and sweet versions](https://coffeechronicler.com/hario-switch/). Both use two equal pours. Closing at 0:25 instead of 0:45 gives the coffee longer to steep.
 
-Open **Recipe notes & source** in the app for the original link and any adjustments. Tap **Watch video** on Half & half, Sweet, Sherrycipe or Devil to load a YouTube player. Only links and videos require internet access. The guide includes ten sourced methods with step-by-step timers, alongside the app’s two other Switch recipes.
+Open **Recipe notes & source** in the app for the original link and any adjustments. Tap **Watch video** on Half & half, Sweet, Sherrycipe or Devil to load a YouTube player. Videos, source links and catalog updates use the internet. The guide includes ten sourced methods with step-by-step timers, alongside the app’s two other Switch recipes.
 
 ## Grinder guide
 
@@ -86,7 +86,7 @@ In **Convert**, count from calibrated zero and choose a mode. Both work offline.
 | Comandante C40 | 21–26 | Indirect estimate from [八嘎手冲’s sieve comparison via How It Fared](https://howitfared.com/reviews/1zpresso-k-ultra-c40-sieve-grind-settings/) |
 | Comandante Red Clix | 41–52 | Same sieve estimate with [Comandante’s doubled click count](https://comandantegrinder.com/products/red-clix-drivetrain-set) |
 
-The [offline profiles](lib/particle_size.dart) average five DiFluid Omni D50 readings per tested setting. BrewCadence draws straight lines between those averages, looks up the same size on the target curve and rounds to a whole click. For example, 65 K-Ultra clicks gives about 750 μm, or 70 K6 clicks. If the size falls outside the target curve, the app shows a warning and leaves the result blank.
+The [offline profiles](data/catalog.json) average five DiFluid Omni D50 readings per tested setting. BrewCadence draws straight lines between those averages, looks up the same size on the target curve and rounds to a whole click. For example, 65 K-Ultra clicks gives about 750 μm, or 70 K6 clicks. If the size falls outside the target curve, the app shows a warning and leaves the result blank.
 
 - The K6 averages reversed slightly at 90 and 100 clicks. We combined those points at 95 clicks and 939.08 μm to keep the curve increasing. The J-Ultra profile stops at the app’s 450-click limit.
 - The C40 comparison comes from one sieve test. We mapped 20.5 (midpoint of 20–21), 22 and 26 standard clicks to 74, 77 and 91 K-Ultra clicks, then used the K-Ultra curve to estimate D50. The original test did not specify the C40 generation. We assume the standard adjustment thread. These are indirect estimates with greater uncertainty.
@@ -184,13 +184,21 @@ The M47 is stepless. BrewCadence rounds to whole dial divisions. Intermediate po
 
 BrewCadence uses published specifications and the community estimate credited above. No third-party open-source dataset was imported. Linked manuals, product pages and community posts belong to their respective authors.
 
+## Catalog updates
+
+[Browse the catalog](data/catalog.json) · [Submit a correction](CONTRIBUTING.md) · [Latest Android release](https://github.com/hindrasanjaya/brewcadence/releases/latest)
+
+The app bundles every recipe, grinder and particle curve for offline use. On launch, new builds check the [public catalog on GitHub](https://raw.githubusercontent.com/hindrasanjaya/brewcadence/main/data/catalog.json) in the background if the previous successful check was at least 24 hours ago. GitHub receives a standard file request. Favorites, doses and app settings stay on your device.
+
+A newer valid revision takes effect on the next cold start. Failed checks leave the current catalog in place. An unreadable cache falls back to the bundled copy. Version 1.2.0 and earlier contain a fixed catalog and need an app update to use this feature.
+
 ## Run locally
 
 Install [Flutter stable](https://docs.flutter.dev/get-started/install) and set up Android tooling or Xcode on macOS. Start an emulator, simulator or connected device.
 
 ```sh
-git clone https://github.com/hindrasanjaya/openbrew.git
-cd openbrew
+git clone https://github.com/hindrasanjaya/brewcadence.git
+cd brewcadence
 flutter pub get
 flutter run
 ```

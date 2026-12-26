@@ -1,11 +1,18 @@
 # Contributing to BrewCadence
 
-Start with a small pull request. Keep the brewing flow available offline.
+## Change the coffee catalog
 
-- For a grinder, add a model to `lib/brew.dart`, cite the adjustment per click or dial division in the app and README, label community estimates and derived values explicitly, and add a conversion test. Distinguish models and revisions.
-- For a recipe, include original instructions, the dose in grams, water ratio, temperature in Celsius, and a starting setting in Q2 clicks. Steps use elapsed seconds and cumulative water fractions. Zero marks a step without a pour. Check the brewer capacity across the full dose range.
-- For a bug, include the platform, steps, expected behavior and actual result. Remove personal details from screenshots.
+Edit [data/catalog.json](data/catalog.json) on GitHub and open a pull request. A new recipe, brewer, grinder or direct measurement curve needs no Dart changes. Copy a similar entry, give it a unique ID and increment the top-level `revision` once per update. Keep schema 1 and preserve existing IDs, since favorites use them. Append new records to keep the current defaults.
 
-Run `dart format lib test`, `flutter analyze` and `flutter test` before submitting.
+- **Recipes** use a brewer name, dose and maximum dose in grams, water-to-coffee ratio, temperature in Celsius, reference grinder ID and total clicks from calibrated zero. The brewer list is generated from the recipes. Check capacity across the full dose range.
+- **Steps** start at zero elapsed seconds and increase strictly. Water is the cumulative fraction of the final weight. Use zero for a step without a pour. The final pour reaches 1. A valve change can be `open` or `closed`.
+- **Attribution** requires an HTTPS source and notes describing adaptations for published recipes. Use original wording. Optional YouTube IDs must be 11 characters. Reserve `"origin": "house"` for original recipes.
+- **Grinders** use a stable ID, model label, unit, input limit, travel in μm per step (up to one decimal), HTTPS citation and attribution. A dial is [numbers per turn, clicks per number]. Label estimates and revisions explicitly.
+- **Profiles** pair total clicks with median particle size in μm. Cite the measurement method, provide an HTTPS source and use strictly increasing samples. The two C40 sieve estimates instead map standard clicks to K-Ultra clicks. Document any data adjustments in the README.
+- **Third-party datasets** need project name, author, version or commit, source URL, license, affected models and required notices. Verify redistribution rights before submitting.
 
-For any future open-source data import, document the project, author, version or commit, source URL, license and affected models in the README. Include required notices and verify redistribution rights before submitting.
+Keep the file under 1 MiB. GitHub Actions checks the catalog, revision and tests. Review the sources and check sample conversions before merging. Apps read the file from `main`. To undo a bad update, restore the previous content with a **higher** revision.
+
+## Work on the app
+
+Run `flutter pub get`, `dart tool/validate_catalog.dart`, `flutter analyze` and `flutter test`. For bug reports, include platform, steps, expected behavior and actual result. Remove personal details from screenshots.
